@@ -52,16 +52,18 @@ function page(offline){
  ].join(';\n')
  if(/<\/script/i.test(script))throw new Error('Unexpected end tag')
  const hash=createHash('sha256').update(script).digest('base64')
- return source('app/index.html').replace('{{CSS}}',()=>styles(offline)).replace('{{SHA}}',hash)
+ return source('app/index.html').replace('{{SHARE}}',offline?'':source('app/share.html')).replace('{{CSS}}',()=>styles(offline)).replace('{{SHA}}',hash)
    .replace('{{LICENSE}}',()=>['readex-pro','aref-ruqaa','fraunces'].map(f=>source('assets/'+f+'.txt')).join('\n')).replace('{{JS}}',()=>script)
 }
 mkdirSync('dist/pictures',{recursive:true})
 mkdirSync('dist/narration',{recursive:true})
+const shareAssets=['alqenaei-share.jpg','favicon.ico','apple-touch-icon.png']
+for(const file of shareAssets)writeFileSync('dist/'+file,readFileSync('assets/'+file))
 for(const [name,bytes] of files)writeFileSync('dist/narration/'+name,bytes)
 writeFileSync('dist/index.html',page(false))
 writeFileSync('dist/history.ged',gedcom(history.people))
 const recordings=[...files.keys()].map(k=>'narration/'+k)
-saveEdition(publicData,recordings.concat([...pictures]))
+saveEdition(publicData,recordings.concat([...pictures],shareAssets))
 console.log('Built museum with',files.size,'complete story tracks')
 if(process.argv.includes('--offline')){
  mkdirSync('offline',{recursive:true})
