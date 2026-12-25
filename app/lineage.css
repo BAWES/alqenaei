@@ -175,7 +175,7 @@
 .lineage .lg-near [data-lg-wide] { color: var(--lg-paper); background: var(--lg-teal); border-color: transparent }
 .lineage .lg-life { padding-block: .6rem }
 .lineage .lg-bio { font-size: 1.19rem; line-height: 1.85; margin-block: .4rem 1rem; text-wrap: pretty }
-.lineage .lg-entry, .lineage summary, .lineage [target=_blank], .lineage .lg-back {
+.lineage .lg-entry, .lineage summary, .lineage .lg-back {
   display: flex;
   align-items: center;
   min-height: 48px;
@@ -194,8 +194,6 @@
 .lineage summary { font-weight: bold; list-style: none }
 .lineage summary::-webkit-details-marker { display:none }
 .lineage details[open] .lg-fold { transform: rotate(180deg) }
-.lineage [target=_blank] { text-decoration: underline; text-underline-offset: .22rem }
-.lineage .lg-out { width: 1em; height: 1em }
 
 /* The mat uses em throughout. Changing the single font size scales the
    positions and the curved SVG edges together with the labels. */
@@ -235,7 +233,7 @@
 /* The register keeps the full set in the document. Filtering only hides
    unmatched rows so focus stays in the same input while typing. */
 .lineage :is(.lg-comparison,.lg-ledger,.lg-branch) { max-width: 48rem; margin-inline: auto }
-.lineage .lg-filter { justify-content: center; margin-block: .5rem }
+.lineage .lg-filter { justify-content: center; flex-wrap: wrap; margin-block: .5rem }
 .lineage label.lg-search {
   display: flex;
   align-items: center;
@@ -250,16 +248,12 @@
 .lineage .lg-search input::placeholder { color: #565d51 }
 .lineage .lg-count { color: var(--lg-red); font-weight: 700; padding-block-end: .3rem }
 .lineage .lg-branch h2 { margin-block-end: 1rem }
-.lineage .lg-original > div { display: flex; gap: .55rem; flex-wrap: wrap }
-.lineage .lg-original > div a { border: 1px solid var(--lg-rule); padding: .45rem .7rem; border-radius: .55rem }
 .lineage .lg-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr));
   gap: .75rem;
   margin-block: .85rem;
 }
-.lineage .lg-pair label { display: grid; min-width: 0; font-weight: bold }
-.lineage .lg-pair select { width: 100%; text-overflow: ellipsis; font-weight: 500 }
 .lineage .lg-pathway {
   background: var(--lg-paper);
   border-block: 1px solid var(--lg-rule);
@@ -318,4 +312,58 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lineage button, .lineage a { transition: none }
+}
+
+/* A single neutral entry point, with equal space for every branch. */
+.lineage .lg-intro { font-size:1.16rem; margin-block:.4rem 1rem; text-align:center }
+.lineage .lg-tiles {
+  display:grid;
+  gap:.65rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  margin-block:.3rem 1rem;
+}
+.lineage .lg-tiles a {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.3rem; border:1px solid var(--lg-rule); border-radius:.85rem;
+  font-size:1.13rem; padding:.8rem; background:var(--lg-paper);
+}
+.lineage .lg-tiles small { display:block; font-size:.95rem; font-weight:500; color:#695439 }
+.lineage .lg-tiles svg { height:1rem; width:1rem }
+.lineage .lg-byline { font-size:1.15rem; font-weight:700 }
+.lineage .lg-reading { margin-block:.4rem; color:#66553f }
+.lineage .lg-compare {
+  margin-block:1rem .25rem; display:flex; align-items:center; justify-content:center;
+  gap:.6rem; background:var(--lg-teal); color:var(--lg-paper);
+  min-height:52px; border-radius:.8rem; padding:.5rem;
+}
+.lineage .lg-trail { display:flex; flex-wrap:wrap; gap:.3rem; list-style:none; padding:0; margin:.6rem 0 }
+.lineage .lg-trail li { display:flex; align-items:center }
+.lineage .lg-trail li+li::before { content:'›'; color:#835929; margin-inline-end:.3rem }
+.lineage .lg-trail a { padding:.5rem .7rem; border:1px solid var(--lg-rule); border-radius:.7rem; min-height:48px }
+.lineage .lg-directory button.lg-entry {
+  width:100%; text-align:start; border:none; border-top:1px solid var(--lg-rule);
+  border-radius:0; background:transparent; justify-content:flex-start; font-weight:700
+}
+.lineage .lg-pair > div { min-width:0 }
+.lineage .lg-pair [data-lg-list] { max-height:min(43vh,22rem); overflow:auto; padding:.3rem }
+.lineage .lg-pair label.lg-search { display:flex }
+.lineage .lg-pair input { width:100% }
+.lineage .lg-pathway:empty { display:none }
+.lineage .lg-more { width:100%; margin-block:.6rem; font-weight:700 }
+.lineage .lg-outline { margin-block:1rem }
+.lineage .lg-outline button { margin-block:0 1rem }
+.lineage .lg-outline summary { padding:0; gap:.3rem }
+.lineage .lg-outline summary span { margin-inline-start:auto; padding:.65rem; color:var(--lg-teal) }
+.lineage .lg-outline summary svg { vertical-align:middle }
+.lineage .lg-outline details[open] > summary .lg-fold { transform:rotate(180deg) }
+.lineage .lg-outline details:not([open]) > summary .lg-fold { transform:none }
+.lineage .lg-outline a { display:inline-flex; min-height:48px; align-items:center; padding-inline:.35rem }
+.lineage .lg-outline details > div {
+  padding-inline-start:clamp(.45rem,2vw,1.25rem); border-inline-start:2px solid var(--lg-rule)
+}
+.lineage .lg-outline .lg-tip { border-block-start:1px solid #dfceb0 }
+@media(max-width:30rem){
+  .lineage .lg-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem }
+  .lineage .lg-tiles a { padding:.6rem; font-size:1.04rem }
+  .lineage .lg-tiles svg { display:none }
 }

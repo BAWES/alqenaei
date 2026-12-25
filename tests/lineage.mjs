@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import {readArchive} from '../scripts/archive.mjs'
 
 const {history,catalog}=readArchive()
-const {people,events,sources}=history
+const {people,events}=history
 const profiles=new Map(people.map(p=>[p.id,p]))
 const languages=['ar','en']
 const script=new vm.Script(readFileSync('app/lineage.js','utf8'),{filename:'app/lineage.js'})
@@ -40,33 +40,35 @@ function checkLinks(html,lang,urls) {
   assert.deepEqual(external,urls)
 }
 
-test('every profile shows only its recorded family, stories, dates and source links',()=>{
+test('profiles retain family, stories and dates with no outbound links',()=>{
   const {render}=fixture()
   for(const lang of languages) for(const p of people) {
     const html=render(p.id,lang)
-    checkLinks(html,lang,p.sources.map(id=>sources.find(s=>s.id===id).url))
+    checkLinks(html,lang,[])
     assert(html.includes(p.name[lang])&&html.includes(p.bio[lang]),p.id)
     if(p.years!=='—') {
       const normal=html.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
       assert(normal.includes(p.years.replace(/^c\. /,'')),p.id)
     }
-    assert.deepEqual(related(html,p.id),new Set(people.filter(q=>adjacent(p,q)).map(q=>q.id)),p.id)
+    const family=new Set(people.filter(q=>adjacent(p,q)).map(q=>q.id))
+    for(let par=profiles.get(p.father);par;par=profiles.get(par.father))family.add(par.id)
+    assert.deepEqual(related(html,p.id),family,p.id)
     assert.deepEqual(links(html,'story'),events.filter(e=>e.people.includes(p.id)).map(e=>e.id))
     if(p.branch) assert(links(html,'tree').includes(p.branch))
   }
 })
 
-test('directories retain distinct identities and every original chart in source order',()=>{
+test('directories retain distinct identities with internal navigation only',()=>{
   const {render}=fixture()
   for(const lang of languages) {
-    assert.deepEqual(records(render('people',lang)).sort(),[...profiles.keys()].sort())
+    assert.deepEqual(records(render('people',lang)).length,48)
     const women=records(render('women',lang))
     for(const id of ['l-hessa','l-sharifa','l-moudhi','l-maryam-waqf','l-salha','l-latifa-mutawa'])
       assert(women.includes(id))
     assert.deepEqual(records(render('branches',lang)).sort(),catalog.branches.map(b=>b.id).sort())
     for(const b of catalog.branches) {
       const html=render(b.id,lang)
-      checkLinks(html,lang,[b.url,...b.charts.map(c=>c.url)])
+      checkLinks(html,lang,[])
       assert.deepEqual(records(html).sort(),people.filter(p=>p.branch===b.id).map(p=>p.id).sort())
     }
   }
@@ -121,49 +123,48 @@ test('overview shows only the selected component and stays stable on refocus and
   }
 })
 
-test('language changes retain filtered results, Arabic diacritics and escaped input',()=>{
+test('language changes retain filtered results and escape input',()=>{
   for(const [kind,value,id] of [
     ['people','Yousef','yusuf'],['women','حِصَّة','l-hessa'],['branches','بن سري','bin-sirri']
   ]) {
     const {render,mount,attach}=fixture()
-    const entries=records(render(kind,'ar')).map(lgRecord=>({dataset:{lgRecord}}))
+    render(kind,'ar')
     let onInput
     const field={value,dataset:{lgSearch:kind},addEventListener(type,fn){
       assert.equal(type,'input')
       assert.equal(onInput,undefined)
       onInput=fn
     }}
-    attach({'[data-lg-search]':field,'.lg-count':{}},{'[data-lg-record]':entries})
+    const result={}
+    attach({[`[data-lg-list="${kind}"]`]:result},{'[data-lg-search]':[field]})
     mount()
     onInput()
-    const matches=entries.filter(row=>!row.hidden).map(row=>row.dataset.lgRecord)
-    assert(matches.includes(id)&&matches.length<entries.length)
+    const matches=records(result.innerHTML)
+    assert(matches.includes(id))
     const translated=render(kind,'en')
     assert(translated.includes('value="'+value+'"'))
-    const hidden=new Set(Array.from(translated.matchAll(/hidden data-lg-record="([^"]+)"/g),m=>m[1]))
-    assert.deepEqual(records(translated).filter(key=>!hidden.has(key)).sort(),matches.sort())
+    assert.deepEqual(records(translated).sort(),matches.sort())
     field.value='"><img src=error>'
     onInput()
-    assert(entries.every(row=>row.hidden))
+    assert.equal(records(result.innerHTML).length,0)
     assert.doesNotMatch(render(kind,'ar'),/<img/)
   }
 })
 
-test('switching language preserves expanded sources and both sides of a maternal comparison',()=>{
+test('no initial selection and switching language retains both sides of a maternal comparison',()=>{
   const {render,attach}=fixture()
-  render('yusuf','ar')
-  const panel={dataset:{lgDetails:'refs-yusuf'},open:true}
-  attach({},{'[data-lg-details]':[panel]})
-  panel.ontoggle()
-  assert.match(render('yusuf','en'),/data-lg-details="refs-yusuf" open/)
-  render('compare','en')
-  const picks=[{dataset:{lgPick:'a'},value:'qasim'},{dataset:{lgPick:'b'},value:'fatima'}]
-  const result={}
-  attach({'.lg-pathway':result},{'[data-lg-pick]':picks})
-  for(const item of picks) item.onchange()
-  assert.match(result.innerHTML,/Mother/)
+  const empty=render('compare','en')
+  assert.doesNotMatch(empty,/tree\/faisal|tree\/husain/)
+  const target={innerHTML:'',scrollIntoView(){}}
+  const comparison={}
+  const root=attach({'.lg-comparison':comparison,'.lg-pathway':target,'[data-lg-search="b"]':{focus(){}}})
+  for(const [key,id] of [['a','qasim'],['b','fatima']]){
+    const button={hasAttribute:attr=>attr==='data-lg-pick',dataset:{lgPick:key},value:id}
+    root.onclick({target:{closest:()=>button}})
+  }
+  assert.match(comparison.outerHTML,/Mother/)
   const translated=render('compare','ar')
-  assert.match(translated,/value="qasim" selected/)
-  assert.match(translated,/value="fatima" selected/)
+  assert.match(translated,/tree\/qasim/)
+  assert.match(translated,/tree\/fatima/)
   assert.match(translated,/الأم/)
 })

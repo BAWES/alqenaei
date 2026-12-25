@@ -135,7 +135,7 @@ function stage(){
     </div>
     <nav class="under">
       ${!visit.read?button('read',icon('book')+t('اقرأ على مهلك','Read at my pace')):''}
-      ${button('transcript',icon('shelves')+t('النص والمصادر','Text & sources'))}
+      ${button('transcript',icon('shelves')+t('نص الحكاية','Full story text'))}
     </nav></section>`
 }
 function playLabel(){
@@ -197,7 +197,7 @@ function finale(c){
     <div>${eyebrow(c)}<h1>${t('تمّت الحكاية','Story complete')}</h1>
     <p>${tr(c.bridge)}</p>
     ${next?button('next-story','<span><small>'+t('الحكاية التالية','Next story')+'</small>'+tr(next.title)+'</span>'+icon('next'),'solid'):link('passport',icon('stamp')+t('شوف أختامك','See your stamps'),'solid')}
-    <div class="end-actions">${link('stories',t('كل الحكايات','All stories'))}${button('transcript',t('النص والمصادر','Text & sources'))}</div></div>
+    <div class="end-actions">${link('stories',t('كل الحكايات','All stories'))}${button('transcript',t('نص الحكاية','Full story text'))}</div></div>
   </section>`
 }
 function transcript(){
@@ -208,7 +208,7 @@ function transcript(){
       <div class="eyebrow">${num(tr(e.date))}</div><h3>${tr(e.title)}</h3>
       <p>${escape(GUIDE[id][lang])}</p>
       ${button('jump',icon('play')+t('اسمع من هنا','Listen from here'),'outline','data-index="'+j+'"')}
-      ${link('archive/event/'+id,t('الوثائق والمصادر','Record & sources'))}</article>`
+      ${link('archive/event/'+id,t('تفاصيل المشهد','Scene details'))}</article>`
   })}</div>`
 }
 const objectHere=()=>visit.book.chapter.scenes.find(s=>s.id===current().id).object
@@ -218,7 +218,7 @@ function pocket(revealed){
   return `<div class="pocket">
     <figure>${window.miniature(item.art)}<figcaption>${t('رسم تخيّلي','Illustration')}</figcaption></figure>
     <h3>${escape(question)}</h3>
-    ${revealed?`<p role="status">${escape(answer)}</p>`+link('archive/event/'+current().id,t('شوف المصدر','See evidence'),'outline'):
+    ${revealed?`<p role="status">${escape(answer)}</p>`+link('archive/event/'+current().id,t('تفاصيل المشهد','Scene details'),'outline'):
     button('reveal',t('اقلب البطاقة','Turn the card'),'solid')}
     ${button('return',t('ارجع للحكاية','Back to story'),revealed?'solid':'')}
   </div>`
@@ -317,7 +317,7 @@ function quiz(){
     <div>${many(options,(pair,i)=>button('answer',t(...pair),i===choice?'solid':'outline','data-option="'+i+'"'))}</div>
     <p role="status">${correct?t('صح!','That’s right!'):choice>=0?t('جرّب مرّة ثانية','Try again'):''}</p>
     ${correct?quizIndex===questions.length-1?link('passport',t('دفتر الأختام','My stamps'),'solid'):button('more',t('السؤال التالي','Next question'),'solid'):''}
-    ${link('archive/event/'+id,t('شوف الدليل','See evidence'))}</section>`
+    ${link('archive/event/'+id,t('تفاصيل المشهد','Scene details'))}</section>`
 }
 function resolve(hash){
   const [language,section,id,part]=hash.slice(1).split('/')

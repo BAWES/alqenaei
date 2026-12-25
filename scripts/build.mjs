@@ -1,5 +1,6 @@
 import {bind} from './bind.mjs'
-import {records,saveEdition} from './edition.mjs'
+import {records,saveEdition,visitorEdition} from './edition.mjs'
+import {validateTree} from './tree.mjs'
 import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {readArchive,gedcom} from './archive.mjs'
@@ -7,10 +8,12 @@ import {loadAudio,digest} from './audio.mjs'
 const source=path=>readFileSync(path,'utf8').replace(/\r\n/g,'\n')
 const uri=path=>'data:'+({'webp':'image/webp','woff2':'font/woff2','svg':'image/svg+xml'}[path.split('.').at(-1)])+';base64,'+readFileSync('assets/'+path).toString('base64')
 const reviewed=JSON.parse(source('data/reviewed.json'))
-for(const file of ['history','lineages','catalog','guide','narration','book']){
+for(const file of ['history','lineages','catalog','guide','narration','book','tree']){
   if(reviewed[file]!==digest(readFileSync('data/'+file+'.json')))throw new Error('Review the changes in '+file+' before building. See AGENTS.md.')
 }
-const {history,catalog}=readArchive()
+const {history,catalog}=visitorEdition(readArchive())
+const tree=JSON.parse(source('data/tree.json'))
+validateTree(tree,history,catalog)
 const book=JSON.parse(source('data/book.json'))
 const audio=loadAudio(history)
 const {guide,tracks}=audio
@@ -34,6 +37,7 @@ function page(offline){
  const script=[
    'window.HISTORY_DATA='+safe(history),
    'window.CATALOG='+safe(catalog),
+   'window.TREE_DATA='+safe(tree),
    'window.PUBLIC_GED='+safe(gedcom(history.people)),
    'window.GUIDE='+safe(guide),
    'window.TRACKS='+safe(tracks),

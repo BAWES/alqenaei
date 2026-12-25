@@ -60,7 +60,7 @@ test('web build is reproducible, pins its script and loads no third-party assets
    assert.equal(names.filter(s=>s.includes("  pictures/frame")).length,22)
    assert(file.includes(".cover{") && file.includes(".moment {"))
    assert(!file.includes('data:image/webp;base64,'))
-   assert(file.length<650000)
+   assert(file.length<720000) // Includes the fully offline bilingual tree.
    for(const entry of names){
      const [digest,name]=entry.split('  ')
      assert.equal(createHash('sha256').update(readFileSync(join(cwd,'dist',name))).digest('hex'),digest)
@@ -212,7 +212,9 @@ test('only the optional Diwaniya room contains the two outbound destinations',()
     assert.equal(room.match(/rel="noopener noreferrer" referrerpolicy="no-referrer"/g).length,2)
     assert.equal(room.match(/data-invitation=/g).length,2)
     for(const id of ['sisters','waqf','summer','dhow']){
-      assert.doesNotMatch(gather.render('diwaniya/'+id,lang),/bawes\.net/)
+      const card=gather.render('diwaniya/'+id,lang)
+      assert.doesNotMatch(card,/https?:|archive\/source|Record and sources|السجل والمصادر/i)
+      assert(card.includes('#'+lang+'/archive/event/'+id))
     }
   }
   for(const file of ['book','story','lineage','shelves','moments','notebook']){
@@ -227,7 +229,7 @@ test('the Diwaniya calendar remains personal and rejects invalid dates',()=>{
   for(const d of ['2027-01-01T02:45\r\nLOCATION:example','2027-02-29T03:30','2028-01-01T24:01'])assert.throws(()=>calendar(d))
 })
 
-test('each illustration has a bilingual question, a reveal and its own source link',()=>{
+test('each illustration has a bilingual question, a reveal and a local link to the scene',()=>{
   const {context,story}=fixture()
   vm.runInContext(readFileSync('app/miniatures.js','utf8'),context)
   // Exercise real renderers without a browser or public audio service.
@@ -246,6 +248,10 @@ test('each illustration has a bilingual question, a reveal and its own source li
         assert(!page.question.includes(object[lang][2]))
         assert(page.back.includes(object[lang][2]))
         assert(page.back.includes('#'+lang+'/archive/event/'+id))
+        assert(page.text.includes('#'+lang+'/archive/event/'+id))
+        for (const html of Object.values(page)) {
+          assert.doesNotMatch(html,/href="(?!#)|archive\/source|See evidence|Text & sources|Record & sources|شوف المصدر|النص والمصادر|الوثائق والمصادر/i)
+        }
         assert.doesNotMatch(page.back,/undefined/)
         assert.match(page.stage,/id="track"/)
         assert.doesNotMatch(page.end,/diwaniya|universe|kout|data-do="listen"|restart|autoplay/i)
