@@ -4,12 +4,12 @@ The owner is reviewing a private preview. The public GitHub repository and the p
 
 ## Source and target
 
-Use the final reviewed head of `heritage/museum` in [BAWES/alqenaei](https://github.com/BAWES/alqenaei). It contains the full stack. While the changes are open, `main` contains only the initial project description. If the owner later approves merges, integrate the catalogue, reader and museum in that order, adjusting each PR base as needed. Verify that main has the reviewed files before configuring a build from main.
+Use the final reviewed head of `heritage/riwaya` in [BAWES/alqenaei](https://github.com/BAWES/alqenaei). It contains the full stack. While the changes are open, `main` contains only the initial project description. If the owner later approves merges, integrate the catalogue, reader, museum and Arabic chapters in that order, adjusting each PR base as needed. Verify that main has the reviewed files before configuring a build from main.
 
 A disposable clean checkout can build the release on Linux. Use Node 22 or newer. There is no install step, server runtime, database, environment file, scheduled job, AI key or paid narration API.
 
 ```sh
-git clone --branch heritage/museum --single-branch https://github.com/BAWES/alqenaei.git museum-release
+git clone --branch heritage/riwaya --single-branch https://github.com/BAWES/alqenaei.git museum-release
 cd museum-release
 git rev-parse HEAD
 npm run check
@@ -24,7 +24,7 @@ Check the printed SHA against the exact reviewed head. Use a fresh output direct
 2. Include `index.html`, `pictures/`, `narration/`, `history.ged`, `alqenaei.json`, `records.jsonl` and `SHA256SUMS`. Verify the deployment uses all 58 MP3 tracks. A single-file copy of the web index would lose the art and audio. For the separate portable edition, `npm run offline` builds `offline/AlQenaei-Museum.html`. Keep this file off the web host by default.
 3. Use HTTPS. Serve HTML as UTF-8, MP3 as `audio/mpeg`, WebP as `image/webp` and SVG as `image/svg+xml`. Support audio byte-range requests. Let missing media return 404. Hash routes need no SPA catch-all rewrite. Preserve the inline script and its matching Content Security Policy. Disable automatic HTML minification, analytics injection, third-party scripts and font replacements.
 4. Revalidate the HTML, exports and checksums on update. Media URLs include a version digest. Make the CDN include the query string in its cache key, or revalidate all assets. Avoid a long media cache lifetime if the host ignores query strings. Publish atomically. Retain the last known good build for rollback, except files under withdrawal.
-5. Test behind a private staging URL using a fresh browser and an iPhone. Check the Arabic opening scene, English toggle, enlarged text, search, a maternal link, an unconnected profile, the story quiz and a filtered tour. Start the opening audio, pause, seek, switch to 0.8×, and let it advance. Switch languages and play again. Verify the email draft to Khalid@bawes.net with a public story title. Cancel without sending during QA. Test backup and restore with fictional names only.
+5. Test behind a private staging URL using a fresh browser and an iPhone. Check the Arabic opening scene, English toggle, enlarged text, search, a maternal link, an unconnected profile, the story quiz and a chapter exhibit. Tap ابدأ الحكاية on the map, pause, seek and switch to 0.8×. The scene must stop on its last word and remain visible. Choose the next scene, inspect the label on its illustration and return. Playback must stay paused until requested. Switch languages and play the English summary. Check that progress is saved only after choosing the option in دفتر الرحلة. Test clearing that save. Verify the email draft to Khalid@bawes.net with a public story title. Cancel without sending during QA. Test backup and restore with fictional names only.
 6. Confirm the browser makes no connections to ElevenLabs at playback. Audio and art load from the museum host. The host can log asset requests, including a recording slug. The web app has no telemetry. Review any hosting logs, caching policies and access to the contact mailbox before launch.
 
 ## Subdomain and rollback
@@ -35,8 +35,8 @@ Verify the certificate and the approved hostname over HTTPS. Confirm the home pa
 
 ```sh
 curl --fail --head "$BASE/"
-curl --fail --head "$BASE/pictures/sunset.webp"
-curl --fail --range 0-1023 --dump-header - --output /dev/null "$BASE/narration/diwan-ar.mp3"
+curl --fail --head "$BASE/pictures/fareej.webp"
+curl --fail --range 0-1023 --dump-header - --output /dev/null "$BASE/narration/lessons-ar.mp3"
 curl --fail --silent "$BASE/SHA256SUMS" | diff - dist/SHA256SUMS
 ```
 

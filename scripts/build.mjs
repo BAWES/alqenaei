@@ -12,7 +12,7 @@ for(const file of ['history','lineages','catalog','guide','narration']){
 const {history,catalog}=readArchive()
 const {guide,tracks,files}=loadAudio(history)
 const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c')
-const sheets=['app/style.css','app/notebook.css','app/museum.css'].map(source).join('\n')
+const sheets=['app/style.css','app/notebook.css','app/museum.css','app/riwaya.css','app/cabinet.css'].map(source).join('\n')
 const pictures=new Set()
 function styles(offline){
  return sheets.replace(/asset\(([\w.-]+)\)/g,(_,file)=>{
@@ -35,6 +35,8 @@ function page(offline){
    offline?'window.INLINE_AUDIO='+safe(Object.fromEntries([...files].map(([name,raw])=>[name,'data:audio/mpeg;base64,'+raw.toString('base64')]))):'',
    source('app/notebook.js'),
    source('app/audio.js'),
+   source('app/seals.js'),
+   source('app/cabinet.js'),
    source('app/main.js')
  ].join(';\n')
  if(/<\/script/i.test(script))throw new Error('Unexpected end tag')

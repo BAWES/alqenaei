@@ -33,7 +33,7 @@ const shapes={
  down:'M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4',
  print:'M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z',
 }
-function icon(id){return `<svg class="i ${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shapes[id]}"/></svg>`}
+function icon(id){return `<svg class="i ${id==='map'?'map-icon':id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shapes[id]}"/></svg>`}
 function brand(){
  return link('home',`<svg viewBox="0 0 66 66" aria-hidden="true" width="57" height="57" fill="currentColor">
  <path d="M3 53Q-2 10 33 2Q68 10 63 53Q33 70 3 53Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -43,12 +43,12 @@ function brand(){
  <span>${t('ذاكرة القناعات','AlQenaei')}<small>${t('A L Q E N A E I','Family archive')}</small></span>`,'brand')
 }
 const nav=()=>[
- ['home',t('الرئيسية','Home')],['timeline',t('الحكايات','Stories')],['tree',t('شجرة العائلة','Family tree')],
+ ['home',t('الفريج','Home')],['timeline',t('الحكايات','Stories')],['tree',t('شجرة العائلة','Family tree')],
  ['atlas',t('الأماكن','Places')],['diwaniya',t('الديوانية','Diwaniya')],['library',t('المكتبة','Library')]
 ]
 let big=false, currentShelf=0
 const guide=window.GUIDE, tracks=window.TRACKS
-const narr=window.createPlayer({t,icon,link,person,event:id=>by(events,id),language:()=>lang,art,tracks,guide,events})
+const narr=window.createPlayer({t,icon,language:()=>lang,tracks,guide,onEnd:finish,onStart:restart})
 
 function header(active){
  const links=join(nav(),([url,title])=>link(url,title,url===active?'current':''))
@@ -66,19 +66,336 @@ function header(active){
 }
 const topics=()=>({women:t('نساء من العائلة','Women’s lives'),community:t('الفريج والديوان','Community'),trade:t('التجارة والبحر','Maritime trade'),heritage:t('ذاكرة الفريج','Heritage'),education:t('التعليم','Education')})
 const evidence=()=>({account:t('رواية منقولة','Reported account'),report:t('بحث أو تقرير','Research or reporting'),document:t('سجلّ منشور','Published record')})
-function art(e){
- return ({origins:11,manama:7,manuscript:6,shop:1,waqf:1,bequest:6,hamdan:7,mecca:6,house:2,mosque:7,basra:10,lessons:13,diwan:0,school:5,summer:13,bombay:12,magazine:8,council:5,dhow:4,harbour:3,'schools-india':3,sisters:2,street:5,churchgate:3,television:9,documents:13,door:7,ghabga:0,lecture:13})[e.id]??4
-}
 const arrow=()=>icon('arrow')
 const lead=(kicker,heading,sub='')=>`<div class="lead"><span class="kicker">${kicker}</span><h1>${heading}</h1>${sub?`<p>${sub}</p>`:''}</div>`
 const displays=['diwan','sisters','bombay','magazine','shop','television','origins','manuscript','dhow','school','basra','door']
-const visit=['diwan','sisters','bombay','magazine','waqf']
+// The museum map is a thematic table of contents. Different eras share
+// its illustrated streets. Each event has exactly one place in the series.
+const chapters=[
+ ['school','من الديوان إلى المدرسة','شلون صار الطالب اللي سافر عشان يتعلّم مدير مدرسة في الكويت؟','المدرسة',43,37,['lessons','diwan','school','summer','council']],
+ ['door','البيت رقم ثمانية','نفس البيت، مرّة باسم الأب ومرّة باسم بنتَيه. شنو ظلّ من الفريج؟','بيت الأختين',49,84,['sisters','street','door']],
+ ['market','ثلاث نساء في السوق','نمشي على حدود دكّان لولوة. اسم جاره يودّينا من ورقة بيع إلى وقف ووصيّة.','السوق',24,69,['shop','waqf','bequest']],
+ ['quarter','شنو ورا اسم الفريج؟','نتتبّع اسم العايلة من نجد إلى البحرين والكويت، ونحلّ لغز مسجدٍ له اسمين.','المسجد',74,21,['origins','manama','manuscript','hamdan','mosque']],
+ ['letter','خيط من جهة الأم','من وثيقة في مكة إلى عرس في البصرة. شنو تكشف لنا كلمة وحدة عن القرابة؟','الرسائل',85,64,['mecca','house','basra']],
+ ['sea','ولد الأخ في بومباي','من تدريب في مكتب العمّ إلى مدرسة لعيال العرب. وبينهم شحنة شمع وانفجار في المينا.','المرفأ',10,41,['bombay','dhow','harbour','schools-india','churchgate']],
+ ['film','المجلّة اللي غيّرت دربه','بدر شاف مجلّة في الهند وراح بريطانيا يتعلّم الطيران. شلون رجع يحفظ تاريخ الكويت؟','الذاكرة',29,14,['magazine','television','documents']],
+ ['coffee','يمعة أهل','من غبقة رمضان لمحاضرة في الشويخ، نلقى بيوت الفريج مرّة ثانية بين صفحات كتاب.','الديوان',66,55,['ghabga','lecture']]
+].map(([key,name,hook,short,x,y,ids],i)=>({key,name,hook,short,x,y,ids,i}))
+const chapterOf=id=>chapters.find(c=>c.ids.includes(id))
+const chapterKey=key=>chapters.find(c=>c.key===key)
+// A visitor can turn one exhibit label over in each scene. These are
+// interpretive illustrations, never presented as scans of original material.
+const labels={
+ lessons:['folio','دفتر التاجر','قبل لا يصير الشيخ يوسف مدير مدرسة، شنو كان يكتب؟','كان يشتغل كاتب عند تاجر بالكويت لأربع سنين. ولما احتاجت المدرسة من يدعو لها، رجع يوسف للقلم وكتب مقالاً.'],
+ diwan:['coins','الخمسين روبية','شنو الفرق بين يوم تعهّد الشيخ ويوم دفع؟','يوم دعا الناس للتعاون، تعهّد بخمسين روبية. دفع المبلغ بعدين، لمّا تيسّر له. ما عندنا في هالرواية تاريخ الدفع.'],
+ school:['home','بيت الخالد','متى انفتح باب المباركية؟','كونا تذكر ٢٢ ديسمبر ١٩١١. وسيرة الشيخ يوسف على موقع العايلة تذكر ١٩١٢. خلّينا التاريخين عشان يظلّ الاختلاف واضح.'],
+ summer:['book','مكتبة الديوان','لو دخلت المكتبة أيام بدر، أي مجلّتين تقدر تقرا؟','المقتطف والهلال. وبدر نفسه يذكر دراسة الفقه ومطالعة كتاب الشيخ.'],
+ council:['coins','رسوم الجمارك','شلون تعيش المدرسة عقب ما يخلص التبرّع؟','كان تخصيص جزء من رسوم الجمارك للتعليم من الأفكار المطروحة. وفي أكتوبر ١٩٣٦ تشكّل مجلس المعارف.'],
+ sisters:['deed','ورقتين لبيت واحد','منو نلقى إذا قلبنا الورقة اللي عليها اسم محمد بن يوسف المطوّع؟','في ورقة ثانية نلقى اسم بنتَيه حصّة وشريفة. رقم ٨ في قائمة البيوت يضمّ التسميتين، ورقم ٧ ديوانية علي المطوّع.'],
+ street:['map','محضر البلدية','هل نقدر نرسم حدود الشارع عقب التوسعة؟','عندنا قرار اقتطاع أجزاء من ثلاثة بيوت سنة ١٩٤٩. هالمحضر بروحه ما يثبت شلون ومتى نفّذوا القرار.'],
+ door:['door','الباب الخشبي','أي تفصيل من المسجد حفظه أيوب غير الباب؟','رسم الليوان بعد. الرسم اللي تشوفه هني تخيّلي، ولوحات أيوب هي الشاهد اللي يذكره المصدر.'],
+ shop:['stall','حدود الدكّان','سلمان وسليمان جارين لدكّان لولوة. منو بالشمال؟','شمالاً دكّان سلمان بن سري. جنوباً دكّان سليمان بن قاسم. شرقاً بيت العبيدلي. فرق حرف واحد يدلّنا على جهتين مختلفتين.'],
+ waqf:['textiles','مخزن الأقمشة','منو من عيال الجار سلمان لقى له مكان في هالوثيقة؟','حسين بن سلمان بن سري كان واحد من الشهود. فاطمة هي صاحبة الوقف وولدها قاسم هو المستفيد.'],
+ bequest:['land','الوصيّة','ليش ما كتبنا اسم مريم على وصيّة الأرض؟','لقينا مريم بنت عثمان في وثيقة وقف بيت. الوصيّة اللي تحكي عنها نجاة الجاسم تخصّ أرض، واسم البنت الأوّل ما ورد في المقتطف.'],
+ origins:['map','دروب القصب','هل العايلة كلّها مشت بطريق واحد؟','بعض الأسر بقت في القصب. رواية العايلة تذكر الزبارة والبحرين والبصرة والكويت كوجهات مختلفة.'],
+ manama:['mosque','مسجد المنامة','شنو نعرف عن عمر القناعي؟','في رواية موقع العايلة، بنى مسجد في المنامة سنة ١٧٩٧. يبقى فرعه في الشجرة سؤال مفتوح.'],
+ manuscript:['folio','المخطوط','إذا اختلفوا في التاريخ، شنو السنة اللي نقدر نعتمد عليها؟','تاريخ النسخ الهجري ١٢١٣. في الميلادي نلقى ١٧٩٨ وفي قراءة ثانية قرابة ١٧٩٩.'],
+ hamdan:['home','جيران المسجد','شلون دلّوا على البيوت قبل أرقام الشوارع؟','حدّدوا بيوت حول مسجد ابن حمدان وبيوت حول مسجد المطوّع. أي مسجد تقصد؟ سؤال صغير يفرّق بين مجموعتين.'],
+ mosque:['mosque','اسم المسجد','كم مسجد هني إذا قلنا المطوّع والعَوْد؟','واحد. العَوْد لقب عبدالعزيز بن عبدالله المطوّع.'],
+ mecca:['paper','وثيقة مكّة','شنو صار يوم ٢٥ مارس ١٨٥١؟','هالتاريخ للوثيقة اللي تتكلّم عن إقامة أحمد في مكّة. نعرف اسم زوجته عائشة وولدهم محمد من رواية الأسرة، وتاريخ العرس ما نعرفه.'],
+ house:['deed','عقد البيت','منو اشترى الدار؟','سليمان بن بدر القناعي. ونقرا في وصف حدودها براحة الدولة وبيت عيال عبدالعزيز المطوّع.'],
+ basra:['rings','خبر العرس','شنو صلة سالم البدر بأمّ يوسف؟','سالم أخوها. كلمة «خاله» في خبر العرس تربط يوسف بفرع من جهة أمّه.'],
+ bombay:['pearl','تجارة اللؤلؤ','شلون تقاسموا الإخوان الشغل؟','حسين للتصدير، وسليمان للؤلؤ، وأحمد ويوسف لمتابعة المحل بالكويت.'],
+ dhow:['crate','صندوق الشمع','منو قاد البوم مرزوق؟','النوخذة يعقوب بشارة. رسالة حمد بن سلطان ذكرت اسمه وحمولة البوم، ألف ومية صندوق شمع.'],
+ harbour:['paper','شهادة من بومباي','هل حادث المينا كان على البوم مرزوق؟','ما عندنا ما يربطهم. رسالة الشمع سنة ١٩٤٣. أمّا حادث المينا فنقله مصدرنا عن دراسة حصّة الحربي لسنة ١٩٤٤ في سياق مكتب حسين.'],
+ 'schools-india':['school','مدرسة فيصل','شنو صار على فيصل يوم كبر؟','بحسب البيان، صار أوّل قنصل للكويت في بومباي. نفس المدينة اللي درس فيها وهو صغير.'],
+ churchgate:['school','مقرّ المدرسة','أي تاريخ ثابت عندنا؟','١٩٥٢ سنة اقتراح المدرسة. نعرف إن عيسى استأجر مقرّ وجهّزه، لكن يوم الافتتاح يحتاج لمصدر.'],
+ magazine:['flight','رحلة بدر','بأي وسيلة وصل بدر عشان يتعلّم الطيران؟','جمع السيارة والقطار والباخرة في سفرته إلى بريطانيا. والحافز كان مجلّة عن الطيران شافها في بومباي.'],
+ television:['tv','الحلقات الأربع','منو كان يسأل الشيخ يوسف؟','سيف مرزوق الشملان. فهرس العايلة يسجّل أربع حلقات من برنامج «صفحات من تاريخ الكويت».'],
+ documents:['archive','أرشيف بدر','وين نلقى ذكرياته بصوته المكتوب؟','في كتاب «رحلة مع قافلة الحياة». وشارك بدر سنة ١٩٧١ في تأسيس مركز الوثائق بالديوان الأميري.'],
+ ghabga:['cup','الغبقة','هل نقدر نحدّد يوم الغبقة من الفيديو؟','١٤ مايو ٢٠١٩ تاريخ نشر التغطية. يلفت عنوانها النظر إلى حضور الشباب، لكن يوم اللقاء نفسه ما تأكّدنا منه.'],
+ lecture:['landmarks','كتاب معالم','أي صفحة من الحكايات تردّنا لبيوت المدرسة؟','في الجزء الرابع من «معالم مدينة الكويت القديمة»، الصفحتين ١٩٧ و١٩٨، نلقى ديوانية علي وبيت حصّة وشريفة.']
+}
+function inspectItem(id){
+ const [piece,object,q,a]=labels[id]
+ const box=$('#inspect')
+ narr.pause()
+ box.innerHTML=`<article>
+ <button class="xinspect" aria-label="إغلاق" data-return>${icon('close')}</button>
+ <div class="framed">${window.cabinet.draw(piece)}</div>
+ <div class="kicker">من المعرض · ${object}</div>
+ <h2 id="question">${q}</h2>
+ <button class="btn" data-reveal>اقلب البطاقة ${arrow()}</button>
+ <div class="labelback" hidden><p>${a}</p>
+ <button class="btn" data-return>ارجع للحكاية</button></div></article>`
+ box.showModal()
+}
+
+
+const sceneInfo={
+ lessons:[0,'الكويت ثم الأحساء','يوسف يترك شغله ويسافر','الطالب في المجلس'],
+ diwan:[1,'الكويت','خمسون روبية من الشيخ يوسف','وعد في الديوان'],
+ school:[2,'الكويت','من قدّم البيت للمباركية؟','باب المباركية'],
+ summer:[3,'البصرة والكويت','وين كان بدر يقضي الصيف؟','صيف بين الكتب'],
+ council:[4,'الكويت','من يدفع مصاريف المدرسة كل سنة؟','رسوم الجمارك'],
+ sisters:[5,'الكويت','بيت واحد باسمين','وثيقتان لبيت واحد'],
+ street:[6,'الكويت','قرار يغيّر طريق المدرسة','قرار البلدية'],
+ door:[7,'الكويت','الباب اللي بقى في لوحة','الليوان المرسوم'],
+ shop:[20,'الكويت','دكّان لولوة وجاره الشمالي','جار لولوة'],
+ waqf:[1,'سوق البزّازة','شاهد على وقف فاطمة','أُضحية كل عام'],
+ bequest:[21,'الكويت','وصيّة بلا اسم أوّل','الأرض والبيت'],
+ origins:[11,'نجد والخليج','من القصب تفرّقت الدروب','دروب العائلة'],
+ manama:[18,'البحرين','فريج الجناعات في المنامة','مسجد عمر'],
+ manuscript:[6,'الكويت','حكايات بخطّ عثمان','سنة النسخ'],
+ hamdan:[19,'الكويت','بيوت حول مسجد ابن حمدان','مسجدان في الفريج'],
+ mosque:[7,'الكويت','منو العَوْد؟','لقب صار اسم مسجد'],
+ mecca:[13,'مكّة','تاريخ الإقامة أو الزواج؟','وثيقة الإقامة'],
+ house:[14,'الكويت','بيت نعرفه من جيرانه','براحة الدولة'],
+ basra:[10,'البصرة','كلمة في خبر العرس','خال يوسف'],
+ bombay:[9,'بومباي','تلميذ في مكتب العمّ','تجارة الإخوة'],
+ dhow:[8,'من بومباي إلى البصرة','ألف ومية صندوق على بوم مرزوق','رسالة الشحن'],
+ harbour:[10,'بومباي','يوم انفجر المينا','قطعة الحديد'],
+ 'schools-india':[11,'بومباي','عيال فاطمة وعيسى في الهند','مدارس هندية'],
+ churchgate:[12,'تشرش غيت','شلون صار المتدرّب مسؤول عن مدرسة؟','مدرسة لعيال العرب'],
+ magazine:[8,'من بومباي إلى بريطانيا','من مجلّة إلى مدرسة طيران','بدر والطيران'],
+ television:[9,'الكويت','مجلس على شاشة التلفزيون','أربع حلقات'],
+ documents:[15,'لندن والكويت','فكرة من متاحف لندن','مركز الوثائق'],
+ ghabga:[16,'الكويت','الشباب في الغبقة','تاريخ التغطية'],
+ lecture:[17,'الشويخ','الفريج يرجع للديوان','ليلة المحاضرة']
+}
+const seal=key=>window.sealIcon(key)
+const stepTitle=id=>sceneInfo[id][2]
+const eventOf=id=>by(events,id)
+const dateOf=id=>num(eventOf(id).date.ar)
+const stepCount=(c,n)=>`المشهد ${num(n+1)} من ${num(c.ids.length)}`
+const spanYears=c=>(c.key==='quarter'?'نحو ':'')+num(eventOf(c.ids[0]).year+' – '+eventOf(c.ids.at(-1)).year)
+const complete=new Set(),stamps=new Set(),cursors=new Map()
+const marker=c=>`<span class="seal${stamps.has(c.key)?' earned':''}">${seal(c.key)}</span>`
+const progressKey='alqenaei:visit:v1'
+let lastStory='',saveVisit=false
+function saveProgress(){
+ try{
+  if(saveVisit)window.localStorage.setItem(progressKey,JSON.stringify({read:[...complete],stamps:[...stamps],last:lastStory,positions:[...cursors.values()]}))
+  else window.localStorage.removeItem(progressKey)
+  return true
+ }catch{saveVisit=false;return false}
+}
+try{
+ const state=JSON.parse(window.localStorage.getItem(progressKey))
+ if(state&&Array.isArray(state.read)&&Array.isArray(state.stamps)){
+   for(const e of events)if(state.read.includes(e.id))complete.add(e.id)
+   for(const c of chapters)if(state.stamps.includes(c.key))stamps.add(c.key)
+   if(Array.isArray(state.positions)){
+     for(const e of events)if(state.positions.includes(e.id))cursors.set(chapterOf(e.id).key,e.id)
+   }
+   if(chapterOf(state.last))lastStory=state.last
+   saveVisit=true
+ }
+}catch{}
+function remember(id,done=false){
+ lastStory=id
+ cursors.set(chapterOf(id).key,id)
+ if(done)complete.add(id)
+ if(saveVisit)saveProgress()
+}
+function resumeId(c){
+ const here=cursors.get(c.key)
+ if(!here)return c.ids[0]
+ if(!complete.has(here))return here
+ return c.ids[c.ids.indexOf(here)+1]||c.ids[0]
+}
+const startButton=(id,title,cls='')=>`<button class="startstory ${cls}" data-listen="${id}">${icon('play')}${title}</button>`
+function chapterGrid(){
+ return `<div class="chaptergrid">${join(chapters,d=>`<article>
+ <button class="cover ${artClass(d.ids[0])}" data-land="${d.key}">${marker(d)}<span>الفصل ${num(d.i+1)} · ${d.name}</span></button>
+ <div>${join(d.ids,(id,i)=>link('story/'+id,`<b>${complete.has(id)?'✓':pad(i+1)}</b> ${stepTitle(id)}<bdi>${narr.time(id)}</bdi>`))}</div></article>`)}</div>`
+}
+function mapRoom(key){
+ const c=chapterKey(key)||chapterOf(lastStory)||chapters[0]
+ const target=resumeId(c)
+ const here=cursors.get(c.key)
+ const all=here===c.ids.at(-1)&&complete.has(here)
+ const began=here&&!all
+ return `<div class="riwaya">
+ <section class="port">
+  <div class="canvas"><div class="neighbourhood" role="group" aria-label="اختَر فصلاً من معالم الفريج">
+  ${join(chapters,d=>`<button data-land="${d.key}" style="--x:${d.x}%;--y:${d.y}%" class="land${c===d?' lit':''}" aria-label="الفصل ${num(d.i+1)} · ${d.name}" aria-pressed="${c===d}">${marker(d)}<span class="landname">${d.short}</span></button>`)}
+  </div></div>
+  <div class="invitation">
+   <div class="mapupper"><span class="goldtype">فريج القناعات</span>${link('passport',icon('book')+` دفتر الرحلة · ${num(stamps.size)} / ٨`,'passlink')}</div>
+   <div class="rtitle"><span>الفصل ${num(c.i+1)} من ٨</span><i></i><bdi>${spanYears(c)}</bdi></div>
+   <h1>${c.name}</h1>
+   <p>${c.hook}</p>
+   <div class="callout">
+    ${startButton(target,all?'اسمع من البداية':began?'كمّل · '+stepTitle(target):'ابدأ الحكاية')}
+    ${began?link('story/'+c.ids[0],'ارجع لأوّل مشهد','passlink'):all&&!stamps.has(c.key)?link('puzzle/'+c.key,'اجمع خَتم الفصل'+arrow(),'passlink'):`<span>${num(c.ids.length)} مشاهد · ${num(Math.round(c.ids.reduce((n,id)=>n+tracks[id].ar.duration,0)/60*2)/2).replace('.','٫')} د</span>`}
+   </div>
+   <div class="switcher"><button data-land="${chapters[(c.i+7)%8].key}" aria-label="الفصل السابق">${icon('back')}</button>
+    <button class="listopen" data-contents>${icon('queue')} الفصول الثمانية</button>
+    <button data-land="${chapters[(c.i+1)%8].key}" aria-label="الفصل التالي">${arrow()}</button></div>
+  </div>
+ </section>
+ <section class="indexroom wrap" id="contents" tabindex="-1">
+ <div class="rtitle"><span>خريطة تخيّلية للكويت</span><i></i>٨ فصول</div><h2>اختَر حكايتك</h2>
+ <p>ابدأ بأيّ فصل. عقب كل مشهد، أنت تختار متى تكمّل. وفي آخر الفصل، رتّب المعروضات عشان تجمع خَتمه.</p>
+ ${chapterGrid()}
+ </section>
+ <div class="wrap"><section class="doorways">${join([['tree','tree','شجرة العائلة','تتبّع القرابة بين اسمين'],['atlas','map','أطلس العائلة','شوف وين صارت الحكايات'],['diwaniya','coffee','الديوانية','سوالف ومواضيع للأهل']],([path,i,a,b])=>link(path,icon(i)+`<div><h3>${a}</h3>${b}</div>`+arrow()))}</section>
+ <section class="sendline"><h2>تعرف حكاية ثانية؟</h2>${link('contribute','شاركنا حكاية'+arrow(),'btn')}</section></div></div>`
+}
+function artClass(id){
+ return ['origins','manuscript','mosque','waqf','basra','magazine','television'].includes(id)?'scene'+sceneInfo[id][0]:'frame'+sceneInfo[id][0]
+}
+function restart(){
+ const stage=$('.finished')
+ if(!stage)return
+ stage.classList.remove('finished')
+ $('.endlabel').textContent=$('.endlabel').dataset.initial
+ $('.continue').classList.remove('gold')
+}
+function finish(key){
+ if(lang!=='ar')return
+ remember(key,true)
+ const node=$('.theatre')
+ if(!node)return
+ node.classList.add('finished')
+ $('.endlabel').textContent='انتهى المشهد'
+ $('.continue').classList.add('gold')
+}
+function performancePage(e){
+ const id=e.id,c=chapterOf(id),ix=c.ids.indexOf(id),next=c.ids[ix+1],back=c.ids[ix-1]
+ const follow=next?startButton(next,`التالي · ${stepTitle(next)}`,'continue'):link('puzzle/'+c.key,'رتّب المعروضات واجمع الخَتم'+arrow(),'continue')
+ return `<div class="watch">
+ <section class="theatre">
+ <div class="watchnav">
+  ${link('chapter/'+c.key,icon('map')+' الفريج','mapback')}
+  <button data-index aria-label="مشاهد الفصل · ${c.name}">${icon('queue')} ${c.name}</button>
+  ${link('passport',icon('book')+`<span>دفتر الرحلة</span>`,'mapback')}</div>
+ <div class="filmstrip" aria-label="${stepCount(c,ix)}">${join(c.ids,(k,i)=>link('story/'+k,`<span>${stepCount(c,i)} · ${stepTitle(k)}</span>`,k===id?'now':complete.has(k)?'done':''))}</div>
+ <div class="stage">
+ <div class="still ${artClass(id)}">
+ <button class="inspect" data-inspect="${id}" aria-haspopup="dialog">${icon('search')} ${labels[id][1]}</button><span>${sceneInfo[id][1]} · ${dateOf(id)}</span></div>
+ <div class="reading">
+  <div class="rtitle"><span>${stepCount(c,ix)}</span><i></i><span class="endlabel" data-initial="${sceneInfo[id][3]}" role="status">${sceneInfo[id][3]}</span></div>
+  <h1>${stepTitle(id)}</h1>
+  ${narr.frame(e)}
+  <div class="watchfoot">${follow}
+   <button class="readlink" data-text>${icon('book')} النص الكامل</button></div>
+ </div></div>
+ </section>
+ <div class="wrap undertitle"><details class="sceneindex"><summary>مشاهد الفصل · ${c.name}</summary>
+ <div>${join(c.ids,(k,j)=>link('story/'+k,`<span>${num(j+1)} · ${stepTitle(k)}</span> <bdi>${narr.time(k)}</bdi>`,k===id?'here':''))}</div></details>
+ <article class="transcript" tabindex="-1">
+ <div class="rtitle"><span>الحكاية بصوت أبو صقر</span><i></i>صوت ورسم تخيّليّان بالذكاء الاصطناعي</div>
+ <h2>${e.title.ar}</h2><p data-caption="${id}">${narr.script(guide[id].ar)}</p>
+ <div class="actions"><button class="btn" data-relisten>${icon('play')} اسمع من البداية</button>
+ ${next?link('story/'+next,'اقرأ المشهد التالي'+arrow(),'textlink'):link('puzzle/'+c.key,'اجمع الخَتم'+arrow(),'textlink')}</div></article>
+ <div class="context"><article>
+ <h2>من السجلّ</h2><p>${label(e.text)}</p>${refs(e.sources,e.locator)}
+ <div class="actions">${link('contribute/'+id,'إضافة أو تصحيح','textlink')}<button class="textlink" data-print>${icon('print')} طباعة</button></div></article>
+ <aside>${e.people.length?`<h3>الأسماء في الشجرة</h3>${chips(e.people.map(person),'tree')}`:''}
+ <h3>على الخريطة</h3>${chips(e.places.map(pid=>by(places,pid)),'atlas')}
+ ${id==='bequest'?link('tree/l-maryam-waqf','وقف بيت مريم'+arrow(),'textlink'):''}
+ ${back?link('story/'+back,icon('back')+' السابق · '+stepTitle(back),'textlink'):''}</aside></div></div></div>`
+}
+
+function passport(){
+ return `<div class="passport wrap page">
+ <div class="rtitle">فريج القناعات <i></i> ${link('home','خريطة الفريج'+arrow(),'textlink')}</div>
+ <h1>دفتر الرحلة</h1>
+ <p>جمعت ${num(stamps.size)} من ٨ أختام. ${stamps.size===8?'اكتمل دفتر الرحلة! اختَر حكايتك المفضّلة واسمعها مع الأهل.':'كل فصل له خَتم. رتّب معروضاته الثلاثة عشان تحصّل عليه.'}</p>
+ <div class="stampgrid">${join(chapters,c=>link('chapter/'+c.key,marker(c)+`<span>${c.name}</span><small>${stamps.has(c.key)?'حصلت على الخَتم':num(c.ids.filter(id=>complete.has(id)).length)+' من '+num(c.ids.length)+' مشاهد'}</small>`))}</div>
+ <section class="remember"><button class="btn" aria-pressed="${saveVisit}" data-visit-save>${saveVisit?'امسح الحفظ من هالجهاز':'احفظ تقدّمي على هالجهاز'}</button>
+ <p role="status" id="saved">${saveVisit?'إذا رجعت بنفس المتصفّح، تلقى أختامك وآخر مشهد سمعته.':'الحفظ اختياري. نخزّن بس أرقام المشاهد والأختام في هالمتصفّح. بدون حفظ، تنتهي الرحلة إذا سكّرت الصفحة أو حدّثتها.'}</p></section>
+ </div>`
+}
+function puzzle(key){
+ const c=chapterKey(key)||chapters[0]
+ const next=chapters[c.i+1]
+ const won=stamps.has(c.key)
+ return `<div class="exhibit" data-case="${c.key}"><div class="wrap">
+ <div class="watchnav">${link('chapter/'+c.key,icon('map')+' الفريج')}<span>الفصل ${num(c.i+1)} من ٨</span>${link('passport','دفتر الرحلة '+icon('book'))}</div>
+ <h1>${c.name}</h1>
+ ${won?`<div class="award">
+ ${marker(c)}<h2>حصلت على خَتم «${c.short}»</h2>
+ <p>في دفتر رحلتك ${num(stamps.size)} من ٨ أختام</p>
+ <div class="actions">${next?link('chapter/'+next.key,'الفصل التالي · '+next.name+arrow(),'startstory'):link('passport','شوف أختامك','startstory')}
+ ${link('home','اختَر من الفريج','passlink')}</div><button class="retrycab" data-retry>أعد ترتيب المعروضات</button></div>`:
+ `<div class="casework">${window.cabinet.render(c.key)}</div>`}
+ <div class="actions">${link('story/'+c.ids.at(-1),icon('back')+' ارجع للمشهد الأخير','passlink')}
+ ${!won&&next?link('chapter/'+next.key,'تخطَّ التحدّي'+arrow(),'passlink'):''}</div></div></div>`
+}
+function gotoStory(id){
+ // Keep play() in the user's click event, including on iOS. No queued
+ // navigation or timer may trigger a different scene.
+ if(!chapterOf(id))return
+ if(lang==='ar')remember(id)
+ if(location.hash!=='#'+lang+'/story/'+id){
+   history.pushState(null,'','#'+lang+'/story/'+id)
+   render()
+ }
+ narr.play(id)
+}
+function explore(el){
+ if(el.dataset.inspect)inspectItem(el.dataset.inspect)
+ if(el.matches('[data-return]'))$('#inspect').close()
+ if(el.matches('[data-reveal]')){
+    el.hidden=true
+    $('.labelback').hidden=false
+    $('.labelback button').focus()
+ }
+ if(el.dataset.land){
+   history.pushState(null,'','#ar/chapter/'+el.dataset.land)
+   render()
+ }
+ if(el.matches('[data-index]')){
+    narr.pause()
+    const node=$('.sceneindex')
+    node.open=true
+    node.querySelector('summary').focus()
+    node.scrollIntoView({block:'start'})
+ }
+ if(el.matches('[data-text],[data-contents]')){
+    narr.pause()
+    const dest=$(el.matches('[data-text]')?'.transcript':'#contents')
+    dest.focus({preventScroll:true})
+    dest.scrollIntoView({block:'start'})
+ }
+ if(el.matches('[data-relisten]')){
+    narr.stop()
+    window.scrollTo(0,0)
+    $('.vplay').focus({preventScroll:true})
+    narr.play($('.voicebox').dataset.reader)
+ }
+ if(el.matches('[data-visit-save]')){
+    saveVisit=!saveVisit
+    const saved=saveProgress()
+    render()
+    if(!saved)$('#saved').textContent='المتصفّح ما يسمح بالحفظ. تقدّمك موجود بهالصفحة بس.'
+    $('[data-visit-save]').focus()
+ }
+ if(el.matches('[data-piece],[data-retry]')){
+   const key=$('[data-case]').dataset.case
+   if(el.matches('[data-retry]')){
+     window.cabinet.reset(key)
+     $('.award').outerHTML=`<div class="casework">${window.cabinet.render(key)}</div>`
+   }else if(window.cabinet.choose(key,Number(el.dataset.piece))){
+     stamps.add(key)
+     if(saveVisit)saveProgress()
+     render()
+     return
+   }else $('.casework').innerHTML=window.cabinet.render(key)
+   $('.cabinet h2')?.focus({preventScroll:true})
+ }
+}
+
+
 function readButton(e,style='btn'){
  return `<button data-listen="${e.id}" aria-label="${t('استمع إلى','Listen to')} ${label(e.title)}" class="${style}">
  ${icon('play')}<span>${t('استمع','Listen')}</span> <bdi>${narr.time(e.id)}</bdi></button>`
 }
 function card(e){
- return `<article class="tale"><div class="art scene${art(e)}">
+ return `<article class="tale"><div class="art ${artClass(e.id)}">
  ${readButton(e,'soundtag')}</div>
  <div class="tagline"><span>${topics()[e.topic]}</span><i></i><time>${num(label(e.date))}</time></div>
  <h3>${link('story/'+e.id,label(e.title))}</h3></article>`
@@ -95,11 +412,12 @@ function trailCards(){
  `<div class="art scene${pic}"></div><div><small>${num(order.length)} ${t('محطات','stops')}</small><h3>${t(ar,en)}</h3></div>${arrow()}`))}</div>`
 }
 function home(){
+ if(lang==='ar')return mapRoom()
  return `<section class="opening"><div class="wrap"><div class="welcome">
  <div class="eyebrow">${t('متحف العائلة','Family museum')}<i></i>${t('الكويت','Kuwait')}</div>
  <h1>${t('ذاكرة القناعات','AlQenaei')}</h1>
  <p>${t('من بيوت الفريج إلى موانئ الهند، اسمع حكايات عائلة القناعات واكتشف صلاتها عبر الأجيال.','From the lanes of old Kuwait to the ports of India, hear the stories of a family across generations.')}</p>
- <div class="actions"><button class="btn brass" data-tour="visit">${icon('play')}${t('ابدأ الجولة الصوتية','Start audio tour')}</button>
+ <div class="actions"><button class="btn brass" data-listen="lessons">${icon('play')}${t('ابدأ الجولة الصوتية','Hear the first summary')}</button>
  ${link('tree',icon('tree')+t('شجرة العائلة','Family tree'),'btn outline')}</div>
  </div></div></section>
  <div class="wrap">
@@ -123,17 +441,17 @@ function refs(ids,locator){
 const chips=(records,path)=>`<div class="chips">${join(records,r=>link(path+'/'+r.id,label(r.name)))}</div>`
 const entries=items=>join(items,e=>link('story/'+e.id,`<time>${label(e.date)}</time><div><span class="meta">${topics()[e.topic]}</span><h3>${label(e.title)}</h3></div>${arrow()}`,'entry'))
 function story(e){
+ if(lang==='ar')return performancePage(e)
  const idx=events.indexOf(e),prev=events[idx-1],next=events[idx+1]
  const excerpt=guide[e.id][lang]
  return `<div class="wrap page exhibition">
  <div class="backline">${link('timeline',icon('back')+t('جميع الحكايات','All stories'),'textlink')}
  <span>${pad(idx+1)} / ${num(events.length)}</span></div>
- <article class="spotlight"><div class="painting"><div class="art scene${art(e)}"></div><small>${t('رسم تخيّلي حديث','Contemporary illustration')}</small></div>
+ <article class="spotlight"><div class="painting"><div class="art ${artClass(e.id)}"></div><small>${t('رسم تخيّلي حديث','Contemporary illustration')}</small></div>
  <div><div class="eyebrow">${topics()[e.topic]} <i></i> ${num(label(e.date))}</div>
  <h1>${label(e.title)}</h1>
- <div class="actions">${readButton(e)}<button data-tour="all" data-start="${e.id}" class="textlink">${icon('queue')}${t('استماع متواصل','Play in order')}</button></div>
- <p class="spoken" data-caption="${e.id}">${narr.script(excerpt)}</p>
- <small>${t('تعليق صوتي مولّد بالذكاء الاصطناعي · أبو صقر','AI narration · Georgia')}</small></div></article>
+ <div class="enframe">${narr.frame(e)}</div><p class="transcript"><span data-caption="${e.id}">${narr.script(excerpt)}</span></p>
+ <small>${t('تعليق صوتي مولّد بالذكاء الاصطناعي · أبو صقر','English summary · AI narration by Georgia')}</small></div></article>
  <div class="context"><article><div class="eyebrow">${evidence()[e.evidence]}</div>
  <h2>${t('وراء الحكاية','Behind the story')}</h2><p class="prose">${label(e.text)}</p>
  ${refs(e.sources,e.locator)}
@@ -147,16 +465,17 @@ function story(e){
  <div class="twoway">${prev?link('story/'+prev.id,`<small>${t('السابقة','Previous')}</small>${label(prev.title)}`):'<span></span>'}
  ${next?link('story/'+next.id,`<small>${t('التالية','Next')}</small>${label(next.title)}`):link('quiz',t('اختبر ذاكرتك','Try the quiz'))}</div></div>`
 }
-let pick='all',eraYear=0,layout='gallery'
+let pick='all',eraYear=0,layout='gallery',seriesView=true
 function timeline(){
  const era=`<select id="era" aria-label="${t('الفترة','Period')}"><option value="0">${t('كل الفترات','Every period')}</option>${join([1700,1800,1900,2000],y=>`<option value="${y}" ${y===eraYear?'selected':''}>${num(y)} – ${num(y+99)}</option>`)}</select>`
  return `<div class="wrap page">
  <div class="headingpair">${lead(t('متحف العائلة','Family museum'),t('حكايات العائلة','Family stories'))}
- <button class="btn" data-tour="filter">${icon('play')}${t('استمع بالترتيب','Listen in order')}</button></div>
+ ${link(lang==='ar'?'home':'journey/diwan',t('خريطة الفصول','Explore story trails'),'btn')}</div>
  <div class="tabs modes">
- <button data-layout="gallery" aria-pressed="${layout==='gallery'}">${t('المعرض','Gallery')}</button>
- <button data-layout="list" aria-pressed="${layout==='list'}">${t('الخط الزمني','Timeline')}</button>
- ${link('journey/women',t('الجولات','Tours'))}${link('quiz',t('المسابقة','Quiz'))}</div>
+ ${lang==='ar'?`<button data-layout="chapters" aria-pressed="${seriesView}">الفصول</button>`:''}
+ <button data-layout="gallery" aria-pressed="${layout==='gallery'&&(lang==='en'||!seriesView)}">${t('المعرض','Gallery')}</button>
+ <button data-layout="list" aria-pressed="${layout==='list'&&(lang==='en'||!seriesView)}">${t('الخط الزمني','Timeline')}</button>
+ ${lang==='ar'?link('passport','دفتر الرحلة'):link('journey/women','Tours')}${link('quiz',t('المسابقة','Quiz'))}</div>
  <div class="filters"><div class="chips" id="topics">${join(Object.entries({all:t('الكل','All'),...topics()}),([id,text])=>`<button data-topic="${id}" aria-pressed="${id===pick}">${text}</button>`)}</div>${era}</div>
  <div id="rows"></div></div>`
 }
@@ -164,14 +483,17 @@ function filtered(){
  return events.filter(e=>(pick==='all'||pick===e.topic)&&(!eraYear||Math.floor(e.year/100)*100===eraYear))
 }
 function filter(){
+ const grouped=lang==='ar'&&seriesView
+ if($('.filters'))$('.filters').hidden=grouped
+ if(grouped){
+   $('#rows').innerHTML=chapterGrid()
+   return
+ }
  pick=$('#topics [aria-pressed=true]').dataset.topic
  eraYear=Number($('#era').value)
  const items=filtered()
- const play=$('[data-tour="filter"]')
- if(play)play.disabled=!items.length
  $('#rows').innerHTML=`<p role="status">${t('عدد الحكايات','Stories')} · ${num(items.length)}</p>`+
  (items.length?(layout==='gallery'?`<div class="artwall">${join(items,card)}</div>`:entries(items)):`<p>${t('جرّب فترة أو موضوعاً آخر.','Try another time period or topic.')}</p>`)
- narr.reflect()
 }
 function contribute(id){
  const e=by(events,id)
@@ -208,7 +530,7 @@ function quiz(){
  const [id,ar,en,choices]=questions[i]
  return `<div class="wrap page measure quiz">
  <div class="eyebrow">${t('اختبر ذاكرتك','Test your memory')} · ${num(i+1)} / ${num(questions.length)}</div>
- <div class="art scene${art(by(events,id))}"></div><h1>${t(ar,en)}</h1>
+ <div class="art ${artClass(id)}"></div><h1>${t(ar,en)}</h1>
  <div id="choices">${join(choices,([a,b],j)=>`<button data-answer="${j}">${t(a,b)}</button>`)}</div>
  <div role="status" id="feedback"></div></div>`
 }
@@ -311,15 +633,19 @@ const trails=[
  ['houses',2,'بيوت الفريج','Houses of the quarter',['hamdan','house','mosque','sisters','street','door']]
 ]
 function journey(key,slug){
+ if(lang==='ar'){
+   const c=chapterKey(({women:'market',diwan:'school',overseas:'sea',houses:'door'})[key])||chapters[0]
+   return chapterOf(slug)?performancePage(eventOf(slug)):mapRoom(c.key)
+ }
  const [id,pic,ar,en,order]=trails.find(row=>row[0]===key)||trails[0]
  const i=Math.max(0,order.indexOf(slug)),e=by(events,order[i])
  const index=join(trails,([k,img,a,b])=>link('journey/'+k,t(a,b),k===id?'active':''))
  return `<div class="wrap page">
  ${lead(t('اقرأ القصة على فصول','Read in chapters'),t('مسارات الحكايات','Story trails'))}
  <div class="chips">${index}</div>
- <div class="actions journeyplay"><button data-tour="${id}" data-start="${e.id}" class="btn">${icon('play')}${t('استمع للجولة','Listen to tour')}</button>
+ <div class="actions journeyplay"><button data-listen="${e.id}" class="btn">${icon('play')}${t('استمع للمشهد','Listen to summary')}</button>
  ${link('timeline',t('كل الحكايات','All stories'),'textlink')}</div>
- <div class="feature"><div class="art scene${art(e)}"></div><div>
+ <div class="feature"><div class="art ${artClass(e.id)}"></div><div>
  <span class="kicker">${t(ar,en)} · ${num(i+1)} / ${num(order.length)}</span>
  <h2>${label(e.title)}</h2><small>${label(e.date)} · ${evidence()[e.evidence]}</small>
  <p class="spoken" data-caption="${e.id}">${narr.script(guide[e.id][lang])}</p>
@@ -439,6 +765,7 @@ function about(){
  <p>${t('التواريخ تقرّب زمن الحدث حين نجهله، وليست بالضرورة تواريخ حياة الأشخاص. تتبع كل قصة إحالاتها. وصف الوثيقة في كتاب لا يعني أننا عاينّا أصلها. رسوم المشاهد مولّدة بالذكاء الاصطناعي للتوضيح.','When the date is uncertain we give an approximate period. Dates beside names can mark activity. Each story credits its sources. A record described in a book does not imply inspection of the original deed. AI illustrations evoke the period and are not documentary images.')}</p>
  <h2>${t('خصوصيتك والتصحيح','Privacy and corrections')}</h2>
  <p>${t('يبقى الدفتر في ذاكرة هذه الصفحة حتى تغلقها أو تعيد تحميلها. صدّر نسخة مشفّرة قبل المغادرة. لا تُرسل الملاحظات أو عمليات البحث إلى خادم. تخضع الروابط الخارجية لسياسة ناشرها.','Your notebook lives in this page until you close or reload it. Export an encrypted copy before leaving. Searches and notes stay on this device. External links use the publisher’s privacy policy.')}</p>
+ <p>${t('إذا اخترت الحفظ في دفتر الرحلة، يخزّن هالمتصفّح أرقام المشاهد والأختام وآخر مشهد. تقدر تمسح الحفظ من نفس الدفتر. ما يشمل دفتَرك الخاص.','Optional visit progress saves only public scene IDs, stamps and your last scene in this browser. Clear it in the Arabic visit book. Private notebooks stay separate.')}</p>
  <p>${t('للتصحيح أو طلب الإزالة، تواصل مع صاحب المشروع على انفراد مع عنوان الصفحة ورقم السجل. لا تضع معلومات خاصة في التعليقات العامة. قد تبقى نسخ من الإصدارات السابقة خارج سيطرتنا.','For a correction or removal, contact the maintainer privately with the page and record reference. Keep personal details off public issues. Independent copies of earlier versions may survive.')}</p>
  ${link('contribute',t('راسل خالد','Email Khalid'),'btn')} <button class="textlink" data-correction>${t('إعداد طلب خاص','Prepare private request')}</button>
  <div id="request"></div>
@@ -475,22 +802,25 @@ function find(q){
  $('#results').innerHTML=rows.length?join(rows.sort((a,b)=>b.score-a.score),r=>r.html):t('لا نتائج. جرّب اسماً أقصر.','No matches. Try a shorter name.')
 }
 function search(){
+ narr.pause()
  dialog.innerHTML=`<div>${icon('search')}<input autocomplete="off" maxlength="90" type="search" id="query" autofocus
  aria-label="${t('البحث','Search')}" placeholder="${t('ابحث عن اسم أو مكان أو سنة','Search for a name, place or year')}">
  <button data-close aria-label="${t('إغلاق','Close')}">${icon('close')}</button></div><section id="results"></section>`
  find('');dialog.showModal();$('#query').focus()
 }
 function render(){
+ narr.stop()
  if(dialog.open)dialog.close()
+ if($('#inspect')?.open)$('#inspect').close()
  const [language,section='home',id,chapter]=location.hash.slice(1).split('/')
  lang=language==='en'?'en':'ar'
  document.documentElement.lang=lang
  document.documentElement.dir=t('rtl','ltr')
  const e=by(events,id)
  const expanded=section==='tree'&&!!$('.panorama')?.open
- const pages={home,quiz,contribute:()=>contribute(id),diwaniya:()=>diwaniya(id),journey:()=>journey(id,chapter),tree:()=>tree(id),timeline,story:()=>e?story(e):timeline(),atlas:()=>atlas(id),library:()=>library(id),about,notebook:()=>'<div id="notebook" class="wrap page"></div>'}
+ const pages={home,chapter:()=>lang==='ar'?mapRoom(id):home(),passport:()=>lang==='ar'?passport():home(),puzzle:()=>lang==='ar'?puzzle(id):home(),quiz,contribute:()=>contribute(id),diwaniya:()=>diwaniya(id),journey:()=>journey(id,chapter),tree:()=>tree(id),timeline,story:()=>e?story(e):timeline(),atlas:()=>atlas(id),library:()=>library(id),about,notebook:()=>'<div id="notebook" class="wrap page"></div>'}
  route=Object.hasOwn(pages,section)?section+(id?'/'+id:'')+(chapter?'/'+chapter:''):'home'
- header(['story','journey','quiz'].includes(section)?'timeline':section)
+ header(['story','journey','quiz'].includes(section)?'timeline':section==='chapter'?'home':section)
  window.Notebook.beforeRoute()
  main.innerHTML=(Object.hasOwn(pages,section)?pages[section]:home)()
  if($('#rows'))filter()
@@ -503,7 +833,7 @@ function render(){
    }
  }
  if(expanded&&panorama)panorama.open=true
- narr.route(section)
+ document.documentElement.classList?.toggle('immersive',!!$('.port,.theatre,.exhibit'))
  if($('#notebook'))window.Notebook.mount($('#notebook'),lang)
  document.title=(section==='home'?'':(main.querySelector('h1')?.textContent||'')+' · ')+t('ذاكرة القناعات','AlQenaei')
  main.focus({preventScroll:true})
@@ -520,6 +850,7 @@ function download(name,text,type='application/octet-stream'){
 document.addEventListener('click',ev=>{
  const el=ev.target.closest('button,a')
  if(ev.target===dialog)dialog.close()
+ if(ev.target===$('#inspect'))$('#inspect').close()
  if(!el||el.closest('#notebook'))return
  if(el.matches('[data-search]'))search()
  if(el.matches('[data-size]')){
@@ -527,21 +858,19 @@ document.addEventListener('click',ev=>{
    document.documentElement.classList.toggle('large',big)
    el.setAttribute('aria-pressed',big)
  }
- if(el.dataset.audio)narr.press(el.dataset.audio)
- if(el.dataset.listen)narr.play(el.dataset.listen)
- if(el.dataset.tour){
-   const key=el.dataset.tour
-   const tour=key==='visit'?visit:key==='filter'?filtered().map(e=>e.id):key==='all'?events.map(e=>e.id):trails.find(r=>r[0]===key)[4]
-   narr.play(el.dataset.start||tour[0],tour,true)
- }
+ if(el.dataset.listen)gotoStory(el.dataset.listen)
+ if(el.matches('[data-rewind]'))narr.rewind()
+ if(el.matches('[data-speed]'))narr.speed()
+ if(lang==='ar')explore(el)
+ if(el.matches('#hamb'))narr.pause()
  if(el.dataset.shelf){
    currentShelf=(currentShelf+Number(el.dataset.shelf)+displays.length/4)%(displays.length/4)
    $('#shelf').innerHTML=shelf()
    $('#position').textContent=pad(currentShelf+1)+' / '+pad(displays.length/4)
-   narr.reflect()
- }
+   }
  if(el.dataset.layout){
-   layout=el.dataset.layout
+   if(lang==='ar')seriesView=el.dataset.layout==='chapters'
+   if(el.dataset.layout!=='chapters')layout=el.dataset.layout
    for(const b of document.querySelectorAll('[data-layout]'))b.setAttribute('aria-pressed',b===el)
    filter()
  }
@@ -549,7 +878,7 @@ document.addEventListener('click',ev=>{
  if(el.matches('[data-next-question]')){answers.push(+el.dataset.nextQuestion);render()}
  if(el.matches('[data-again]')){answers=[];render()}
  if(el.matches('[data-close]')||el.closest('#results'))dialog.close()
- if(el.matches('[data-lang]'))location.hash=t('en','ar')+'/'+route
+ if(el.matches('[data-lang]'))location.hash=t('en','ar')+'/'+(['chapter','passport','puzzle'].includes(route.split('/')[0])?'home':route)
  if(el.matches('.skip')){ev.preventDefault();main.focus()}
  if(el.matches('#hamb'))el.setAttribute('aria-expanded',$('nav').classList.toggle('open'))
  if(el.matches('a[href^="#"]')){$('nav').classList.remove('open');$('#hamb').setAttribute('aria-expanded','false')}
@@ -560,7 +889,7 @@ document.addEventListener('click',ev=>{
  if(el.matches('[data-calendar]')&&$('#when').reportValidity()){
    download('diwaniya.ics',calendar($('#when').value),'text/calendar;charset=utf-8')
  }
- if(el.matches('[data-print]'))window.print()
+ if(el.matches('[data-print]')){narr.pause();window.print()}
  if(el.matches('[data-export]')){
    const ged=el.dataset.export==='ged'
    download(ged?'alqenaei.ged':'alqenaei.json',ged?window.PUBLIC_GED:JSON.stringify({history:window.HISTORY_DATA,catalog:window.CATALOG,guide},null,2))
@@ -574,7 +903,9 @@ document.addEventListener('click',ev=>{
  }
  if(el.matches('[data-save]'))download('request.txt',$('#action').value+' — '+$('#record').value)
 })
-document.addEventListener('input',e=>{if(e.target.id==='query')find(e.target.value)
+document.addEventListener('input',e=>{
+ if(e.target.id==='seek')narr.seek(Number(e.target.value))
+ if(e.target.id==='query')find(e.target.value)
  if(e.target.id==='person-filter'){
    const terms=normalized(e.target.value).trim().split(/\s+/)
    let count=0
@@ -594,6 +925,7 @@ document.addEventListener('change',e=>{
  if(['from','to'].includes(el.id))$('.trail').innerHTML=connection(person($('#from').value),person($('#to').value))
 })
 document.addEventListener('keydown',e=>{
+ if($('#inspect')?.open)return
  if(e.key==='Escape'){$('nav').classList.remove('open');$('#hamb').setAttribute('aria-expanded','false')}
  if(e.key==='Enter'&&e.target.id==='query')$('#results a')?.click()
  if(!dialog.open&&!e.target.closest('input,select,textarea,[contenteditable]')&&(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))){e.preventDefault();search()}

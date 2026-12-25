@@ -1,10 +1,10 @@
 # ذاكرة القناعات · AlQenaei
 
-![Contemporary illustration of Kuwait's waterfront](assets/sunset.webp)
+![Contemporary illustration of Kuwait's waterfront](assets/fareej.webp)
 
 مبادرة مستقلة لحفظ ذاكرة عائلة القناعات في الكويت. تصفّح الشجرة، وامشِ بين بيوت الفريج، واسمع حكاية الديوان من أكثر من مصدر. يمكنك إضافة فرعك وتدوين سوالف الأهل في دفتر خاص. احفظ نسخة مشفّرة قبل إغلاق الصفحة. لا تضع معلومات شخصية أو تسجيلات خاصة في المستودع أو التعليقات.
 
-A bilingual museum of Kuwaiti family history. Take a five-stop audio tour, explore the tree or keep an offline copy for the next generation. The [original family website](https://alqenaei.net/) and the people who built it are the starting point. This project is independent of its custodians.
+A bilingual museum of Kuwaiti family history. The Arabic edition opens on a painted neighbourhood. Pick one of eight chapters and follow its scenes, one decision at a time. The [original family website](https://alqenaei.net/) and the people who built it are the starting point. This project is independent of its custodians.
 
 ## Open the archive
 
@@ -18,14 +18,16 @@ For the web edition, serve **dist/** on localhost or HTTPS with the pictures and
 
 For a single file to keep or carry between devices, run `npm run offline` and open **offline/AlQenaei-Museum.html** in a browser. It includes the recordings, art, fonts, software and records. Only external sources require a connection. Use HTTPS or localhost if your browser lacks Web Crypto support for local files. Try restoring a fictional backup before taking real notes.
 
-اختر «ابدأ الجولة الصوتية» على الصفحة الرئيسية. تقدر تكبّر الخط وتبطّئ الصوت، أو تختار أي حكاية بروحها. كل حكاية لها ملخّص مسموع بالعربية والإنجليزية. الرسوم تخيّلية والأصوات مولّدة.
+اضغط على «ابدأ الحكاية» واسمع سالفة يوسف من دروسه في الأحساء ليوم اجتمع التجّار في بيته. الراوي يوقف عقب كل مشهد. اختَر «التالي» إذا ودّك تكمّل، أو افتح البطاقة في الصورة. في نهاية الفصل رتّب المعروضات واجمع خَتمك. خريطة الفريج والرسومات تخيّلية.
 
 | In the reader | Try this |
 |---|---|
-| الجولة الصوتية · Audio tour | Choose **Start audio tour** to begin in the Diwan. Listen at 0.8×, follow the highlighted words or turn off continuous playback. Select **Large text** to enlarge the reader. |
-| أسئلة · Quiz | Pick an answer, read the explanation and listen to the source story. |
+| الفريج · Neighbourhood | Start with the school or select a seal on the illustrated map. Each of the 29 Arabic scenes has a single home chapter and a full word-timed recording. English retains shorter audio summaries. |
+| الحكاية · Story | Open a scene, turn over the object card, follow the highlighted words and try 0.8× speed. Playback stops after the scene. Use the chapter name for its contents or choose النص الكامل for the full spoken script and evidence. |
+| دفتر الرحلة · Visit book | Fit three objects to each exhibit and earn eight stamps. Saving public progress on this browser is optional. It is separate from the private notebook. |
+| أسئلة · Quiz | Pick an answer, read the explanation and listen to the related story. |
 | شجرة العائلة · Family tree | Search for حصة or Abdulaziz. Follow immediate relatives or expand the entire connected group. Compare two people. Read the evidence on each profile. |
-| الخط الزمني · Timeline | Filter by period or subject. Follow four story trails through the quarter, women's lives, the Diwan and Bombay. |
+| الخط الزمني · Timeline | Use the chapter index or filter the historical catalogue by period and subject. |
 | الأماكن · Places | Select one of seven approximate locations. The map uses modern boundaries and leaves private addresses out. |
 | الديوانية · Diwaniya | Open a question card before the reading. Download a 30-minute calendar entry in Kuwait time. Arrange any private call separately. |
 | المكتبة · Library | Browse 59 selected resources and open the research sources. Consult the [source inventory](docs/catalog.md) for the 19 branches and 97 original chart links. |
@@ -59,11 +61,11 @@ Press **/** or **Ctrl/⌘ K** to search. Language changes keep the current page.
 | `dist/history.ged` | GEDCOM 7 genealogy interchange with names and parent groupings. Retain the JSON for source context. |
 | `dist/SHA256SUMS` | Checksums of the public outputs, including media. In dist, run `sha256sum -c SHA256SUMS` on Linux. |
 
-The notebook stays in browser memory until a deliberate export. The reader has no remote API, analytics, advertising or automated submissions. It loads art and recordings from the same host. The host may log those requests. For distribution use a fresh build and the files above only. See [verification](docs/verification.md) for test scope.
+The private notebook stays in browser memory until a deliberate export. A visitor can separately choose to remember their chapter positions, completed scenes and stamp IDs on this device. The reader has no remote API, analytics, advertising or automated submissions. It loads art and recordings from the same host. The host may log those requests. For distribution use a fresh build and the files above only. See [verification](docs/verification.md) for test scope.
 
 ## Rights and credits
 
-The audio guide uses synthetic voices from ElevenLabs, Abu Saqr for Arabic and Georgia for English. These are new readings of public summaries, separate from any family testimony. `data/guide.json` holds the scripts. `data/narration.json` pairs them with durations, audio and script digests and word timings. Keep the audio files with the scripts. No voice service runs when visitors press play.
+The audio guide uses synthetic voices from ElevenLabs, Abu Saqr for Arabic and Georgia for English. The speakers perform original Arabic scenes and English summaries. The documents and evidence notes are for reference. No voice represents a relative. `data/guide.json` holds the scripts. `data/narration.json` pairs them with durations, audio and script digests and word timings. Keep the audio files with the scripts. No voice service runs when visitors press play.
 
 The paintings are original AI-generated interpretations for this edition. They do not establish how any particular family member, building or event looked. The geographic base is adapted from [Natural Earth](https://www.naturalearthdata.com/) country polygons, simplified and clipped to the region. The WOFF files are subsets of Noto Naskh Arabic Bold and Noto Sans Arabic Regular. See [OFL.txt](assets/OFL.txt) for Google credits and the font license.
 

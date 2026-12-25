@@ -2,7 +2,7 @@
 
 ## Common failure modes
 
-A fork can keep material even after an upstream removal. Treat Git as permanently public. Screen material before it reaches a commit, even on a new branch. CI cannot undo accidental publication. The static reader has no accounts, application database, telemetry or automatic third-party loads. A website host can still receive normal request logs. Links open other sites with their own policies. Maintain control of hosting and check third-party redirects periodically.
+A fork can keep material even after an upstream removal. Treat Git as permanently public. Screen material before it reaches a commit, even on a new branch. CI cannot undo accidental publication. The static reader has no accounts, application database, telemetry or automatic third-party loads. The optional visit book stores only public scene IDs, chapter positions and earned seals in this browser. Visitors can remove that save. The notebook remains separate and memory-only. A website host can still receive normal request logs. Links open other sites with their own policies. Maintain control of hosting and check third-party redirects periodically.
 
 For a private correction or withdrawal, the owner should receive a minimal reference and description directly. Acknowledge privately. Hide the contested passage and dependent links in the next edition while reviewing. If disclosure was unintended, halt further distribution, contact the source custodian and use the host's sensitive-data removal process if appropriate. Clean deployed outputs, caches and search indexes, seek cooperation from fork owners, and tell the requester what remains outside your control. Avoid repeating the material in a commit message. The offline request writer does not submit anything.
 

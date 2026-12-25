@@ -1,0 +1,210 @@
+
+/* A felt exhibit case. Captions stay in one place while pieces move from the tray. */
+.cabinet {
+  --cb-ivory:#fff6dd;
+  --cb-brass:#f2cd89;
+  --cb-gutter:clamp(7px,1.45vw,17px);
+  --cb-edge:clamp(10px,2.4vw,26px);
+  width:min(100%,790px);
+  margin-inline:auto;
+  padding:clamp(14px,2.2vh,24px) var(--cb-edge) clamp(18px,3vh,30px);
+  border:1px solid #ac8b55;
+  box-shadow:inset 0 0 0 4px #0d3334,inset 0 0 0 5px #9475467a,0 15px 36px #031b1d66;
+  border-radius:20px;
+  background:radial-gradient(ellipse at top,#235052b3,transparent 72%),#0a2526;
+  color:var(--cb-ivory);
+  text-align:center;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.cabinet .cb-title {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:2px 8px;
+  color:var(--cb-brass);
+  font-size:max(17px,.9em);
+  padding-inline:3px;
+}
+.cabinet .cb-title strong {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:700 max(22px,1.15em)/1.45 var(--serif);
+}
+.cabinet .cb-title strong::before {
+  content:'';
+  flex:0 0 8px;
+  height:8px;
+  margin-inline:3px 2px;
+  border:1px solid #103536;
+  background:currentColor;
+  box-shadow:0 0 0 1px currentColor;
+  transform:rotate(45deg);
+}
+.cabinet ol, .cabinet .cb-tray {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--cb-gutter);
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.cabinet ol {
+  margin-top:clamp(9px,1.6vh,16px);
+  padding-top:clamp(6px,1.4vh,14px);
+  border-top:1px solid #bb955f78;
+}
+.cabinet li {
+  display:grid;
+  grid-template-rows:1fr auto;
+  gap:6px;
+}
+.cabinet li > span {
+  align-self:center;
+  color:#fff2d4;
+  font-size:max(17px,.95em);
+}
+.cabinet li > div {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#061f21a6;
+  border:1px dashed #8ca5a1;
+  border-radius:11px;
+  box-shadow:inset 0 4px 9px #00141366;
+  min-height:clamp(90px,14vh,125px);
+  padding:5px 3px;
+}
+.cabinet li b {
+  display:grid;
+  place-items:center;
+  width:1.8em;
+  height:1.8em;
+  font:700 24px/1.3 var(--serif);
+  color:#bacdbe;
+  border:1px solid #819f9475;
+  border-radius:50%;
+}
+.cabinet li.cb-target > span {color:#ffdd97;font-weight:bold}
+.cabinet li.cb-target > div {
+  border:2px solid var(--cb-brass);
+  background:radial-gradient(ellipse,#50706855,#104041);
+  box-shadow:inset 0 0 24px #e5bf601f,0 0 12px #eec14f24;
+}
+.cabinet .cb-target b {color:#0a2526;background:var(--cb-brass);border-color:#ffedc9}
+.cabinet .cb-target > div::after {
+  content:'';
+  position:absolute;
+  top:100%;
+  border:7px solid transparent;
+  border-top-color:var(--cb-brass);
+}
+.cabinet li.cb-filled > div {
+  color:#10312e;
+  background:linear-gradient(135deg,#fff7e0,#e7d0a5);
+  border:1px solid var(--cb-brass);
+  box-shadow:inset 0 0 0 3px #fff7dc,inset 0 0 0 4px #b998616b;
+}
+.cabinet .cb-filled strong {font-size:max(17px,.91em);line-height:1.45}
+.cabinet .cb-filled i {
+  display:grid;
+  position:absolute;
+  top:-5px;
+  inset-inline-start:-4px;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  border:1px solid #e0ba77;
+  background:#116350;
+  color:#fffcea;
+}
+.cabinet .cb-filled div > svg {width:min(83%,clamp(55px,9vh,85px))}
+.cabinet .cb-clue {
+  display:grid;
+  align-content:center;
+  gap:6px;
+  padding:clamp(17px,3vh,32px) 3px clamp(13px,2.4vh,28px);
+  text-wrap:balance;
+}
+.cabinet .cb-clue h2 {
+  color:#fff8e5;
+  font:700 clamp(26px,3.3vw,35px)/1.5 var(--serif);
+  margin:0;
+}
+.cabinet .cb-clue h2:focus {outline:none}
+.cabinet .cb-clue > div {
+  color:#d2e2d8;
+  font-size:max(18px,.95em);
+  line-height:1.6;
+}
+.cabinet .cb-clue .cb-retry {color:#ffda99}
+.cabinet .cb-clue .cb-right {color:#a4efd1}
+.cabinet .cb-tray > * {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border-radius:12px;
+  min-height:clamp(114px,19vh,162px);
+  padding:7px 4px;
+}
+.cabinet .cb-tray button {
+  position:relative;
+  color:#112f2d;
+  font:700 max(22px,1.1em)/1.45 var(--serif);
+  background:linear-gradient(123deg,#fffdf5,#f9edd2 70%,#f1dbb4);
+  border:1px solid #faeabe;
+  box-shadow:inset 0 0 0 4px #fff8df,inset 0 0 0 5px #b28a514e,0 4px 0 #ac8252,0 8px 13px #00101280;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cabinet .cb-tray button svg {
+  width:min(92%,clamp(75px,13vh,115px));
+  filter:drop-shadow(0 2px 1px #956f4620);
+}
+.cabinet .cb-tray button span {padding-inline:2px}
+.cabinet .cb-tray .cb-miss {border-color:#f1a677;box-shadow:inset 0 0 0 2px #af603c,0 4px 0 #a36137}
+.cabinet .cb-shadow {
+  background:#0c3031;
+  box-shadow:inset 0 4px 11px #001b1d85;
+  border:1px dashed #56817a;
+}
+.cabinet .cb-shadow svg {width:38px;height:38px;color:#8fc7b1}
+.cabinet .cb-tray button:focus-visible {outline:3px solid #ffcf73;outline-offset:4px}
+@media(hover:hover) {
+  .cabinet .cb-tray button:hover {
+    transform:translateY(-4px);
+    box-shadow:inset 0 0 0 4px #fff8df,inset 0 0 0 5px #cda561,0 5px 0 #dcb370,0 12px 18px #00101280;
+  }
+}
+.cabinet .cb-tray button:active {transform:translateY(3px);box-shadow:0 1px 0 #ac8252}
+@media (max-width:540px) {
+  .cabinet .cb-title strong {font-size:22px}
+  .cabinet .cb-tray button {font-size:max(20px,1em)}
+  .cabinet .cb-clue h2 {font-size:max(25px,1.25em)}
+  .cabinet .cb-filled div > svg {width:min(75%,62px)}
+  .cabinet .cb-tray button svg {width:min(93%,84px)}
+}
+@media (max-width:365px), (max-height:710px) {
+  .cabinet {padding:11px 9px 16px}
+  .cabinet .cb-title strong::before {display:none}
+  .cabinet ol {padding-top:6px;margin-top:5px}
+  .cabinet .cb-clue {padding:14px 1px 10px;gap:2px}
+  .cabinet li > div {min-height:76px}
+  .cabinet .cb-filled div > svg {width:47px}
+  .cabinet .cb-tray button svg {width:min(87%,68px)}
+  .cabinet .cb-tray > * {min-height:98px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cabinet li.cb-filled:not(:has(~ .cb-filled)) > div {animation:cabinet-seat .32s ease-out}
+  .cabinet .cb-miss {animation:cabinet-try .28s ease-out}
+}
+@keyframes cabinet-seat {from{opacity:.5;transform:translateY(16px) scale(.91)}to{opacity:1;transform:none}}
+@keyframes cabinet-try {25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce) {
+  .cabinet .cb-tray button {transition:none}
+  .cabinet .cb-tray button:is(:active,:hover) {transform:none}
+}
