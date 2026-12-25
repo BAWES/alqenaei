@@ -1,0 +1,130 @@
+.gather {
+  --g-line: #d9c39c;
+  width: min(100% - 2rem, 65rem);
+  margin: 1.5rem auto 4rem;
+  line-height: 1.65;
+  color: var(--ink);
+  font-family: var(--body);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.gather * {box-sizing: border-box; min-width: 0}
+.gather :is(h1,h2,p) {margin: 0; color: inherit}
+.gather h1 {font: 700 clamp(2rem, 4.4vw, 3.15rem)/1.35 var(--display)}
+.gather h2 {font: 700 clamp(1.4rem, 2.6vw, 1.8rem)/1.35 var(--body)}
+.gather:lang(ar) :is(h1,h2) {line-height: 1.65}
+.gather p {font: 400 1rem/1.7 var(--body); margin-block-start: .45rem}
+.gather > :is(h1,p) {text-align: center}
+.gather > p {text-wrap: balance; max-width: 48rem; margin-inline: auto}
+.gather :is(a,button,summary,input,textarea) {
+  min-height: max(50px, 2.75rem);
+  font: 550 1rem/1.45 var(--body);
+  color: var(--teal);
+  text-align: start;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.gather :is(button,input,textarea) {border: 0; background: transparent; padding: .4rem 0; box-shadow: none}
+.gather :is(a,button) {display: inline-flex; align-items: center; gap: .5rem}
+.gather :is(a,button,summary):hover {color: var(--red)}
+.gather :is(a,button,summary,input,textarea):focus-visible {outline: 3px solid var(--red); outline-offset: 4px}
+.gather svg {flex: none; width: 1.1em; height: 1.1em}
+.gather .g-main {
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  padding: .7rem 1.1rem;
+  border-radius: 2rem;
+  color: white;
+  background: var(--teal);
+  box-shadow: 0 3px 0 #133b37;
+}
+.gather .g-main:hover {background: var(--ink); color: white}
+.gather .g-main:active {transform: translateY(2px); box-shadow: none}
+
+.gather :is(.visits,.g-local) {display: grid; gap: clamp(1rem, 3vw, 2.5rem)}
+.gather .visits {grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1.65rem 2.5rem}
+.gather .visit {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf6;
+  border: 1px solid var(--g-line);
+  border-radius: 3rem 3rem 1rem 1rem;
+  box-shadow: 0 .3rem 0 #e9d8b8;
+}
+.gather .visit-art {
+  width: 100%;
+  aspect-ratio: 2;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3rem 3rem 0 0;
+  outline: 1px solid #ffedbead;
+  outline-offset: -7px;
+}
+.gather .courtyard {background-image: asset(courtyard.webp)}
+.gather .kout {background-image: asset(kout.webp)}
+.gather .visit-body {padding: 1.15rem clamp(.85rem, 2vw, 1.45rem) 1.3rem; display: flex; flex-direction: column; flex: 1}
+.gather .visit-body p {flex: 1}
+.gather .visit-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.1rem; margin-block-start: 1rem}
+.gather .visit:nth-child(2) .g-main {background: var(--red); box-shadow: 0 3px 0 #752914}
+.gather .visit:nth-child(2) .g-main:hover {background: #752914}
+.gather [role="status"]:not(:empty) {margin-block-start: 1rem; color: var(--teal)}
+
+.gather .g-local {grid-template-columns: 1.15fr 1fr; align-items: start}
+.gather .g-questions {display: grid; margin-block-start: 1rem}
+.gather .g-questions a {
+  gap: .8rem;
+  padding-block: .6rem;
+  border-block-start: 1px solid var(--g-line);
+  text-decoration: none;
+}
+.gather .g-questions a:hover {text-decoration: underline}
+.gather .g-questions span {width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: #f6e5c7; color: var(--red); flex: none}
+.gather .g-questions svg {margin-inline-start: auto}
+.gather:dir(rtl) .g-questions svg, .gather.g-card:dir(rtl) .g-main svg {transform: scaleX(-1)}
+.gather .g-schedule {background: #f6e9ce; padding: clamp(1rem, 2.4vw, 1.65rem); border-radius: .9rem}
+.gather label {display: block; font-weight: 550; margin-block-start: 1rem}
+.gather :is(input,textarea) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-block: .35rem 1.1rem;
+  padding: .6rem;
+  background: #fffdf6;
+  border: 1px solid #857252;
+  border-radius: .5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.gather input {direction: ltr; white-space: nowrap}
+.gather textarea {cursor: text}
+.gather .g-history {border-block-start: 3px double var(--g-line); margin-block-start: 2rem; padding-block-start: 1.5rem}
+.gather .g-history > div {display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block-start: .6rem}
+
+.gather.g-card {width: min(100% - 2rem, 62rem); margin-block-start: .65rem}
+.gather.g-card article {display: grid; grid-template-columns: 4fr 5fr; align-items: start; gap: 1.65rem}
+.gather.g-card .painting {aspect-ratio: 1; border-radius: 50% 50% 1rem 1rem / 25% 25% 1rem 1rem; outline: 1px solid #ffedbead; outline-offset: -7px}
+.gather .g-prompt strong {color: var(--red); font-weight: 600}
+.gather .g-prompt h1 {font: 600 clamp(1.45rem, 3.3vw, 2.1rem)/1.45 var(--body); margin-block: .4rem .75rem; text-wrap: balance}
+.gather.g-card details {margin-block-start: 1rem; padding: .25rem .85rem; border: 1px solid var(--g-line); border-radius: .7rem; background: #fffdf6}
+.gather.g-card summary {padding-block: .65rem}
+.gather.g-card details .visit-actions {margin-block: .35rem}
+
+@media (max-width: 48rem) {
+  .gather .visits, .gather .g-local, .gather.g-card article {grid-template-columns: minmax(0,1fr); gap: 1.5rem}
+  .gather .visits {margin-block: 1.25rem 2.25rem}
+  .gather .visit-actions {gap: .5rem 1rem}
+  .gather.g-card .painting {aspect-ratio: 2.3; border-radius: 1rem}
+  .gather.g-card article {gap: 1rem}
+}
+@media (max-width: 25rem) {
+  .gather .visit-actions > * {width: 100%; justify-content: center}
+  .gather input {font-size: 1rem; padding-inline: .2rem}
+}
+@media print {
+  .gather.g-card :is(a,button,summary,.painting,.visit-actions) {display: none}
+  .gather.g-card article {display: block}
+}

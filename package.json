@@ -1,0 +1,13 @@
+{
+  "name": "alqenaei",
+  "private": true,
+  "version": "4.0.0",
+  "description": "ذاكرة القناعات · An independent offline family archive for Kuwait",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "offline": "node scripts/build.mjs --offline",
+    "test": "node --test tests/*.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "npm test && npm run build"
+  }
+}

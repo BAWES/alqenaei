@@ -1,0 +1,1642 @@
+{
+  "sources": [
+    {
+      "id": "landmarks",
+      "url": "https://www.darulkutub.co/249713806-04.pdf#page=187",
+      "title": {
+        "ar": "معالم مدينة الكويت القديمة، ج ٤ · مركز البحوث والدراسات الكويتية، ٢٠٢٢",
+        "en": "Landmarks of Old Kuwait City, vol. 4 · Center for Research and Studies on Kuwait, 2022"
+      }
+    },
+    {
+      "id": "jassem",
+      "url": "https://www.kazima.org/pages/text/4730?full=1",
+      "title": {
+        "ar": "د. نجاة الجاسم · الشيخ يوسف القناعي، دوره في الحياة الاجتماعية والسياسية في الكويت",
+        "en": "Najat Al-Jassem · Sheikh Yusuf Al-Qenaei in the social and political life of Kuwait"
+      }
+    },
+    {
+      "id": "family",
+      "url": "https://alqenaei.net/who-we-are/",
+      "title": {
+        "ar": "موقع عائلة القناعات · من هم القناعات؟",
+        "en": "Family archive · Origins of the Al-Qenaat"
+      }
+    },
+    {
+      "id": "sari",
+      "url": "https://alqenaei.net/family-tree/%D8%A8%D9%86-%D8%B3%D8%B1%D9%8A/",
+      "title": {
+        "ar": "شجرة العائلة · بن سري",
+        "en": "Family archive · Bin Sari charts"
+      }
+    },
+    {
+      "id": "mutawa",
+      "url": "https://alqenaei.net/family-tree/%D8%A7%D9%84%D9%85%D8%B7%D9%88%D8%B9/",
+      "title": {
+        "ar": "شجرة العائلة · المطوع",
+        "en": "Family archive · Al-Mutawa charts"
+      }
+    },
+    {
+      "id": "jarida",
+      "url": "https://www.aljarida.com/articles/1462050563393497700",
+      "title": {
+        "ar": "الجريدة · العائلات التي سكنت فريج القناعات، ٦ يوليو ٢٠١٢",
+        "en": "Al-Jarida · Families of the Al-Qenaat neighbourhood, 6 July 2012"
+      }
+    },
+    {
+      "id": "bombay",
+      "url": "https://www.albayan.ae/five-senses/mirrors/2019-03-03-1.3502424",
+      "title": {
+        "ar": "د. عبدالله المدني · الجناعات في الهند، البيان، مارس ٢٠١٩",
+        "en": "Abdullah Al-Madani · The Al-Qenaat in India, Al Bayan, March 2019"
+      }
+    },
+    {
+      "id": "anba",
+      "url": "https://www.alanba.com.kw/ar/kuwait-news/islamic-faith/1073941/inftrees",
+      "title": {
+        "ar": "الأنباء · سيرة علي عبدالوهاب المطوع",
+        "en": "Al-Anba · Life of Ali Abdulwahab Al-Mutawa"
+      }
+    },
+    {
+      "id": "school",
+      "url": "https://www.kuna.net.kw/ar/News?newsId=2528875",
+      "title": {
+        "ar": "كونا · ذكرى إيقاد شعلة العلم، خبر ٢٥٢٨٨٧٥",
+        "en": "KUNA · Anniversary of the flame of education, report 2528875"
+      }
+    },
+    {
+      "id": "yusuf",
+      "url": "https://alqenaei.net/dignitaries/%D9%8A%D9%88%D8%B3%D9%81-%D8%A8%D9%86-%D8%B9%D9%8A%D8%B3%D9%89-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B9%D9%8A/",
+      "title": {
+        "ar": "موقع العائلة · سيرة الشيخ يوسف بن عيسى، نقلاً عن الوطن، ٢٠٠٧",
+        "en": "Family archive · Sheikh Yusuf, from Al-Watan, 2007"
+      }
+    },
+    {
+      "id": "award",
+      "url": "https://www.ybeaward.com/cv",
+      "title": {
+        "ar": "جائزة الشيخ يوسف بن عيسى للكتاب · السيرة الذاتية",
+        "en": "Sheikh Yusuf Bin Essa Book Award · Biography"
+      }
+    },
+    {
+      "id": "india",
+      "url": "https://www.alanba.com.kw/ar/kuwait-news/189192/21-04-2011",
+      "title": {
+        "ar": "الأنباء · شهادة عن حسين بن عيسى، ٢١ أبريل ٢٠١١",
+        "en": "Al-Anba · A recollection of Husain bin Issa, 21 April 2011"
+      }
+    },
+    {
+      "id": "shuwaikh",
+      "url": "https://alqenaei.net/contact/",
+      "title": {
+        "ar": "موقع العائلة · ديوان القناعات في الشويخ",
+        "en": "Family archive · The Shuwaikh Diwan"
+      }
+    },
+    {
+      "id": "lecture",
+      "url": "https://www.youtube.com/watch?v=irHbhyHYJxk",
+      "title": {
+        "ar": "عائلة الجناعات، وثائقي · محاضرة عن معالم مدينة الكويت القديمة",
+        "en": "Family documentary channel · Lecture on Old Kuwait City"
+      }
+    },
+    {
+      "id": "ghabga",
+      "url": "https://www.youtube.com/watch?v=10lKo4SR8GE",
+      "title": {
+        "ar": "القبس · غبقة ديوان القناعات، مايو ٢٠١٩",
+        "en": "Al-Qabas · Diwan Ramadan gathering, May 2019"
+      }
+    },
+    {
+      "id": "interviews",
+      "url": "https://alqenaei.net/recording/",
+      "title": {
+        "ar": "موقع العائلة · فهرس التسجيلات",
+        "en": "Family archive · Interview index"
+      }
+    },
+    {
+      "id": "diwan",
+      "url": "https://kuwaittimes.com/article/44915/kuwait/how-kuwaits-diwaniyas-became-hubs-of-education-and-reform/",
+      "title": {
+        "ar": "كويت تايمز عن كونا · الدواوين والتعليم، يونيو ٢٠٢٦",
+        "en": "Kuwait Times via KUNA · Diwaniyas and education, June 2026"
+      }
+    },
+    {
+      "id": "shop-deed",
+      "url": "https://www.aljarida.com/articles/1462098243135397900/",
+      "title": {
+        "ar": "الجريدة · وثيقة القاضي بن شارخ، ٢٣ نوفمبر ٢٠١٢",
+        "en": "Al-Jarida · Judge Ibn Sharikh’s deed, 23 November 2012"
+      }
+    },
+    {
+      "id": "badr-life",
+      "url": "https://www.aljarida.com/articles/1468005402899921900",
+      "title": {
+        "ar": "الجريدة · بدر خالد البدر، ١٦ سبتمبر ٢٠١٥",
+        "en": "Al-Jarida · Badr Khaled Al-Badr, 16 September 2015"
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "yusuf",
+      "name": {
+        "ar": "يوسف بن عيسى القناعي",
+        "en": "Yusuf bin Issa Al-Qenaei"
+      },
+      "years": "… – 1973",
+      "sources": [
+        "sari",
+        "jassem",
+        "school",
+        "award",
+        "yusuf",
+        "diwan"
+      ],
+      "bio": {
+        "ar": "قرأ في ديوانه الصحف ودرّس فيه، وأدار المدرسة المباركية عند افتتاحها. تختلف المصادر في سنة ولادته.",
+        "en": "A teacher whose Diwan doubled as a reading room. He directed Al-Mubarakiya at its opening. Accounts differ on his birth year."
+      },
+      "father": "issa-senior",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "husain",
+      "name": {
+        "ar": "حسين بن عيسى القناعي",
+        "en": "Husain bin Issa Al-Qenaei"
+      },
+      "years": "1922 · 1944",
+      "sources": [
+        "sari",
+        "bombay",
+        "india"
+      ],
+      "bio": {
+        "ar": "أسس تجارة في بومباي. وتذكر الأسرة مهارته في تصليح الساعات وإعداد حروف الطباعة العربية.",
+        "en": "A Bombay merchant whose family also remembered his watch repairs and his work with Arabic printing type."
+      },
+      "father": "issa-senior",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "issa",
+      "name": {
+        "ar": "عيسى بن يوسف القناعي",
+        "en": "Issa bin Yusuf Al-Qenaei"
+      },
+      "years": "1906 – …",
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "تدرّب في مكتب عمّه ببومباي ثم تولّى تجهيز مقر للمدرسة العربية الكويتية هناك.",
+        "en": "He trained at his uncle’s office in Bombay and later fitted out a school for the city’s Arabic-speaking children."
+      },
+      "father": "yusuf",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "fatima-badr",
+      "name": {
+        "ar": "فاطمة سعدون البدر القناعي",
+        "en": "Fatima Saadoun Al-Badr Al-Qenaei"
+      },
+      "years": "1946",
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "استقرّت مع عيسى بن يوسف وأسرتهما في بومباي، حيث درس البنات والبنون في مدارس هندية.",
+        "en": "Settled in Bombay with Issa bin Yusuf and their family. Daughters and sons attended local schools."
+      },
+      "branch": "al-badr"
+    },
+    {
+      "id": "faisal",
+      "name": {
+        "ar": "فيصل عيسى القناعي",
+        "en": "Faisal Issa Al-Qenaei"
+      },
+      "years": "1933 – 2016",
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "انتقل من الكويت إلى الهند في صباه، ثم شغل منصب أول قنصل للكويت في بومباي بحسب البيان.",
+        "en": "Moved to India as a boy. Al Bayan identifies him as Kuwait’s first consul in Bombay."
+      },
+      "father": "issa",
+      "mother": "fatima-badr",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "issa-senior",
+      "name": {
+        "ar": "عيسى بن محمد القناعي",
+        "en": "Issa bin Muhammad Al-Qenaei"
+      },
+      "years": "… – 1893",
+      "sources": [
+        "sari",
+        "jassem"
+      ],
+      "bio": {
+        "ar": "تاجر وصاحب البغلة شط الفرات. اصطحب ابنه يوسف في رحلاته إلى اليمن والهند.",
+        "en": "A merchant who owned the ocean-going baghla Shatt Al-Furat. His son Yusuf sailed with him to Yemen and India."
+      },
+      "father": "muhammad-sari",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "muhammad-sari",
+      "name": {
+        "ar": "محمد بن حسين بن سلمان",
+        "en": "Muhammad bin Husain bin Salman"
+      },
+      "years": "—",
+      "sources": [
+        "sari",
+        "bombay"
+      ],
+      "bio": {
+        "ar": "يرد بين حسين وعيسى في عمود نسب أسرة بن سري.",
+        "en": "Named between Husain and Issa in the Bin Sari lineage."
+      },
+      "father": "husain-sari",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "husain-sari",
+      "name": {
+        "ar": "حسين بن سلمان بن سري",
+        "en": "Husain bin Salman Bin Sari"
+      },
+      "years": "1804",
+      "sources": [
+        "sari",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "أحد الشهود على وقف فاطمة في سوق البزازة.",
+        "en": "Witness to Fatima’s endowment in the cloth market."
+      },
+      "father": "salman",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "salman",
+      "name": {
+        "ar": "سلمان بن علي بن محمد بن سري",
+        "en": "Salman bin Ali bin Muhammad Bin Sari"
+      },
+      "years": "1802",
+      "sources": [
+        "sari",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "شقيق عثمان. ورد دكان باسمه عند وصف الحد الشمالي لدكان آخر في وثيقة بيع.",
+        "en": "Brother of Uthman. A shop bearing his name marks the northern boundary in a sale record."
+      },
+      "father": "ali-sari",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "uthman",
+      "name": {
+        "ar": "عثمان بن علي بن محمد بن سري",
+        "en": "Uthman bin Ali bin Muhammad Bin Sari"
+      },
+      "years": "1798/99",
+      "sources": [
+        "landmarks",
+        "jassem"
+      ],
+      "bio": {
+        "ar": "ناسخ دوّن القرين موضعاً لمولده. نسبت إليه أخبار المخطوطات كتاباً يضم شعراً وحكايات.",
+        "en": "A copyist who gave Al-Qurain as his birthplace. His work included a volume of verse and tales."
+      },
+      "father": "ali-sari",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "ali-sari",
+      "name": {
+        "ar": "علي بن محمد بن سري",
+        "en": "Ali bin Muhammad Bin Sari"
+      },
+      "years": "—",
+      "sources": [
+        "sari",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "يجتمع ولَداه عثمان وسلمان في رواية الشيخ يوسف عن كتاب عثر عليه.",
+        "en": "Yusuf’s account of a manuscript names his two sons, Uthman and Salman."
+      },
+      "father": "sari",
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "sari",
+      "name": {
+        "ar": "محمد بن سري",
+        "en": "Muhammad Bin Sari"
+      },
+      "years": "—",
+      "sources": [
+        "sari",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "تبدأ به إحدى لوحات النسب المحفوظة في فهرس بن سري.",
+        "en": "A starting point for a chart in the Bin Sari archive."
+      },
+      "branch": "bin-sirri"
+    },
+    {
+      "id": "fatima",
+      "name": {
+        "ar": "فاطمة بنت سالم القناعي",
+        "en": "Fatima bint Salem Al-Qenaei"
+      },
+      "years": "1804",
+      "sources": [
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "جعلت ريع مخزن في سوق الأقمشة وقفاً لابنها، وحددت كيف يُصرف بعض الريع بعد وفاتها.",
+        "en": "Set aside a cloth-market storehouse for her son through a waqf and specified a use of its rent after her death."
+      }
+    },
+    {
+      "id": "qasim",
+      "name": {
+        "ar": "قاسم، ابن فاطمة بنت سالم",
+        "en": "Qasim, son of Fatima bint Salem"
+      },
+      "years": "1804",
+      "sources": [
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "سمّته والدته في وثيقة الوقف. أورد المرجع صيغتين لاسم أبيه.",
+        "en": "Named by his mother in her endowment. The published source gives two forms for his father’s name."
+      },
+      "mother": "fatima"
+    },
+    {
+      "id": "lulwa",
+      "name": {
+        "ar": "لولوة بنت محمد بن ناجي القناعي",
+        "en": "Lulwa bint Muhammad bin Naji Al-Qenaei"
+      },
+      "years": "1802",
+      "sources": [
+        "landmarks",
+        "shop-deed"
+      ],
+      "bio": {
+        "ar": "وكّلت زوجها شهاباً في بيع دكان. شهد أخوها علي على الوكالة.",
+        "en": "Appointed her husband Shihab to sell a shop on her behalf. Her brother Ali witnessed the authorisation."
+      },
+      "branch": "bin-naji"
+    },
+    {
+      "id": "aziz",
+      "name": {
+        "ar": "عبدالعزيز بن عبدالله المطوع",
+        "en": "Abdulaziz bin Abdullah Al-Mutawa"
+      },
+      "years": "1870",
+      "sources": [
+        "landmarks",
+        "mutawa",
+        "jarida"
+      ],
+      "bio": {
+        "ar": "عُرف بالعود، وهو اللقب الذي حمله مسجده في الفريج.",
+        "en": "Called Al-Oud, the elder. His neighbourhood mosque carried the same familiar name."
+      },
+      "father": "abdullah",
+      "branch": "al-mutawa"
+    },
+    {
+      "id": "abdullah",
+      "name": {
+        "ar": "عبدالله المطوع",
+        "en": "Abdullah Al-Mutawa"
+      },
+      "years": "—",
+      "sources": [
+        "mutawa",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "تورد شجرة المطوع اسمه مع أبنائه عبدالعزيز وأحمد ويوسف.",
+        "en": "The Al-Mutawa charts name Abdulaziz, Ahmad and Yusuf as sons."
+      },
+      "branch": "al-mutawa"
+    },
+    {
+      "id": "wahab",
+      "name": {
+        "ar": "عبدالوهاب بن عبدالعزيز المطوع",
+        "en": "Abdulwahab bin Abdulaziz Al-Mutawa"
+      },
+      "years": "—",
+      "sources": [
+        "mutawa",
+        "anba",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "والد علي وابن مؤسس مسجد العود، كما ترد الأسماء في أخبار المسجد.",
+        "en": "Father of Ali and son of the founder of Al-Oud Mosque."
+      },
+      "father": "aziz",
+      "branch": "al-mutawa"
+    },
+    {
+      "id": "ali",
+      "name": {
+        "ar": "علي بن عبدالوهاب المطوع",
+        "en": "Ali bin Abdulwahab Al-Mutawa"
+      },
+      "years": "1889 – 1946",
+      "sources": [
+        "anba",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "وُلد قرب مسجد المطوع. وتذكر وثائق الحي ديوانية باسمه في موقع المدرسة الوسطى للبنات.",
+        "en": "Born near Al-Mutawa Mosque. Neighbourhood records mention a Diwaniya in his name at the site of Al-Wusta girls’ school."
+      },
+      "father": "wahab",
+      "branch": "al-mutawa"
+    },
+    {
+      "id": "aziz-ali",
+      "name": {
+        "ar": "عبدالعزيز بن علي المطوع",
+        "en": "Abdulaziz bin Ali Al-Mutawa"
+      },
+      "years": "… – 1996",
+      "sources": [
+        "anba",
+        "landmarks"
+      ],
+      "bio": {
+        "ar": "شارك أباه في بناء مسجد آخر، وأشرف على تجديد مسجد العود.",
+        "en": "Helped his father build another mosque and supervised the renovation of Al-Oud Mosque."
+      },
+      "father": "ali",
+      "branch": "al-mutawa"
+    },
+    {
+      "id": "ahmad",
+      "name": {
+        "ar": "أحمد بن محمد بن عبدالإله القناعي",
+        "en": "Ahmad bin Muhammad bin Abdulilah Al-Qenaei"
+      },
+      "years": "1851",
+      "sources": [
+        "family"
+      ],
+      "bio": {
+        "ar": "تستشهد العائلة بوثيقة من مكة عند الحديث عن طول إقامته هناك.",
+        "en": "The family cites a Meccan document in its account of his long residence there."
+      },
+      "branch": "al-abdulilah"
+    },
+    {
+      "id": "aisha",
+      "name": {
+        "ar": "عائشة بنت محمد الهديبي",
+        "en": "Aisha bint Muhammad Al-Hudaibi"
+      },
+      "years": "—",
+      "sources": [
+        "family"
+      ],
+      "bio": {
+        "ar": "تذكر رواية الأسرة في مكة زواجها من أحمد، أحد تلامذة أبيها، وولادة ابنهما محمد.",
+        "en": "In the family account of Mecca she married Ahmad, a student of her father, and they had a son, Muhammad."
+      }
+    },
+    {
+      "id": "muhammad-ahmad",
+      "name": {
+        "ar": "محمد بن أحمد القناعي",
+        "en": "Muhammad bin Ahmad Al-Qenaei"
+      },
+      "years": "—",
+      "sources": [
+        "family"
+      ],
+      "bio": {
+        "ar": "ابن عائشة وأحمد في رواية الأسرة عن بيت العبدالإله.",
+        "en": "Son of Aisha and Ahmad in the family’s account of the Abdulilah branch."
+      },
+      "father": "ahmad",
+      "mother": "aisha",
+      "branch": "al-abdulilah"
+    },
+    {
+      "id": "badr-khaled",
+      "name": {
+        "ar": "بدر خالد البدر القناعي",
+        "en": "Badr Khaled Al-Badr Al-Qenaei"
+      },
+      "years": "1912 – 2015",
+      "sources": [
+        "badr-life",
+        "jassem",
+        "interviews"
+      ],
+      "bio": {
+        "ar": "من تلامذة الفريج الذين تعلّموا في البصرة. درس الطيران، وشارك في تأسيس مركز الوثائق في الديوان الأميري، ودوّن ذكرياته في كتاب «رحلة مع قافلة الحياة».",
+        "en": "A pupil of the neighbourhood schools who went on to study in Basra and train as a pilot. He helped establish the Amiri Diwan’s documentation centre and published a memoir."
+      },
+      "branch": "al-badr"
+    }
+  ],
+  "places": [
+    {
+      "id": "kuwait",
+      "name": {
+        "ar": "مدينة الكويت",
+        "en": "Kuwait City"
+      },
+      "lat": 29.37,
+      "lon": 47.98,
+      "sources": [
+        "landmarks",
+        "jarida"
+      ],
+      "description": {
+        "ar": "في فريج القناعات القديم، دلّت المساجد والبِرَح على البيوت في عقود البيع.",
+        "en": "In old Freej Al-Qenaat, mosques and open squares helped locate houses in sale deeds."
+      }
+    },
+    {
+      "id": "bombay",
+      "name": {
+        "ar": "بومباي · مومباي",
+        "en": "Bombay · Mumbai"
+      },
+      "lat": 18.94,
+      "lon": 72.84,
+      "sources": [
+        "bombay"
+      ],
+      "description": {
+        "ar": "من مكتب التجار في بومباي إلى مدرسة عربية في تشرش غيت.",
+        "en": "A family trading office and an Arabic school in Churchgate connect Bombay to Kuwait."
+      }
+    },
+    {
+      "id": "shuwaikh",
+      "name": {
+        "ar": "الشويخ",
+        "en": "Shuwaikh"
+      },
+      "lat": 29.35,
+      "lon": 47.95,
+      "sources": [
+        "shuwaikh",
+        "lecture"
+      ],
+      "description": {
+        "ar": "هنا ينعقد ديوان العائلة اليوم. لم يثبت تاريخ إنشاء المبنى.",
+        "en": "The district of the present family Diwan. Its construction date remains open."
+      }
+    },
+    {
+      "id": "manama",
+      "name": {
+        "ar": "المنامة",
+        "en": "Manama"
+      },
+      "lat": 26.22,
+      "lon": 50.59,
+      "sources": [
+        "family"
+      ],
+      "description": {
+        "ar": "تحفظ الرواية العائلية اسماً للفريج في شرقي المنامة أيضاً.",
+        "en": "Family history places another neighbourhood bearing the family name in eastern Manama."
+      }
+    },
+    {
+      "id": "mecca",
+      "name": {
+        "ar": "مكة المكرمة",
+        "en": "Mecca"
+      },
+      "lat": 21.42,
+      "lon": 39.83,
+      "sources": [
+        "family"
+      ],
+      "description": {
+        "ar": "تحفظ العائلة خبراً عن إقامة الشيخ أحمد هنا وصلة مصاهرة نشأت في المدينة.",
+        "en": "The family account traces Sheikh Ahmad’s years here and a marriage in the city."
+      }
+    },
+    {
+      "id": "basra",
+      "name": {
+        "ar": "البصرة",
+        "en": "Basra"
+      },
+      "lat": 30.51,
+      "lon": 47.82,
+      "sources": [
+        "family",
+        "bombay"
+      ],
+      "description": {
+        "ar": "وجهة لبعض الأسر في رواية الهجرة، ثم ميناء ارتبط بتجارة الهند.",
+        "en": "A destination in migration accounts and a market reached by sea from India."
+      }
+    },
+    {
+      "id": "ahsa",
+      "name": {
+        "ar": "الأحساء",
+        "en": "Al-Ahsa"
+      },
+      "lat": 25.37,
+      "lon": 49.58,
+      "sources": [
+        "jassem",
+        "yusuf"
+      ],
+      "description": {
+        "ar": "قصدها طلبة من الكويت لدراسة الفقه والنحو.",
+        "en": "Students from Kuwait travelled here for jurisprudence and grammar."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "origins",
+      "year": 1700,
+      "date": {
+        "ar": "نحو مطلع القرن الثامن عشر",
+        "en": "Around 1700"
+      },
+      "title": {
+        "ar": "من القصب إلى أكثر من ساحل",
+        "en": "From Al-Qasab to several shores"
+      },
+      "text": {
+        "ar": "تبدأ رواية الأسرة من القصب في الوشم بنجد. بقيت أسر هناك، واتجهت أخرى إلى الزبارة والبحرين أو إلى البصرة والكويت. ترجّح نجاة الجاسم استقرار أسر في الكويت أوائل القرن الثامن عشر، وتترك تاريخ الهجرة مفتوحاً.",
+        "en": "The family narrative begins at Al-Qasab in Najd’s Washm region. Some households stayed. Others reached Zubarah and Bahrain, Basra or Kuwait. Historian Najat Al-Jassem places settlement in Kuwait tentatively in the early eighteenth century."
+      },
+      "topic": "heritage",
+      "people": [],
+      "places": [
+        "kuwait",
+        "manama",
+        "basra"
+      ],
+      "sources": [
+        "family",
+        "jassem"
+      ],
+      "locator": {
+        "ar": "موقع العائلة، المقدمة والحاشية ٥ • الجاسم، ص ١١–١٢",
+        "en": "Family introduction and note 5 • Al-Jassem, pp. 11–12"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "manama",
+      "year": 1797,
+      "date": {
+        "ar": "1797",
+        "en": "1797"
+      },
+      "title": {
+        "ar": "فريج يحمل الاسم نفسه",
+        "en": "A familiar name in Manama"
+      },
+      "text": {
+        "ar": "ينقل موقع الأسرة عن بحث بحريني أن فريج الجناعات كان جزءاً من فريج الفاضل في المنامة. ويربط سنة ١٧٩٧ بمسجد بناه عمر القناعي هناك.",
+        "en": "The family archive cites a Bahraini study placing Freej Al-Jenaat within Al-Fadhel in Manama. It dates a mosque built there by Omar Al-Qenaei to 1797."
+      },
+      "topic": "community",
+      "people": [
+        "l-omar-manama"
+      ],
+      "places": [
+        "manama"
+      ],
+      "sources": [
+        "family"
+      ],
+      "locator": {
+        "ar": "من هم القناعات؟ حاشية ٥، نقلاً عن الأيام، ٨ يونيو ٢٠١٤",
+        "en": "Family account, note 5, citing Al-Ayam, 8 June 2014"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "manuscript",
+      "year": 1798,
+      "date": {
+        "ar": "١٢١٣ هـ · ١٧٩٨–١٧٩٩",
+        "en": "1213 AH · 1798–99"
+      },
+      "title": {
+        "ar": "حكايات بخط عثمان",
+        "en": "Tales in Uthman’s hand"
+      },
+      "text": {
+        "ar": "يروي الشيخ يوسف أنه عثر في بيت الشيخ فرج على كتاب بخط عثمان بن علي بن سري. ضمّ شعراً وقصة الحشر وحكايات. اتفق مصدران على تاريخ النسخ بالهجري، واختلفا في مقابله الميلادي بسنة.",
+        "en": "Sheikh Yusuf recalled finding a book in Sheikh Faraj’s house in the hand of Uthman Bin Sari. Its pages held poetry, tales and an account of the Gathering. Two sources give the same Hijri date and different Gregorian equivalents."
+      },
+      "topic": "heritage",
+      "people": [
+        "uthman",
+        "salman",
+        "ali-sari",
+        "sari",
+        "yusuf"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks",
+        "jassem"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٨٦ وحاشية ٥٩ • الجاسم، ص ١٢",
+        "en": "Landmarks, p. 186, note 59 • Al-Jassem, p. 12"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "shop",
+      "year": 1802,
+      "date": {
+        "ar": "١٦ مارس ١٨٠٢",
+        "en": "16 March 1802"
+      },
+      "title": {
+        "ar": "دكان لولوة وحدّه الشمالي",
+        "en": "Lulwa’s shop and its northern boundary"
+      },
+      "text": {
+        "ar": "باعت لولوة دكانها بثمانين قرشاً وبضعة فلوس، وأنابت زوجها شهاباً في البيع. يصف الصك موضع الدكان بدقة. إلى الشمال دكان سلمان بن سري، وإلى الجنوب دكان سليمان بن قاسم، وشرقاً بيت العبيدلي. وتشير دراسة لاحقة إلى أن المشتري أوقف الدكان على مسجد ياسين.",
+        "en": "Lulwa sold her shop for eighty qirsh and a few fils. Her husband Shihab acted on her behalf. The deed places Salman Bin Sari’s shop to the north, Sulaiman bin Qasim’s to the south and the Al-Obaidli house to the east. A later study records the buyer dedicating the shop to Yasin Mosque."
+      },
+      "topic": "women",
+      "people": [
+        "lulwa",
+        "salman",
+        "l-ali-naji"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks",
+        "shop-deed"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٨٦ • الجريدة، نص وثيقة ١٢ ذي القعدة ١٢١٦ هـ",
+        "en": "Landmarks, p. 186 • Al-Jarida, transcript of the deed dated 12 Dhu al-Qadah 1216 AH"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "waqf",
+      "year": 1804,
+      "date": {
+        "ar": "١٢ فبراير ١٨٠٤",
+        "en": "12 February 1804"
+      },
+      "title": {
+        "ar": "وقف فاطمة في سوق البزازة",
+        "en": "Fatima’s endowment in the cloth market"
+      },
+      "text": {
+        "ar": "في سوق البزازة، حيث تباع الأقمشة، أوقفت فاطمة بنت سالم مخزناً على ابنها قاسم. وخصّصت من أجرته ما يُشترى به أضحية كل عام بعد وفاتها. وحمل صك الوقف اسم حسين بن سلمان بن سري بين الشهود.",
+        "en": "Fatima bint Salem placed a storehouse in Kuwait’s cloth market in trust for her son Qasim. She set aside enough rent to provide an annual sacrificial offering after her death. Husain bin Salman Bin Sari appears among the witnesses."
+      },
+      "topic": "women",
+      "people": [
+        "fatima",
+        "qasim",
+        "husain-sari"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٨٦، وقف ٣٠ شوال ١٢١٨ هـ",
+        "en": "Landmarks, p. 186, waqf dated 30 Shawwal 1218 AH"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "bequest",
+      "year": 1824,
+      "date": {
+        "ar": "١٢٤٠ هـ · نحو ١٨٢٤",
+        "en": "1240 AH · c. 1824"
+      },
+      "title": {
+        "ar": "وصية ابنة عثمان",
+        "en": "A daughter’s bequest"
+      },
+      "text": {
+        "ar": "تروي نجاة الجاسم أن الشيخ يوسف عثر على وصية لابنة عثمان بن سري جعلت فيها أرضاً وقفاً. لا يرد اسمها الأول في هذا المقتطف. تبقى الوصية أثراً لها إلى أن نجد النص الكامل.",
+        "en": "Najat Al-Jassem recounts how Sheikh Yusuf found a bequest in which a daughter of Uthman Bin Sari endowed land. The passage gives no first name. Her act can still be recorded while the search for the full text continues."
+      },
+      "topic": "women",
+      "people": [
+        "uthman"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "jassem"
+      ],
+      "locator": {
+        "ar": "الجاسم، ص ١٢، حاشية ٦",
+        "en": "Al-Jassem, p. 12, note 6"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "hamdan",
+      "year": 1844,
+      "date": {
+        "ar": "1844",
+        "en": "1844"
+      },
+      "title": {
+        "ar": "المسجد الصغير في الفريج",
+        "en": "A small mosque in the quarter"
+      },
+      "text": {
+        "ar": "بنى محمد بن باشق الحمدان القناعي مسجد ابن حمدان. حين دوّن المؤرخون أماكن بيوت القناعات جمعوا طائفة منها حول هذا المسجد وطائفة حول مسجد المطوع.",
+        "en": "Muhammad bin Bashiq Al-Hamdan Al-Qenaei founded Ibn Hamdan Mosque. Historians later described one cluster of Al-Qenaat homes around it and another around Al-Mutawa Mosque."
+      },
+      "topic": "community",
+      "people": [
+        "l-founder-hamdan"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "jarida",
+        "landmarks",
+        "l-hamdan-record",
+        "l-hamdan-lexicon"
+      ],
+      "locator": {
+        "ar": "الجريدة، ٦ يوليو ٢٠١٢، فقرة مسجد الحمدان • معالم، ص ١٨٩",
+        "en": "Al-Jarida, 6 July 2012, Al-Hamdan Mosque • Landmarks, p. 189"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "mecca",
+      "year": 1851,
+      "date": {
+        "ar": "٢٥ مارس ١٨٥١",
+        "en": "25 March 1851"
+      },
+      "title": {
+        "ar": "خبر عائلة في مكة",
+        "en": "A family account from Mecca"
+      },
+      "text": {
+        "ar": "تشير الأسرة إلى وثيقة مصدّقة من شريف مكة عن إقامة الشيخ أحمد فيها. وفي سياقها تروي زواجه من عائشة بنت معلّمه، وأنهما أنجبا محمداً. التاريخ الوارد للوثيقة وحدها.",
+        "en": "The family cites a document attested by the Sharif of Mecca concerning Ahmad’s residence. The accompanying account names his teacher’s daughter Aisha as his wife and Muhammad as their son. The date belongs to the document alone."
+      },
+      "topic": "heritage",
+      "people": [
+        "ahmad",
+        "aisha",
+        "muhammad-ahmad"
+      ],
+      "places": [
+        "mecca"
+      ],
+      "sources": [
+        "family"
+      ],
+      "locator": {
+        "ar": "من هم القناعات؟ عقب الحاشية ٧، وثيقة ٢٣ جمادى الأولى ١٢٦٧ هـ",
+        "en": "Family account after note 7, document of 23 Jumada I 1267 AH"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "house",
+      "year": 1868,
+      "date": {
+        "ar": "1868",
+        "en": "1868"
+      },
+      "title": {
+        "ar": "دار قرب براحة الدولة",
+        "en": "A house by Barahat Al-Dawla"
+      },
+      "text": {
+        "ar": "اشترى سليمان بن بدر القناعي بيت محمد بن يوسف المطوع. ولتعيين موقعه تشير وثيقة البيع إلى جارين، براحة الدولة وبيت أبناء عبدالعزيز المطوع. هل هو البيت المذكور في سجل المدرسة؟ تشابه الاسم وحده لا يحسم السؤال.",
+        "en": "Sulaiman bin Badr Al-Qenaei bought the house of Muhammad bin Yusuf Al-Mutawa. Two landmarks locate it in the sale record, the open square of Al-Dawla and the house of Abdulaziz Al-Mutawa’s sons. The same name recurs in the school history. Whether it was the same house remains open."
+      },
+      "topic": "heritage",
+      "people": [],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "jarida"
+      ],
+      "locator": {
+        "ar": "الجريدة، خاتمة المقال، وثيقة عدسانية من سنة ١٢٨٥ هـ",
+        "en": "Al-Jarida, final paragraph, Adasani deed dated 1285 AH"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "mosque",
+      "year": 1870,
+      "date": {
+        "ar": "1870",
+        "en": "1870"
+      },
+      "title": {
+        "ar": "لماذا سمّوه مسجد العود؟",
+        "en": "Why call it Al-Oud Mosque?"
+      },
+      "text": {
+        "ar": "أسّس عبدالعزيز بن عبدالله المطوع مسجداً في حي القناعات. حمل المسجد اللقب الذي عرفه به أهله، فالعود في كلام أهل الكويت كبير القوم ممن يشتركون في اسم واحد.",
+        "en": "Abdulaziz bin Abdullah Al-Mutawa founded a mosque in the quarter. It carried his family nickname. When several relatives shared a given name, Kuwaitis might call the eldest Al-Oud."
+      },
+      "topic": "community",
+      "people": [
+        "aziz",
+        "abdullah"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks",
+        "jarida"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٨٩–١٩٤، مسجد عبدالعزيز المطوع • الجريدة، فقرة مسجد المطوع",
+        "en": "Landmarks, pp. 189–194, Abdulaziz Al-Mutawa Mosque • Al-Jarida, Al-Mutawa Mosque"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "basra",
+      "year": 1892,
+      "date": {
+        "ar": "1892",
+        "en": "1892"
+      },
+      "title": {
+        "ar": "عرس في البصرة",
+        "en": "A wedding in Basra"
+      },
+      "text": {
+        "ar": "رافق يوسف أباه التاجر في أسفار شملت اليمن والهند. وتروي سيرته أنه حضر معه في البصرة عرساً في بيت خاله سالم البدر. يرد اسم الخال في خبر رحلة واحدة فيكشف عن صلة من جهة الأم.",
+        "en": "Yusuf sailed with his merchant father to Yemen and India. His biographer also places them in Basra at a wedding in the house of his maternal uncle Salem Al-Badr. One detail of a journey preserves a link to his mother’s family."
+      },
+      "topic": "community",
+      "people": [
+        "issa-senior",
+        "yusuf"
+      ],
+      "places": [
+        "basra"
+      ],
+      "sources": [
+        "jassem"
+      ],
+      "locator": {
+        "ar": "الجاسم، ص ١٥، المولد والنشأة",
+        "en": "Al-Jassem, p. 15, early years"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "lessons",
+      "year": 1902,
+      "date": {
+        "ar": "1902",
+        "en": "1902"
+      },
+      "title": {
+        "ar": "من الكتابة للتجار إلى طلب العلم",
+        "en": "From a merchant’s desk to Al-Ahsa"
+      },
+      "text": {
+        "ar": "أمضى يوسف أربع سنوات كاتباً عند أحد التجار. ثم ترك العمل ورحل إلى الأحساء، حيث وجد مجالس لدراسة النحو والفقه بعد دروسه الأولى في الكويت.",
+        "en": "After four years working as a merchant’s clerk, Yusuf set out for Al-Ahsa. There he could continue the studies in grammar and jurisprudence he had begun in Kuwait."
+      },
+      "topic": "education",
+      "people": [
+        "yusuf"
+      ],
+      "places": [
+        "kuwait",
+        "ahsa"
+      ],
+      "sources": [
+        "jassem",
+        "yusuf"
+      ],
+      "locator": {
+        "ar": "الجاسم، ص ١٧–١٨، رحلته لطلب العلم • سيرة الأسرة، النشأة",
+        "en": "Al-Jassem, pp. 17–18, study journeys • Family biography, early years"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "diwan",
+      "year": 1910,
+      "date": {
+        "ar": "1910",
+        "en": "1910"
+      },
+      "title": {
+        "ar": "ليلة في ديوان الشيخ يوسف",
+        "en": "One evening in Sheikh Yusuf’s Diwan"
+      },
+      "text": {
+        "ar": "في مجلس المولد النبوي دعا ياسين الطبطبائي إلى فتح المدارس. حمل يوسف الفكرة من المجلس إلى الورق، فكتب مقالاً يحثّ الأهالي على التعاون، وتعهّد بخمسين روبية دفعها حين تيسّر له المال.",
+        "en": "At a gathering marking the Prophet’s birth, Yasin Al-Tabtabaei made a case for opening schools. Yusuf took the idea from the Diwan to paper. He wrote an appeal for neighbours to join forces and pledged fifty rupees, which he paid when he could."
+      },
+      "topic": "education",
+      "people": [
+        "yusuf"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "jassem",
+        "diwan"
+      ],
+      "locator": {
+        "ar": "الجاسم، ص ٢٦–٢٧ • كويت تايمز، قسم التعليم",
+        "en": "Al-Jassem, pp. 26–27 • Kuwait Times, An education hub"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "school",
+      "year": 1911,
+      "date": {
+        "ar": "٢٢ ديسمبر ١٩١١",
+        "en": "22 December 1911"
+      },
+      "title": {
+        "ar": "أبواب المباركية تفتح",
+        "en": "Al-Mubarakiya opens its doors"
+      },
+      "text": {
+        "ar": "قدّمت أسرة الخالد بيتاً، ووصل تبرع من تاجرين كويتيين في بومباي. افتتحت المدرسة بإدارة الشيخ يوسف. تؤرّخ كونا الافتتاح بديسمبر ١٩١١، وهو العام الذي تذكره الجاسم، بينما تورد سيرة على موقع الأسرة سنة ١٩١٢.",
+        "en": "The Al-Khalid family contributed a house. Two Kuwaiti merchants in Bombay sent a donation. Sheikh Yusuf became the first director. KUNA dates the opening to December 1911, in agreement with Al-Jassem on the year. A biography on the family site gives 1912."
+      },
+      "topic": "education",
+      "people": [
+        "yusuf"
+      ],
+      "places": [
+        "kuwait",
+        "bombay"
+      ],
+      "sources": [
+        "school",
+        "jassem",
+        "yusuf"
+      ],
+      "locator": {
+        "ar": "كونا، خبر ٢٥٢٨٨٧٥ • الجاسم، ص ٢٧ • موقع الأسرة، سيرة يوسف",
+        "en": "KUNA 2528875 • Al-Jassem, p. 27 • Family biography of Yusuf"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "summer",
+      "year": 1921,
+      "date": {
+        "ar": "العشرينيات · من ١٩٢١",
+        "en": "1920s · From 1921"
+      },
+      "title": {
+        "ar": "عطلة صيفية بين الكتب",
+        "en": "Summer holidays among books"
+      },
+      "text": {
+        "ar": "سافر بدر خالد البدر إلى البصرة ليدرس فيها عام ١٩٢١. يروي أنه كان يقضي جانباً من عطل الصيف في مجلس الشيخ يوسف بالكويت، يدرس الفقه ويطالع كتاب الشيخ. وفي مكتبة المجلس كان للزائر أن يقرأ المقتطف والهلال.",
+        "en": "Badr Khaled Al-Badr went to school in Basra in 1921. He recalled spending summer holidays in Sheikh Yusuf’s Diwan in Kuwait, studying jurisprudence and reading his teacher’s book. Visitors could also pick up issues of Al-Muqtataf and Al-Hilal."
+      },
+      "topic": "community",
+      "people": [
+        "badr-khaled",
+        "yusuf"
+      ],
+      "places": [
+        "basra",
+        "kuwait"
+      ],
+      "sources": [
+        "jassem",
+        "badr-life"
+      ],
+      "locator": {
+        "ar": "الجاسم، الفصل السادس، مجلس الشيخ يوسف • الجريدة، سنوات الدراسة",
+        "en": "Al-Jassem, chapter 6, Sheikh Yusuf’s majlis • Al-Jarida, school years"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "bombay",
+      "year": 1922,
+      "date": {
+        "ar": "1922",
+        "en": "1922"
+      },
+      "title": {
+        "ar": "مكتب الإخوة في بومباي",
+        "en": "The brothers’ office in Bombay"
+      },
+      "text": {
+        "ar": "بدأ حسين بن عيسى في تجارة أسرة الإبراهيم قبل أن يستقل بعمله. تقاسم الإخوة مهام التصدير وتجارة اللؤلؤ ومتابعة محل الكويت. وفي السنة نفسها أرسل يوسف ابنه عيسى ليتدرّب في مكتب عمّه.",
+        "en": "Husain bin Issa struck out on his own after working for the Al-Ibrahim family. The brothers divided the work of exports, pearls and the shop in Kuwait. That year Yusuf sent his son Issa to learn the trade at his uncle’s office."
+      },
+      "topic": "trade",
+      "people": [
+        "husain",
+        "yusuf",
+        "issa",
+        "l-sulaiman-issa",
+        "l-ahmad-issa"
+      ],
+      "places": [
+        "bombay",
+        "kuwait"
+      ],
+      "sources": [
+        "bombay",
+        "india",
+        "sari"
+      ],
+      "locator": {
+        "ar": "البيان، فقرتا مؤسس وتدريب عيسى • الأنباء، شهادة عن تأسيس المكتب",
+        "en": "Al Bayan, founder and Issa’s apprenticeship • Al-Anba, recollection of the office"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "magazine",
+      "year": 1933,
+      "date": {
+        "ar": "1933",
+        "en": "1933"
+      },
+      "title": {
+        "ar": "مجلة تغيّر وجهة طالب",
+        "en": "A magazine changes a student’s course"
+      },
+      "text": {
+        "ar": "في بومباي، كان بدر البدر يدرس اللغة حين وقعت في يده مجلة عن الطيران. أثارت رغبته في تعلّم القيادة، فسافر بالسيارة والقطار والباخرة إلى بريطانيا، حيث التحق بمدرسة هامبل للطيران.",
+        "en": "Badr was studying languages in Bombay when he came across an aviation magazine. He decided to learn to fly. A journey by car, train and steamer took him to Britain, where he enrolled at Hamble flying school."
+      },
+      "topic": "education",
+      "people": [
+        "badr-khaled"
+      ],
+      "places": [
+        "bombay"
+      ],
+      "sources": [
+        "badr-life"
+      ],
+      "locator": {
+        "ar": "الجريدة، سيرة بدر، فقرة عام ١٩٣٣",
+        "en": "Al-Jarida, Badr’s biography, paragraph on 1933"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "council",
+      "year": 1936,
+      "date": {
+        "ar": "1936",
+        "en": "1936"
+      },
+      "title": {
+        "ar": "كيف نموّل المدارس؟",
+        "en": "Paying for schools"
+      },
+      "text": {
+        "ar": "اجتمع تجّار في بيت الشيخ يوسف وبحثوا تخصيص جزء من الرسوم الجمركية للتعليم. وفي العام نفسه تشكّل مجلس المعارف وتولّى الإشراف على المباركية والأحمدية.",
+        "en": "Merchants gathered in Yusuf’s home to discuss funding education through customs revenue. Later that year, an education council was formed. It took responsibility for Al-Mubarakiya and Al-Ahmadiya."
+      },
+      "topic": "education",
+      "people": [
+        "yusuf"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "school",
+        "jassem"
+      ],
+      "locator": {
+        "ar": "الجاسم، ص ٣٥–٣٦، وكونا ٢٥٢٨٨٧٥ عن عام ١٩٣٦",
+        "en": "Al-Jassem, printed pp. 35–36. KUNA 2528875, paragraph on 1936."
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "dhow",
+      "year": 1943,
+      "date": {
+        "ar": "١٦ أبريل ١٩٤٣",
+        "en": "16 April 1943"
+      },
+      "title": {
+        "ar": "ألف ومئة صندوق على بوم مرزوق",
+        "en": "1,100 cases aboard the Marzouq"
+      },
+      "text": {
+        "ar": "حفظت رسالة من مكتب تجاري آخر للقناعات في بومباي اسماً لسفينة وحمولة ورحلة. أخبر المرسل تاجراً في البصرة بشحن ألف ومئة صندوق من الشمع على البوم مرزوق، بقيادة النوخذة يعقوب بشارة.",
+        "en": "A letter from a second Al-Qenaat business in Bombay preserves a vessel, a cargo and a voyage. A Basra merchant was advised of 1,100 cases of wax shipped on the dhow Marzouq under Captain Yaqoub Bishara."
+      },
+      "topic": "trade",
+      "people": [
+        "l-hamad-sultan"
+      ],
+      "places": [
+        "bombay",
+        "basra"
+      ],
+      "sources": [
+        "bombay"
+      ],
+      "locator": {
+        "ar": "البيان، قسم تجارة، نقلاً عن تاريخ العلاقات الكويتية الهندية، ص ٤٠٨",
+        "en": "Al Bayan, Trade, citing History of Kuwaiti–Indian Relations, p. 408"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "harbour",
+      "year": 1944,
+      "date": {
+        "ar": "1944",
+        "en": "1944"
+      },
+      "title": {
+        "ar": "حين وصل الانفجار إلى المكتب",
+        "en": "When the blast reached the office"
+      },
+      "text": {
+        "ar": "بحسب رواية أوردتها دراسة عن العلاقات الكويتية الهندية، انفجرت حمولة سفينة في ميناء بومباي وسقطت قطعة حديد ساخنة على مكتب حسين. نجا وعاد إلى عمله.",
+        "en": "A study of Kuwaiti–Indian relations recounts how an explosion aboard a vessel in Bombay harbour sent a piece of hot iron onto Husain’s office. He survived and went back to work."
+      },
+      "topic": "trade",
+      "people": [
+        "husain"
+      ],
+      "places": [
+        "bombay"
+      ],
+      "sources": [
+        "bombay"
+      ],
+      "locator": {
+        "ar": "البيان، رواية الحربي عن الانفجار، ص ٣٨٧ من كتابها",
+        "en": "Al Bayan, explosion account citing Al-Harbi, p. 387"
+      },
+      "evidence": "account"
+    },
+    {
+      "id": "schools-india",
+      "year": 1946,
+      "date": {
+        "ar": "1946",
+        "en": "1946"
+      },
+      "title": {
+        "ar": "فاطمة وأسرتها في الهند",
+        "en": "Fatima’s family in India"
+      },
+      "text": {
+        "ar": "استقرّت فاطمة سعدون البدر مع عيسى بن يوسف في بومباي. دخل أبناؤهما وبناتهما المدارس الهندية. ومن هؤلاء التلاميذ فيصل، الذي سيعمل لاحقاً في القنصلية الكويتية بالمدينة نفسها.",
+        "en": "Fatima Saadoun Al-Badr and Issa bin Yusuf settled in Bombay. Their daughters and sons went to Indian schools. One pupil, Faisal, went on to serve as a Kuwaiti consul in the same city."
+      },
+      "topic": "women",
+      "people": [
+        "fatima-badr",
+        "issa",
+        "faisal"
+      ],
+      "places": [
+        "bombay"
+      ],
+      "sources": [
+        "bombay"
+      ],
+      "locator": {
+        "ar": "البيان، قسم قنصل، فقرتا الأسرة والدراسة",
+        "en": "Al Bayan, Consul, family and schooling paragraphs"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "sisters",
+      "year": 1947,
+      "date": {
+        "ar": "١٩٤٧ · بدء شراء البيوت",
+        "en": "1947 · Acquisitions begin"
+      },
+      "title": {
+        "ar": "بيت حصة وشريفة",
+        "en": "The house of Hessa and Sharifa"
+      },
+      "text": {
+        "ar": "بدأت المعارف شراء بيوت لموقع المدرسة الوسطى للبنات عام ١٩٤٧. في دراسة الموقع، يرد البيت السابع باسم ديوانية علي المطوع. أما الثامن فتسمّيه وثيقة باسم محمد بن يوسف المطوع وأخرى باسم ابنتيه حصة وشريفة. لم تذكر الدراسة تاريخ هاتين الوثيقتين.",
+        "en": "In 1947 the education authority began acquiring houses for Al-Wusta girls’ school. A study of the site identifies house seven as Ali Al-Mutawa’s Diwaniya. One record calls house eight Muhammad bin Yusuf Al-Mutawa’s house. Another names his daughters, Hessa and Sharifa. The study leaves both records undated."
+      },
+      "topic": "women",
+      "people": [
+        "ali",
+        "l-hessa",
+        "l-sharifa",
+        "l-muhammad-house"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٩٥–١٩٨، خصوصاً ص ١٩٧، البيتان ٧ و٨",
+        "en": "Landmarks, pp. 195–198, especially p. 197, houses 7 and 8"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "street",
+      "year": 1949,
+      "date": {
+        "ar": "٢٥ أغسطس ١٩٤٩",
+        "en": "25 August 1949"
+      },
+      "title": {
+        "ar": "شارع المدرسة يتّسع",
+        "en": "Making room for a school street"
+      },
+      "text": {
+        "ar": "دخل اسم المدرسة الوسطى للبنات في محضر المجلس البلدي عندما قرر اقتطاع أجزاء من ثلاثة بيوت لتوسعة الشارع المؤدي إليها. يثبت المحضر صدور القرار، ويبقى تاريخ تنفيذ العمل مفتوحاً.",
+        "en": "The municipal council recorded a decision to take portions of three houses to widen the street serving Al-Wusta girls’ school. The minutes show what the council approved. When work began remains open."
+      },
+      "topic": "education",
+      "people": [],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٩٨، محضر المجلس البلدي في ٢٥ أغسطس ١٩٤٩",
+        "en": "Landmarks, p. 198, municipal minutes of 25 August 1949"
+      },
+      "evidence": "document"
+    },
+    {
+      "id": "churchgate",
+      "year": 1952,
+      "date": {
+        "ar": "1952",
+        "en": "1952"
+      },
+      "title": {
+        "ar": "مدرسة في تشرش غيت",
+        "en": "A school in Churchgate"
+      },
+      "text": {
+        "ar": "خلال زيارة الشيخ عبدالله السالم إلى الهند، اقترح عيسى بن يوسف وتجار كويتيون مدرسة لأبناء العرب في بومباي. واستأجر عيسى مقراً في تشرش غيت وأشرف على تجهيزه وإدارته.",
+        "en": "During Sheikh Abdullah Al-Salem’s visit to India, Issa bin Yusuf and other merchants proposed a school for Bombay’s Arab families. Issa rented premises in Churchgate and supervised the work of preparing and running the school."
+      },
+      "topic": "education",
+      "people": [
+        "issa"
+      ],
+      "places": [
+        "bombay"
+      ],
+      "sources": [
+        "bombay"
+      ],
+      "locator": {
+        "ar": "البيان، قسم قنصل، المدرسة العربية الكويتية",
+        "en": "Al Bayan, Consul, Kuwaiti Arab School"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "television",
+      "year": 1966,
+      "date": {
+        "ar": "1966",
+        "en": "1966"
+      },
+      "title": {
+        "ar": "أربع حلقات بصوت الشيخ يوسف",
+        "en": "Four episodes with Sheikh Yusuf"
+      },
+      "text": {
+        "ar": "يفهرس موقع الأسرة أربع حلقات حاور فيها سيف مرزوق الشملان الشيخ يوسف في برنامج صفحات من تاريخ الكويت. وينسب مقال البيان إلى لقاء من تلك السنة رواية الشيخ لسبب سفر أخيه حسين إلى الهند.",
+        "en": "The family lists four interviews with Sheikh Yusuf by Saif Marzouq Al-Shamlan for Pages from Kuwait’s History. Al Bayan attributes one account of his brother Husain’s departure for India to an interview that year."
+      },
+      "topic": "heritage",
+      "people": [
+        "yusuf"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "interviews",
+        "bombay"
+      ],
+      "locator": {
+        "ar": "التسجيلات، مقابلات الشيخ يوسف، فهرس حلقات ١٩٦٦ • البيان، قسم مؤسس",
+        "en": "Interview index, Sheikh Yusuf’s 1966 episodes • Al Bayan, Founder"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "documents",
+      "year": 1971,
+      "date": {
+        "ar": "1971",
+        "en": "1971"
+      },
+      "title": {
+        "ar": "من يوميات بدر إلى وثائق الكويت",
+        "en": "From Badr’s memoir to Kuwait’s archives"
+      },
+      "text": {
+        "ar": "بعد جولة في متاحف لندن عام ١٩٥٩، عاد بدر باقتراح تشكيل لجنة لكتابة تاريخ الكويت. وأصبح من أعضائها، ثم شارك عام ١٩٧١ في تأسيس مركز الوثائق التابع للديوان الأميري.",
+        "en": "After a tour of London’s museums in 1959, Badr returned with an idea for a committee to write Kuwait’s history. He served on it and in 1971 helped establish the Amiri Diwan’s documentation centre."
+      },
+      "topic": "heritage",
+      "people": [
+        "badr-khaled"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "badr-life"
+      ],
+      "locator": {
+        "ar": "الجريدة، سيرة بدر، فقرتا ١٩٥٩ و١٩٧١",
+        "en": "Al-Jarida, Badr’s biography, paragraphs on 1959 and 1971"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "door",
+      "year": 1987,
+      "date": {
+        "ar": "نحو ١٩٨٧",
+        "en": "Around 1987"
+      },
+      "title": {
+        "ar": "باب خشبي في لوحة",
+        "en": "A wooden door in a painting"
+      },
+      "text": {
+        "ar": "حفظت لوحات أيوب حسين شكل الباب الخشبي القديم وليوان مسجد العود. يضع كتاب معالم إزالة الباب مع مبنى المسجد القديم قرابة ١٩٨٧، بينما تؤرخ الجريدة الهدم بذلك العام.",
+        "en": "Paintings by Ayoub Hussein preserve the old wooden door and shaded arcade of Al-Oud Mosque. Landmarks puts the removal of the door and the earlier building around 1987. Al-Jarida names that year for the demolition."
+      },
+      "topic": "heritage",
+      "people": [
+        "aziz",
+        "l-ayoub-artist"
+      ],
+      "places": [
+        "kuwait"
+      ],
+      "sources": [
+        "landmarks",
+        "jarida",
+        "l-ayoub-profile",
+        "l-ayoub-memorial"
+      ],
+      "locator": {
+        "ar": "معالم، ص ١٩٢–١٩٤، تعليقات اللوحات • الجريدة، فقرة مسجد المطوع",
+        "en": "Landmarks, pp. 192–194, captions • Al-Jarida, Al-Mutawa Mosque"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "ghabga",
+      "year": 2019,
+      "date": {
+        "ar": "١٤ مايو ٢٠١٩",
+        "en": "14 May 2019"
+      },
+      "title": {
+        "ar": "غبقة الديوان",
+        "en": "A Ramadan night at the Diwan"
+      },
+      "text": {
+        "ar": "نشرت القبس تغطية للغبقة السنوية في ديوان القناعات، ولفت عنوانها إلى حضور الشباب. يشير التاريخ إلى نشر التسجيل. يحدّد موقع العائلة الشويخ مكاناً لديوانها الحالي.",
+        "en": "Al-Qabas published coverage of the annual late-night Ramadan meal at the family Diwan. The title singles out the younger guests. The date is the recording’s publication date. The family locates its present Diwan in Shuwaikh."
+      },
+      "topic": "community",
+      "people": [],
+      "places": [
+        "shuwaikh"
+      ],
+      "sources": [
+        "ghabga",
+        "shuwaikh"
+      ],
+      "locator": {
+        "ar": "القبس، عنوان التسجيل وتاريخ النشر • موقع الأسرة، المراسلة",
+        "en": "Al-Qabas, video title and publication date • Family contact page"
+      },
+      "evidence": "report"
+    },
+    {
+      "id": "lecture",
+      "year": 2024,
+      "date": {
+        "ar": "١١ ديسمبر ٢٠٢٤",
+        "en": "11 December 2024"
+      },
+      "title": {
+        "ar": "الفريج يعود إلى الديوان",
+        "en": "The neighbourhood returns to the Diwan"
+      },
+      "text": {
+        "ar": "استضاف ديوان القناعات بالشويخ محاضرة عن كتاب معالم مدينة الكويت القديمة. في الجزء الرابع من العمل نفسه نجد حكايات السوق وبيوت المدرسة التي ترد في هذا الأرشيف. نشرت قناة الأسرة التسجيل في يناير ٢٠٢٥.",
+        "en": "The Shuwaikh Diwan hosted a talk on Landmarks of Old Kuwait City. Volume four of the same work preserves the accounts of market shops and school-site houses collected here. The family channel published the recording in January 2025."
+      },
+      "topic": "heritage",
+      "people": [],
+      "places": [
+        "shuwaikh",
+        "kuwait"
+      ],
+      "sources": [
+        "lecture",
+        "landmarks"
+      ],
+      "locator": {
+        "ar": "وصف المحاضرة في قناة الأسرة • معالم، ج ٤، ص ١٨٦–١٩٨",
+        "en": "Family channel, recording description • Landmarks, vol. 4, pp. 186–198"
+      },
+      "evidence": "report"
+    }
+  ]
+}

@@ -1,0 +1,1196 @@
+{
+  "people": [
+    {
+      "id": "l-abd-baqi",
+      "name": {
+        "ar": "عبدالباقي",
+        "en": "Abdulbaqi"
+      },
+      "sources": [
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "ينتهي عنوان المشجّر الأول للمطوع بذكره والدًا لسعود. لا يحدّد العنوان تاريخًا له.",
+        "en": "The opening chart heading names him as Saud’s father. It gives no date."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-saud",
+      "name": {
+        "ar": "سعود بن عبدالباقي",
+        "en": "Saud bin Abdulbaqi"
+      },
+      "father": "l-abd-baqi",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "يظهر في صدر نسب المطوع. وتسمّي سيرة علي ابنه أحمد ضمن تسلسل الأجيال.",
+        "en": "The chart traces this line to Saud. Ali’s biography identifies his son Ahmad in the same lineage."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ahmad-saud",
+      "name": {
+        "ar": "أحمد بن سعود",
+        "en": "Ahmad bin Saud"
+      },
+      "father": "l-saud",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "تسرد سيرة علي العبدالوهاب نسب البيت حتى سعود، وفيه أحمد والد محمد.",
+        "en": "Ali Abdulwahab’s biography traces the family back to Saud, naming Ahmad as Muhammad’s father."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-ahmad",
+      "name": {
+        "ar": "محمد بن أحمد بن سعود",
+        "en": "Muhammad bin Ahmad bin Saud"
+      },
+      "father": "l-ahmad-saud",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "والد عبدالله المطوع وفق النسب الذي تورده النهار. يتكرر تسلسل الأسماء في أول مشجّر للفرع.",
+        "en": "Al Nahar identifies him as Abdullah Al-Mutawa’s father. The same names appear in sequence in the branch’s first chart."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ahmad-abdullah",
+      "name": {
+        "ar": "أحمد بن عبدالله المطوع",
+        "en": "Ahmad bin Abdullah Al-Mutawa"
+      },
+      "father": "abdullah",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "تذكره سيرة الأسرة مع أخويه عبدالعزيز ويوسف. يخصّص موقع العائلة المشجّر الثالث لأبنائه.",
+        "en": "Named alongside his brothers Abdulaziz and Yusuf in the family history. The third chart is devoted to his children."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-yusuf-abdullah",
+      "name": {
+        "ar": "يوسف بن عبدالله المطوع",
+        "en": "Yusuf bin Abdullah Al-Mutawa"
+      },
+      "father": "abdullah",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "أحد أبناء عبدالله الثلاثة المذكورين في النهار، وترد ذريته في المشجّر الرابع.",
+        "en": "One of the three sons of Abdullah listed in Al Nahar. His descendants have the fourth chart."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-saud-aziz",
+      "name": {
+        "ar": "سعود بن عبدالعزيز المطوع",
+        "en": "Saud bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر الخامس لأبناء سعود، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The fifth Al-Mutawa chart is headed by Saud’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-yusuf-aziz",
+      "name": {
+        "ar": "يوسف بن عبدالعزيز المطوع",
+        "en": "Yusuf bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر السابع لأبناء يوسف، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The seventh Al-Mutawa chart is headed by Yusuf’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ibrahim-aziz",
+      "name": {
+        "ar": "إبراهيم بن عبدالعزيز المطوع",
+        "en": "Ibrahim bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر الثامن لأبناء إبراهيم، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The eighth Al-Mutawa chart is headed by Ibrahim’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-sulaiman-aziz",
+      "name": {
+        "ar": "سليمان بن عبدالعزيز المطوع",
+        "en": "Sulaiman bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر التاسع لأبناء سليمان، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The ninth Al-Mutawa chart is headed by Sulaiman’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-badr-aziz",
+      "name": {
+        "ar": "بدر بن عبدالعزيز المطوع",
+        "en": "Badr bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر العاشر لأبناء بدر، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The tenth Al-Mutawa chart is headed by Badr’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-abdullah-ali",
+      "name": {
+        "ar": "عبدالله بن علي المطوع",
+        "en": "Abdullah bin Ali Al-Mutawa"
+      },
+      "father": "ali",
+      "sources": [
+        "l-zakah",
+        "l-charity",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "بدأ في الكتّاب ثم درس في المباركية والأحمدية. يذكر بيت الزكاة مشاركته في تأسيس الهلال الأحمر الكويتي.",
+        "en": "He studied at a kuttab and later at Al-Mubarakiya and Al-Ahmadiya. Zakat House records his part in founding the Kuwait Red Crescent Society."
+      },
+      "branch": "al-mutawa",
+      "years": "1926 – 2006"
+    },
+    {
+      "id": "l-muhammad-house",
+      "name": {
+        "ar": "محمد بن يوسف المطوع",
+        "en": "Muhammad bin Yusuf Al-Mutawa"
+      },
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "يرد اسمه في وصف البيت الثامن ضمن بحث موقع المدرسة الوسطى للبنات. يبقى تحديد موضعه بين فروع المطوع مسألة مفتوحة.",
+        "en": "One record names him in connection with house eight at the site studied for Al-Wusta girls’ school. His precise place within the branch remains unresolved."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-hessa",
+      "name": {
+        "ar": "حصة بنت محمد بن يوسف المطوع",
+        "en": "Hessa bint Muhammad bin Yusuf Al-Mutawa"
+      },
+      "father": "l-muhammad-house",
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "تذكر إحدى وثائق الفريج البيت باسم حصة وأختها شريفة. وتحمل وثيقة أخرى اسم أبيهما للبيت نفسه.",
+        "en": "One neighbourhood record names a house for Hessa and her sister Sharifa. A second record uses their father’s name for that same house."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-sharifa",
+      "name": {
+        "ar": "شريفة بنت محمد بن يوسف المطوع",
+        "en": "Sharifa bint Muhammad bin Yusuf Al-Mutawa"
+      },
+      "father": "l-muhammad-house",
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "يرد اسم شريفة مع حصة في وصف البيت الثامن. يحفظ النص اسمي الأختين من دون أن يحدّد تاريخ ولادتهما.",
+        "en": "Sharifa appears with Hessa in the description of house eight. The record preserves both sisters’ names without giving their birth dates."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-naji",
+      "name": {
+        "ar": "محمد بن ناجي القناعي",
+        "en": "Muhammad bin Naji Al-Qenaei"
+      },
+      "sources": [
+        "l-deed",
+        "l-land"
+      ],
+      "bio": {
+        "ar": "تسمّي حجّة البيع ابنيه لولوة وعليًا. ويأتي ذكره في نسبهما، فلا يلزم من ذلك حضوره البيع.",
+        "en": "The deed names him as father of Lulwa and Ali. The patronymic alone does not place him at the sale."
+      },
+      "branch": "bin-naji",
+      "years": "—"
+    },
+    {
+      "id": "l-ali-naji",
+      "name": {
+        "ar": "علي بن محمد بن ناجي",
+        "en": "Ali bin Muhammad bin Naji"
+      },
+      "father": "l-muhammad-naji",
+      "sources": [
+        "l-deed",
+        "l-land"
+      ],
+      "bio": {
+        "ar": "يصف نص حجة البيع عليًا بأنه أخو لولوة، ويسمّيه بين من شهدوا بمعرفتها عند بيع دكانها.",
+        "en": "The transcript calls Ali Lulwa’s brother and names him among those who attested to her identity when her shop was sold."
+      },
+      "branch": "bin-naji",
+      "years": "1802"
+    },
+    {
+      "id": "l-salim",
+      "name": {
+        "ar": "سالم القناعي",
+        "en": "Salim Al-Qenaei"
+      },
+      "sources": [
+        "l-land"
+      ],
+      "bio": {
+        "ar": "ورد اسمه في نسب فاطمة صاحبة الوقف في سوق البزّازة. لم يثبت الفرع الأدقّ من هذه الإشارة.",
+        "en": "Named as the father of Fatima, who endowed a storeroom in the textile market. The deed summary leaves the exact branch open."
+      },
+      "years": "—"
+    },
+    {
+      "id": "l-mulla",
+      "name": {
+        "ar": "الملا عبدالله بن محمد العبدالإله",
+        "en": "Mulla Abdullah bin Muhammad Al-Abdulilah"
+      },
+      "father": "muhammad-ahmad",
+      "sources": [
+        "l-family",
+        "l-clinic",
+        "l-abd"
+      ],
+      "bio": {
+        "ar": "تذكره الأسرة سكرتيرًا لدار الاعتماد البريطاني في الكويت. وتصل سيرة الصيدلية بينه وبين جدّه الشيخ أحمد.",
+        "en": "The family describes him as secretary at the British Agency in Kuwait. The pharmacy history traces his line back to his grandfather Sheikh Ahmad."
+      },
+      "branch": "al-abdulilah",
+      "years": "—"
+    },
+    {
+      "id": "l-physician",
+      "name": {
+        "ar": "عبدالإله بن عبدالله العبدالإله",
+        "en": "Abdulilah bin Abdullah Al-Abdulilah"
+      },
+      "father": "l-mulla",
+      "sources": [
+        "l-family",
+        "l-clinic",
+        "l-doc",
+        "l-abd"
+      ],
+      "bio": {
+        "ar": "تدرّب في مستوصف المعتمدية البريطانية، وافتتح عيادته سنة ١٩٢٠. تجمع سيرته بين تاريخ التطبيب والصيدلة في الكويت.",
+        "en": "He trained at the British Agency dispensary and opened his clinic in 1920. His career links early clinical practice with pharmacy in Kuwait."
+      },
+      "branch": "al-abdulilah",
+      "years": "1890 – 1964"
+    },
+    {
+      "id": "l-hudaybi",
+      "name": {
+        "ar": "محمد بن حمد الهديبي التميمي",
+        "en": "Muhammad bin Hamad Al-Hudaibi Al-Tamimi"
+      },
+      "sources": [
+        "l-family"
+      ],
+      "bio": {
+        "ar": "تعرّفه رواية الأسرة عن مكة بأنه والد عائشة ومعلّم أحمد الذي تزوّجها.",
+        "en": "The family account of Mecca identifies him as Aisha’s father and teacher to Ahmad, who married her."
+      },
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-abd",
+      "name": {
+        "ar": "محمد بن عبدالإله القناعي",
+        "en": "Muhammad bin Abdulilah Al-Qenaei"
+      },
+      "sources": [
+        "l-family"
+      ],
+      "bio": {
+        "ar": "يرد اسمه في سلسلة نسب أحمد في رواية العائلة عن إقامته بمكة، قبل أجيال من افتتاح الصيدلية.",
+        "en": "The account of Ahmad’s stay in Mecca gives his father’s name as Muhammad bin Abdulilah, generations before the opening of the pharmacy."
+      },
+      "branch": "al-abdulilah",
+      "years": "—"
+    },
+    {
+      "id": "l-abdullah-aziz",
+      "name": {
+        "ar": "عبدالله بن عبدالعزيز المطوع",
+        "en": "Abdullah bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يبدأ صفّ أبناء عبدالعزيز من اليمين باسم عبدالله. يجتمع في هذا الرسم اسم الجدّ واسم الحفيد.",
+        "en": "Abdullah appears at the right of the children’s row. He shares a name with the grandfather named in the heading."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-muhammad-aziz",
+      "name": {
+        "ar": "محمد بن عبدالعزيز المطوع",
+        "en": "Muhammad bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يضع الرسم محمدًا بين سعود وعبدالوهاب في صفّ أبناء عبدالعزيز. ترتيب الرسم لا يحدّد أسبقية الميلاد.",
+        "en": "The chart places Muhammad between Saud and Abdulwahab among Abdulaziz’s children. The layout gives no birth order."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-mohsen-aziz",
+      "name": {
+        "ar": "عبدالمحسن بن عبدالعزيز المطوع",
+        "en": "Abdulmohsen bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يظهر عبدالمحسن في المشجّر الثاني بين عبدالوهاب ويوسف، على خطّ واحد مع أبناء عبدالعزيز.",
+        "en": "Abdulmohsen appears between Abdulwahab and Yusuf on the line of Abdulaziz’s children in the second chart."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-salem-wahab",
+      "name": {
+        "ar": "سالم بن عبدالوهاب المطوع",
+        "en": "Salem bin Abdulwahab Al-Mutawa"
+      },
+      "father": "wahab",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يجمع المشجّر بين سالم وأخيه علي تحت اسم أبيهما عبدالوهاب، ويفصّل الرسم السادس هذا الفرع.",
+        "en": "The chart shows Salem and his brother Ali under their father Abdulwahab. The sixth chart follows their branch."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-maryam-waqf",
+      "name": {
+        "ar": "مريم بنت عثمان بن سري القناعي",
+        "en": "Maryam bint Uthman Bin Sari Al-Qenaei"
+      },
+      "father": "uthman",
+      "sources": [
+        "l-maryam-study",
+        "l-maryam-deed",
+        "l-waqf-register"
+      ],
+      "bio": {
+        "ar": "حفظ لنا سجلّ الوقف اسم مريم واسم ابنتها صالحة. وتشير حجة سنة ١٢٤٠ هـ إلى بيت حلّ محلّ بيت مريم الموقوف، مع بقاء شروطها.",
+        "en": "A waqf record preserves both Maryam’s name and her daughter Salha’s. A deed from 1240 AH describes a replacement house that carried forward the terms of Maryam’s original endowment."
+      },
+      "branch": "bin-sirri",
+      "years": "1825"
+    },
+    {
+      "id": "l-salha",
+      "name": {
+        "ar": "صالحة بنت علي بن سري",
+        "en": "Salha bint Ali Bin Sari"
+      },
+      "mother": "l-maryam-waqf",
+      "sources": [
+        "l-maryam-deed",
+        "l-waqf-register"
+      ],
+      "bio": {
+        "ar": "خصّت مريم ابنتها صالحة وذرّيّتها بنصيب في وقف البيت. نتتبّع هنا صلة أمّ بابنتها من شروط الوقف نفسها.",
+        "en": "Maryam named her daughter Salha and Salha’s descendants among the beneficiaries of the house. The endowment terms preserve this mother–daughter link."
+      },
+      "branch": "bin-sirri",
+      "years": "1825"
+    },
+    {
+      "id": "l-sultan-issa",
+      "name": {
+        "ar": "سلطان بن عيسى القناعي",
+        "en": "Sultan bin Issa Al-Qenaei"
+      },
+      "father": "issa-senior",
+      "sources": [
+        "sari",
+        "bombay",
+        "l-moudhi-life"
+      ],
+      "bio": {
+        "ar": "أدار سلطان تجارته في الكويت. وتتذكّر ابنته موضي كيف كانت تنتظر عودته لتسمع منه أخبار الناس خارج البيت.",
+        "en": "Sultan ran his own business in Kuwait. His daughter Moudhi would wait for him to come home with news of the world beyond their door."
+      },
+      "branch": "bin-sirri",
+      "years": "—"
+    },
+    {
+      "id": "l-latifa-mutawa",
+      "name": {
+        "ar": "لطيفة عبدالوهاب المطوع",
+        "en": "Latifa Abdulwahab Al-Mutawa"
+      },
+      "sources": [
+        "l-moudhi-life"
+      ],
+      "bio": {
+        "ar": "كانت لطيفة تحضر القماش الجديد لابنتها موضي. وتتذكّر موضي كيف كانت تفصّله ثياباً وتوزّعها على الأسر المحتاجة.",
+        "en": "Latifa brought home new cloth for her daughter Moudhi. Moudhi recalled turning it into clothes and giving them to families in need."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-moudhi",
+      "name": {
+        "ar": "موضي سلطان بن عيسى القناعي",
+        "en": "Moudhi Sultan bin Issa Al-Qenaei"
+      },
+      "father": "l-sultan-issa",
+      "mother": "l-latifa-mutawa",
+      "sources": [
+        "l-moudhi-life",
+        "l-maryam-study"
+      ],
+      "bio": {
+        "ar": "تعلّمت موضي الحساب على يد عمّها الشيخ يوسف بن عيسى. ومن خياطة الثياب في صغرها إلى إقامة الأسواق الخيرية، ساعدت في دعم تعليم الأشخاص ذوي الإعاقة ورعايتهم.",
+        "en": "Her uncle Sheikh Yusuf taught Moudhi arithmetic. From sewing as a girl to organising charity markets, she helped support education and care for people with disabilities."
+      },
+      "branch": "bin-sirri",
+      "years": "c. 1919 – 2018"
+    },
+    {
+      "id": "l-hamad-sultan",
+      "name": {
+        "ar": "حمد بن سلطان بن عيسى القناعي",
+        "en": "Hamad bin Sultan bin Issa Al-Qenaei"
+      },
+      "father": "l-sultan-issa",
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "أسّس مكتباً للتجارة في بومباي سنة ١٩٣٠. وفي رسالة سنة ١٩٤٣ أخبر تاجراً بالبصرة بشحن ألف ومئة صندوق من الشمع على بوم مرزوق. توفّي سنة ١٩٦٧.",
+        "en": "Hamad opened a trading office in Bombay in 1930. His 1943 letter tells a Basra merchant that 1,100 cases of wax were shipped on the dhow Marzouq. He died in 1967."
+      },
+      "branch": "bin-sirri",
+      "years": "1930, 1943, 1967"
+    },
+    {
+      "id": "l-sulaiman-issa",
+      "name": {
+        "ar": "سليمان بن عيسى القناعي",
+        "en": "Sulaiman bin Issa Al-Qenaei"
+      },
+      "father": "issa-senior",
+      "sources": [
+        "sari",
+        "bombay"
+      ],
+      "bio": {
+        "ar": "كان اللؤلؤ الطبيعي من نصيب سليمان في تقسيم العمل بين إخوته التجار. وكان يتابع أيضاً شؤون متجره في البحرين.",
+        "en": "The brothers divided their trading work. Sulaiman looked after the sale of natural pearls and kept track of his shop in Bahrain."
+      },
+      "branch": "bin-sirri",
+      "years": "—"
+    },
+    {
+      "id": "l-ahmad-issa",
+      "name": {
+        "ar": "أحمد بن عيسى القناعي",
+        "en": "Ahmad bin Issa Al-Qenaei"
+      },
+      "father": "issa-senior",
+      "sources": [
+        "sari",
+        "bombay"
+      ],
+      "bio": {
+        "ar": "بينما تولّى حسين أعمال التصدير في الهند، كان أحمد وأخوه يوسف يشرفان على متجر الكويت بحسب الرواية التي نقلتها البيان.",
+        "en": "While Husain handled exports in India, Ahmad and his brother Yusuf supervised the Kuwait shop, according to the history reported by Al Bayan."
+      },
+      "branch": "bin-sirri",
+      "years": "—"
+    },
+    {
+      "id": "l-omar-manama",
+      "name": {
+        "ar": "عمر القناعي",
+        "en": "Omar Al-Qenaei"
+      },
+      "sources": [
+        "family"
+      ],
+      "bio": {
+        "ar": "تنقل الأسرة عن بحث بحريني أن عمر بنى مسجداً في المنامة سنة ١٧٩٧. بقي في اسم الفريج أثر للجناعات هناك.",
+        "en": "The family cites a Bahraini study crediting Omar with building a mosque in Manama in 1797. The name of the quarter also preserved the family’s presence there."
+      },
+      "years": "1797"
+    },
+    {
+      "id": "l-bashiq",
+      "name": {
+        "ar": "باشق آل حمدان",
+        "en": "Bashiq Al-Hamdan"
+      },
+      "sources": [
+        "jarida",
+        "l-hamdan-lexicon"
+      ],
+      "bio": {
+        "ar": "يظهر اسم باشق في ترجمة ابنه محمد، الذي حمل مسجد ابن حمدان اسم أسرته.",
+        "en": "Bashiq’s name survives in records identifying his son Muhammad, founder of a mosque that bore the family name."
+      },
+      "branch": "bin-hamdan",
+      "years": "—"
+    },
+    {
+      "id": "l-founder-hamdan",
+      "name": {
+        "ar": "محمد بن باشق الحمدان القناعي",
+        "en": "Muhammad bin Bashiq Al-Hamdan Al-Qenaei"
+      },
+      "father": "l-bashiq",
+      "sources": [
+        "jarida",
+        "l-hamdan-record",
+        "l-hamdan-lexicon"
+      ],
+      "bio": {
+        "ar": "بنى مسجد ابن حمدان سنة ١٢٦٠ هـ. مرّ أكثر من قرن قبل أن تجدّد دائرة الأوقاف بناء المسجد عام ١٩٥٦.",
+        "en": "Muhammad founded Ibn Hamdan Mosque in 1844. More than a century later, in 1956, the endowments department rebuilt it."
+      },
+      "branch": "bin-hamdan",
+      "years": "1844"
+    },
+    {
+      "id": "l-badr-grandfather",
+      "name": {
+        "ar": "سليمان بن بدر بن سري",
+        "en": "Sulaiman bin Badr Bin Sari"
+      },
+      "sources": [
+        "l-badr-childhood"
+      ],
+      "bio": {
+        "ar": "تذكر سيرة حفيده بدر خالد البدر فرحة الصبي بعودة جدّه سليمان من أسفاره التجارية، حاملاً له هدايا من الهند.",
+        "en": "Badr Khaled Al-Badr’s childhood account recalls his delight when his grandfather Sulaiman came home from trade voyages with presents from India."
+      },
+      "branch": "bin-sirri",
+      "years": "—"
+    },
+    {
+      "id": "l-munira-badr",
+      "name": {
+        "ar": "منيرة بنت سليمان بن بدر بن سري",
+        "en": "Munira bint Sulaiman bin Badr Bin Sari"
+      },
+      "father": "l-badr-grandfather",
+      "sources": [
+        "l-badr-childhood"
+      ],
+      "bio": {
+        "ar": "انتقلت منيرة مع ابنها بدر إلى دار أبيها عام ١٩١٤، بحسب سيرة بدر. وفي ذلك البيت نشأت بين الصبي وجدّه لأمّه صلة وثيقة.",
+        "en": "Badr’s biography records that Munira and her son moved into her father’s home in 1914. There the young Badr grew close to his maternal grandfather."
+      },
+      "branch": "bin-sirri",
+      "years": "1914"
+    },
+    {
+      "id": "l-khaled-badr",
+      "name": {
+        "ar": "خالد البدر",
+        "en": "Khaled Al-Badr"
+      },
+      "sources": [
+        "l-badr-childhood",
+        "badr-life",
+        "l-abdullah-badr"
+      ],
+      "bio": {
+        "ar": "ارتبط عمل خالد بالبصرة، حيث امتلك بساتين نخيل. وتذكر سيرة ابنه بدر أن خالد أوصى بأن يتولّى عبدالله رعاية أخيه.",
+        "en": "Khaled’s business took him to Basra, where he owned date groves. According to Badr’s biography, Khaled entrusted Abdullah with the care of his younger brother."
+      },
+      "branch": "al-badr",
+      "years": "… – 1925"
+    },
+    {
+      "id": "l-abdullah-khaled",
+      "name": {
+        "ar": "عبدالله خالد البدر",
+        "en": "Abdullah Khaled Al-Badr"
+      },
+      "father": "l-khaled-badr",
+      "sources": [
+        "l-abdullah-badr",
+        "l-badr-childhood",
+        "badr-life"
+      ],
+      "bio": {
+        "ar": "رعى عبدالله أخاه الأصغر بدر حين جاء إلى البصرة للدراسة سنة ١٩٢١. وتذكره سيرة أخيه لمساعدته تجار الكويت القادمين إلى العراق.",
+        "en": "Abdullah looked after his younger brother Badr when he came to study in Basra in 1921. Badr’s biography remembers the help Abdullah gave Kuwaiti merchants visiting Iraq."
+      },
+      "branch": "al-badr",
+      "years": "1893 – 1958"
+    },
+    {
+      "id": "l-munjid",
+      "name": {
+        "ar": "منجد بدر خالد البدر القناعي",
+        "en": "Munjid Badr Khaled Al-Badr Al-Qenaei"
+      },
+      "father": "badr-khaled",
+      "sources": [
+        "l-archive-foundation",
+        "badr-life",
+        "l-munjid-memorial"
+      ],
+      "bio": {
+        "ar": "من مطلع الألفية جمع منجد وثائق العائلة وأخبارها للموقع الذي أنشأه وأداره. شاركه في إعداد الشجرة ومراجعتها أفراد من الأسرة.",
+        "en": "Around the turn of the millennium Munjid began gathering records and stories for the family website he founded and ran. Other family members helped prepare and revise the tree."
+      },
+      "branch": "al-badr",
+      "years": "… – 2020"
+    },
+    {
+      "id": "l-jassim-father",
+      "name": {
+        "ar": "مال الله جاسم الجاسم",
+        "en": "Mallallah Jassim Al-Jassim"
+      },
+      "sources": [
+        "l-jassim-profile"
+      ],
+      "bio": {
+        "ar": "حمل ابنه المخترع جاسم اسم جدّه. تحفظ سيرة الابن تسلسل الأسماء في هذا البيت من الجاسم.",
+        "en": "His son, the inventor Jassim, shared his grandfather’s name. The family biography preserves the sequence of the three names."
+      },
+      "branch": "al-jassim",
+      "years": "—"
+    },
+    {
+      "id": "l-jassim-radio",
+      "name": {
+        "ar": "جاسم مال الله جاسم الجاسم",
+        "en": "Jassim Mallallah Jassim Al-Jassim"
+      },
+      "father": "l-jassim-father",
+      "sources": [
+        "l-jassim-profile"
+      ],
+      "bio": {
+        "ar": "تروي الأسرة أن جاسم بثّ من ورشته إذاعة محليّة أواخر الخمسينيات. ومن أفكاره اللاحقة نظام لجمع مياه الأمطار وتصفيتها.",
+        "en": "The family recalls Jassim broadcasting from his workshop in the late 1950s. Among his later inventions was a system for collecting and filtering rainwater."
+      },
+      "branch": "al-jassim",
+      "years": "1936 – 2015"
+    },
+    {
+      "id": "l-ayoub-artist",
+      "name": {
+        "ar": "أيوب حسين الأيوب القناعي",
+        "en": "Ayoub Husain Al-Ayoub Al-Qenaei"
+      },
+      "sources": [
+        "l-ayoub-profile",
+        "l-ayoub-memorial"
+      ],
+      "bio": {
+        "ar": "تخرّج أيوب في صفّ المعلّمين سنة ١٩٤٩، وعمل في التعليم ثلاثين عاماً. حفظت لوحاته مشاهد من الكويت قبل النفط، وحفظت كتبه ألعاب الأطفال ومفردات اللهجة.",
+        "en": "Ayoub trained as a teacher in 1949 and spent thirty years in education. His paintings evoke Kuwait before oil. His books preserve the world of childhood and the words of everyday Kuwaiti speech."
+      },
+      "branch": "al-ayoub",
+      "years": "1949, 1979, 2013"
+    },
+    {
+      "id": "l-hamdi-financier",
+      "name": {
+        "ar": "أحمد عبداللطيف بوحمدي",
+        "en": "Ahmad Abdullatif Bu Hamdi"
+      },
+      "sources": [
+        "l-hamdi-committee",
+        "l-hamdi-finance",
+        "jarida"
+      ],
+      "bio": {
+        "ar": "كان عضواً في اللجنة التنفيذية العليا التي عقدت أول اجتماعاتها في يوليو ١٩٥٤. وتذكره الجريدة مديراً لدائرة المالية سنة ١٩٦١.",
+        "en": "Ahmad served on the Higher Executive Committee, which first met in July 1954. A second account in Al-Jarida identifies him as director of the finance department in 1961."
+      },
+      "branch": "bu-hamdi",
+      "years": "1954, 1961"
+    },
+    {
+      "id": "l-musallam-ahmad",
+      "name": {
+        "ar": "أحمد بن عبدالله المسلّم",
+        "en": "Ahmad bin Abdullah Al-Musallam"
+      },
+      "sources": [
+        "l-musallam-profile"
+      ],
+      "bio": {
+        "ar": "تحفظ سيرة عبدالمحسن اسمي والده أحمد وجدّه عبدالله في مطلعها.",
+        "en": "The opening lines of Abdulmohsen’s biography record his father Ahmad and grandfather Abdullah."
+      },
+      "branch": "al-musallam",
+      "years": "—"
+    },
+    {
+      "id": "l-musallam-diver",
+      "name": {
+        "ar": "عبدالمحسن أحمد المسلّم",
+        "en": "Abdulmohsen Ahmad Al-Musallam"
+      },
+      "father": "l-musallam-ahmad",
+      "sources": [
+        "l-musallam-profile"
+      ],
+      "bio": {
+        "ar": "شارك في بناء سور الكويت الثالث سنة ١٩٢٠. وبعد تسع سنوات متتالية في الغوص اتجه لاحقاً إلى عمل آخر، ففتح في الأربعينيات صيدلية تستورد أدويتها من لندن.",
+        "en": "Abdulmohsen helped build Kuwait’s third wall in 1920 and spent nine consecutive years diving. In the 1940s he opened a pharmacy, importing medicines from London."
+      },
+      "branch": "al-musallam",
+      "years": "c. 1907 – 2002"
+    },
+    {
+      "id": "l-musallam-ibrahim",
+      "name": {
+        "ar": "إبراهيم بن عبدالوهاب المسلّم",
+        "en": "Ibrahim bin Abdulwahab Al-Musallam"
+      },
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "يظهر اسم إبراهيم بين اسم ابنه سليمان واسم أبيه عبدالوهاب في سيرة تاجر بومباي.",
+        "en": "The account of his son Sulaiman’s work in Bombay records Ibrahim’s name and that of his own father, Abdulwahab."
+      },
+      "branch": "al-musallam",
+      "years": "—"
+    },
+    {
+      "id": "l-musallam-sulaiman",
+      "name": {
+        "ar": "سليمان إبراهيم عبدالوهاب المسلّم القناعي",
+        "en": "Sulaiman Ibrahim Abdulwahab Al-Musallam Al-Qenaei"
+      },
+      "father": "l-musallam-ibrahim",
+      "sources": [
+        "bombay"
+      ],
+      "bio": {
+        "ar": "درس في المباركية وتعلّم الإنجليزية في الكويت. وفي عام ١٩٢٣ سافر إلى بومباي للعمل مع حسين بن عيسى وأخيه سليمان قبل أن يدير أعمال تاجر آخر.",
+        "en": "A pupil at Al-Mubarakiya, Sulaiman learned English in Kuwait. In 1923 he travelled to Bombay to work for Husain bin Issa and his brother Sulaiman before managing another merchant’s business."
+      },
+      "branch": "al-musallam",
+      "years": "1900, 1923"
+    },
+    {
+      "id": "l-yaseen-muhammad",
+      "name": {
+        "ar": "محمد بن إبراهيم الياسين",
+        "en": "Muhammad bin Ibrahim Al-Yaseen"
+      },
+      "sources": [
+        "l-yaseen-heading",
+        "family"
+      ],
+      "bio": {
+        "ar": "يظهر محمد في أول مشجّر الياسين أباً لياسين وابناً لإبراهيم. وفي خبر أملاك مكة يرد اسم محمد مرتين في سلسلة النسب.",
+        "en": "The opening Al-Yaseen chart names Muhammad as Yaseen’s father and Ibrahim’s son. The name Muhammad occurs twice in the lineage given in the Mecca property account."
+      },
+      "branch": "al-yaseen",
+      "years": "—"
+    },
+    {
+      "id": "l-yaseen",
+      "name": {
+        "ar": "ياسين بن محمد بن إبراهيم الياسين",
+        "en": "Yaseen bin Muhammad bin Ibrahim Al-Yaseen"
+      },
+      "father": "l-yaseen-muhammad",
+      "sources": [
+        "l-yaseen-heading",
+        "family"
+      ],
+      "bio": {
+        "ar": "تروي الأسرة أن وثائق تتعلّق بأملاك في مكّة حفظت خبراً عن ذريّة ياسين وأخوالهم من بيت الزواوي.",
+        "en": "The family’s history reports that documents about property in Mecca mention Yaseen’s descendants and their maternal relatives from the Al-Zawawi family."
+      },
+      "branch": "al-yaseen",
+      "years": "—"
+    }
+  ],
+  "sources": [
+    {
+      "id": "l-mutawa",
+      "url": "https://alqenaei.net/family-tree/المطوع/",
+      "title": {
+        "ar": "المطوع · عناوين مشجرات العائلة ١–١٣",
+        "en": "Al-Mutawa · headings of family charts 1–13"
+      }
+    },
+    {
+      "id": "l-nahar",
+      "url": "https://www.annaharkw.com/Article.aspx?date=16022026&id=1039486",
+      "title": {
+        "ar": "النهار · نسب علي المطوع، فقرة المولد والنشأة، ١٦ فبراير ٢٠٢٦",
+        "en": "Al Nahar · Ali Al-Mutawa’s lineage, early life section, 16 February 2026"
+      }
+    },
+    {
+      "id": "l-zakah",
+      "url": "https://www.zakathouse.org.kw/pdfperson/36.pdf#page=1",
+      "title": {
+        "ar": "بيت الزكاة · علي عبدالوهاب المطوع، ص ١–٢",
+        "en": "Zakat House · Ali Abdulwahab Al-Mutawa, pp. 1–2"
+      }
+    },
+    {
+      "id": "l-charity",
+      "url": "https://alqenaei.net/dignitaries/عبدالله-العلي-المطوع/",
+      "title": {
+        "ar": "موقع العائلة · سيرة عبدالله العلي المطوع",
+        "en": "Family archive · Abdullah Al-Ali Al-Mutawa"
+      }
+    },
+    {
+      "id": "l-house",
+      "url": "https://www.darulkutub.co/249713806-04.pdf#page=198",
+      "title": {
+        "ar": "معالم مدينة الكويت القديمة · ج ٤، ص ١٩٧، البيت ٨",
+        "en": "Landmarks of Old Kuwait City · vol. 4, p. 197, house 8"
+      }
+    },
+    {
+      "id": "l-land",
+      "url": "https://www.darulkutub.co/249713806-04.pdf#page=187",
+      "title": {
+        "ar": "معالم مدينة الكويت القديمة · ج ٤، ص ١٨٦، وثيقتا ١٨٠٢ و١٨٠٤",
+        "en": "Landmarks of Old Kuwait City · vol. 4, p. 186, deeds from 1802 and 1804"
+      }
+    },
+    {
+      "id": "l-deed",
+      "url": "https://www.aljarida.com/articles/1550766579887736900/amp",
+      "title": {
+        "ar": "الجريدة · نصّ حجّة الدكان لسنة ١٨٠٢",
+        "en": "Al Jarida · transcription of the 1802 shop deed"
+      }
+    },
+    {
+      "id": "l-abd",
+      "url": "https://alqenaei.net/family-tree/العبدالإله/",
+      "title": {
+        "ar": "العبدالإله · العنوانان الأول والثاني في فهرس الفرع",
+        "en": "Al-Abdulilah · first two chart headings"
+      }
+    },
+    {
+      "id": "l-family",
+      "url": "https://alqenaei.net/who-we-are/",
+      "title": {
+        "ar": "موقع العائلة · رواية مكة في الهامش السابع",
+        "en": "Family archive · Mecca account in note 7"
+      }
+    },
+    {
+      "id": "l-clinic",
+      "url": "https://www.aljarida.com/articles/1461915044887949100",
+      "title": {
+        "ar": "الجريدة · سيرة صاحب الصيدلية الإسلامية ونسبه",
+        "en": "Al Jarida · founder of the Islamic Pharmacy and his family"
+      }
+    },
+    {
+      "id": "l-doc",
+      "url": "https://alqenaei.net/dignitaries/عبدالإله-بن-عبدالله-العبدالإله/",
+      "title": {
+        "ar": "موقع العائلة · عبدالإله بن عبدالله العبدالإله",
+        "en": "Family archive · Abdulilah bin Abdullah Al-Abdulilah"
+      }
+    },
+    {
+      "id": "l-chart-two",
+      "title": {
+        "ar": "المطوع · مشجّر أبناء عبدالعزيز بن عبدالله، الصورة الثانية",
+        "en": "Al-Mutawa · children of Abdulaziz bin Abdullah, chart 2"
+      },
+      "url": "https://alqenaei.net/wp-content/uploads/2022/09/almutawaa1.gif"
+    },
+    {
+      "id": "l-maryam-study",
+      "url": "https://www.kazima.org/media/Library/المرأة%20والوقف%20العلاقة%20التبادلية%20المرأة%20الكويتية%20أنموذجا.pdf#page=136",
+      "title": {
+        "ar": "المرأة والوقف · حاشيتا مريم وموضي في خبر الملتقى",
+        "en": "Women and waqf · symposium account, notes 1 and 3"
+      }
+    },
+    {
+      "id": "l-maryam-deed",
+      "url": "https://www.kazima.org/media/Library/المرأة%20والوقف%20العلاقة%20التبادلية%20المرأة%20الكويتية%20أنموذجا.pdf#page=145",
+      "title": {
+        "ar": "المرأة والوقف · ملحق ١، حجة مريم بنت عثمان",
+        "en": "Women and waqf · appendix 1, Maryam’s deed"
+      }
+    },
+    {
+      "id": "l-waqf-register",
+      "url": "https://www.kazima.org/pages/text/5304",
+      "title": {
+        "ar": "سجل العطاء الوقفي · الجزء الأول، مريم بنت عثمان بن سري",
+        "en": "Register of endowments · vol. 1, Maryam bint Uthman"
+      }
+    },
+    {
+      "id": "l-moudhi-life",
+      "url": "https://www.zakathouse.org.kw/pdfperson/146.pdf#page=1",
+      "title": {
+        "ar": "بيت الزكاة · محسنون من بلادي، موضي السلطان العيسى",
+        "en": "Zakat House · profile of Moudhi Al-Sultan Al-Issa"
+      }
+    },
+    {
+      "id": "l-hamdan-record",
+      "url": "https://www.kazima.org/pages/text/5307?full=1",
+      "title": {
+        "ar": "كوكبة من الرواد · مسجد ابن حمدان",
+        "en": "Pioneers in waqf administration · Ibn Hamdan Mosque"
+      }
+    },
+    {
+      "id": "l-hamdan-lexicon",
+      "url": "https://www.kazima.org/pages/text/28176",
+      "title": {
+        "ar": "معجم الألفاظ الكويتية في الخطط واللهجات · مادة ابن حمدان",
+        "en": "Dictionary of Kuwaiti terms · Ibn Hamdan entry"
+      }
+    },
+    {
+      "id": "l-musallam-profile",
+      "url": "https://alqenaei.net/dignitaries/عبدالمحسن-أحمد-المسلم/",
+      "title": {
+        "ar": "موقع العائلة · عبدالمحسن أحمد المسلّم",
+        "en": "Family archive · Abdulmohsen Ahmad Al-Musallam"
+      }
+    },
+    {
+      "id": "l-jassim-profile",
+      "url": "https://alqenaei.net/dignitaries/جاسم-مال-الله-جاسم-الجاسم/",
+      "title": {
+        "ar": "موقع العائلة · جاسم مال الله جاسم الجاسم",
+        "en": "Family archive · Jassim Mallallah Jassim Al-Jassim"
+      }
+    },
+    {
+      "id": "l-ayoub-profile",
+      "url": "https://alqenaei.net/dignitaries/أيوب-حسين-الأيوب/",
+      "title": {
+        "ar": "موقع العائلة · أيوب حسين الأيوب، عن شخصيات كويتية",
+        "en": "Family archive · Ayoub Husain Al-Ayoub in Kuwaiti Personalities"
+      }
+    },
+    {
+      "id": "l-ayoub-memorial",
+      "url": "https://www.alanba.com.kw/423179/",
+      "title": {
+        "ar": "الأنباء · رحيل الفنان والمربّي أيوب الأيوب",
+        "en": "Al-Anba · obituary of the artist and educator Ayoub Al-Ayoub"
+      }
+    },
+    {
+      "id": "l-hamdi-finance",
+      "url": "https://www.aljarida.com/articles/1462037513151641000/",
+      "title": {
+        "ar": "الجريدة · صورة لها تاريخ، إدارة المالية سنة ١٩٦١",
+        "en": "Al-Jarida · A picture with a history, finance department in 1961"
+      }
+    },
+    {
+      "id": "l-hamdi-committee",
+      "url": "https://www.aljarida.com/articles/1462102281326677700",
+      "title": {
+        "ar": "الجريدة · اللجنة التنفيذية العليا في عام ١٩٥٤",
+        "en": "Al-Jarida · the Higher Executive Committee in 1954"
+      }
+    },
+    {
+      "id": "l-abdullah-badr",
+      "url": "https://alqenaei.net/dignitaries/عبدالله-خالد-البدر/",
+      "title": {
+        "ar": "موقع العائلة · عبدالله خالد البدر",
+        "en": "Family archive · Abdullah Khaled Al-Badr"
+      }
+    },
+    {
+      "id": "l-archive-foundation",
+      "url": "https://alqenaei.net/",
+      "title": {
+        "ar": "موقع القناعات · نبذة عن مؤسّس الموقع",
+        "en": "AlQenaei family site · founder credit"
+      }
+    },
+    {
+      "id": "l-yaseen-heading",
+      "url": "https://alqenaei.net/family-tree/الياسين/",
+      "title": {
+        "ar": "موقع العائلة · الياسين، عنوان المشجّر الأول",
+        "en": "Family archive · Al-Yaseen, first chart heading"
+      }
+    },
+    {
+      "id": "l-badr-childhood",
+      "url": "https://www.torathona.org/بدر-خالد-البدر-أول-طيار-خليجي-وأول-وكيل/",
+      "title": {
+        "ar": "تراثنا · طفولة بدر خالد البدر، الحلقة الأولى، ١٨ يونيو ٢٠٢٥",
+        "en": "Torathona · Badr Khaled Al-Badr’s childhood, part 1, 18 June 2025"
+      }
+    },
+    {
+      "id": "l-munjid-memorial",
+      "url": "https://www.alanba.com.kw/ar/kuwait-news/974235/common",
+      "title": {
+        "ar": "الأنباء · الكويت تودع منجد البدر، ٢٠٢٠",
+        "en": "Al-Anba · Kuwait bids farewell to Munjid Al-Badr, 2020"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "child": "abdullah",
+      "father": "l-muhammad-ahmad",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ]
+    },
+    {
+      "child": "lulwa",
+      "father": "l-muhammad-naji",
+      "sources": [
+        "l-land",
+        "l-deed"
+      ]
+    },
+    {
+      "child": "fatima",
+      "father": "l-salim",
+      "sources": [
+        "l-land"
+      ]
+    },
+    {
+      "child": "aisha",
+      "father": "l-hudaybi",
+      "sources": [
+        "l-family"
+      ]
+    },
+    {
+      "child": "ahmad",
+      "father": "l-muhammad-abd",
+      "sources": [
+        "l-family"
+      ]
+    },
+    {
+      "child": "badr-khaled",
+      "father": "l-khaled-badr",
+      "mother": "l-munira-badr",
+      "sources": [
+        "l-badr-childhood",
+        "l-abdullah-badr"
+      ]
+    }
+  ]
+}

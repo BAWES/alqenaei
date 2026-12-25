@@ -1,0 +1,164 @@
+/* The archive behaves like a printed index. Each line is a single large link. */
+.shelves {
+  --sh-hairline: #cbb798;
+  --sh-caption: #665238;
+  --sh-light: #fffaf1;
+  color: var(--ink);
+  font: 400 1.08rem/1.72 var(--body);
+  margin-inline: auto;
+  padding-block: .4rem 3rem;
+  max-width: 50rem;
+  width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.shelves *, .shelves *::before, .shelves *::after { box-sizing: border-box }
+.shelves :is(h1,h2,p) { color: inherit; text-align: inherit; margin: .8rem 0 }
+.shelves h1 { font: 700 clamp(2.1rem,5vw,3.1rem)/1.42 var(--display) }
+.shelves h2 { margin-top: 2rem; font: 700 clamp(1.35rem,3.3vw,1.75rem)/1.45 var(--body) }
+.shelves small { display: block; font: 400 .95rem/1.6 var(--body); color: var(--sh-caption); margin-block: .15rem }
+.shelves .sh-byline { color: var(--red); font-weight: 600 }
+.shelves .sh-intro { font-size: 1.2rem; margin-block: .6rem 1.45rem }
+.shelves .sh-note {
+  background: #f3e6cb;
+  border-inline-start: 4px solid var(--gold);
+  padding: 1rem;
+}
+.shelves :is(a,summary,button) {
+  color: var(--teal);
+  font: 600 1.08rem/1.5 var(--body);
+  text-decoration: none;
+  min-height: 50px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.shelves :is(a,summary,button,select,input):focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  z-index: 3;
+}
+.shelves nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; border-bottom: 3px double var(--sh-hairline) }
+.shelves nav a { display: inline-flex; align-items: center; padding: .55rem .25rem }
+.shelves nav a:hover { text-decoration: underline }
+.shelves .sh-row {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  padding: .9rem .2rem;
+  border-bottom: 1px solid var(--sh-hairline);
+}
+.shelves .sh-row span { min-width: 0; flex: 1 }
+.shelves .sh-row::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-top: .13rem solid;
+  border-right: .13rem solid;
+  transform: rotate(45deg);
+  margin-inline: .4rem;
+}
+.shelves:dir(rtl) .sh-row::after { transform: rotate(-135deg) }
+.shelves .sh-row.sh-out::after { transform: none }
+.shelves .sh-index { margin-bottom: 1rem; border-block: 1px solid var(--gold) }
+.shelves .sh-index .sh-row { font-size: 1.38rem; padding-block: 1rem }
+.shelves .sh-index b {
+  font: 700 1.6rem/1.5 var(--display);
+  color: var(--red);
+  min-width: 2.25rem;
+  text-align: center;
+}
+.shelves .sh-index .sh-row:last-child { border: 0 }
+.shelves .sh-row:hover, .shelves summary:hover, .shelves .sh-save:hover, .shelves .sh-key a:hover { background-color: #f4e8d2 }
+.shelves .sh-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: .8rem 1.35rem;
+  background: var(--teal);
+  color: var(--sh-light);
+  border-radius: .8rem;
+  box-shadow: 0 3px 0 var(--ink);
+  margin-bottom: .6rem;
+}
+.shelves .sh-action:hover { background: var(--ink) }
+.shelves summary { padding: .8rem .2rem }
+.shelves details { border-bottom: 1px solid var(--sh-hairline); margin-block: .8rem }
+.shelves details p { line-height: 1.9 }
+.shelves .sh-tools { display: flex; flex-wrap: wrap; gap: .8rem; padding-block: .6rem }
+.shelves .sh-tools label { flex: 1 1 12rem; min-width: 0; color: var(--ink) }
+.shelves .sh-tools label:has(input) { flex-grow: 3 }
+.shelves :is(input,select,.sh-save) {
+  width: 100%;
+  display: block;
+  border: 1px solid #887353;
+  background-color: var(--sh-light);
+  color: var(--ink);
+  font: inherit;
+  border-radius: .65rem;
+  margin-top: .4rem;
+  padding: .65rem .8rem;
+  min-height: 50px;
+}
+.shelves .sh-save { font-weight: 600; color: var(--teal); margin-bottom: .9rem }
+.shelves [role=status] { font-size: 1rem; color: var(--sh-caption) }
+.shelves .sh-map {
+  position: relative;
+  aspect-ratio: 880/506;
+  background: #a8ccc7 asset(coast.svg) center / 100% 100% no-repeat;
+  border-radius: .7rem;
+  border: 1px solid var(--sh-hairline);
+  container-type: inline-size;
+}
+.shelves .sh-map svg { display: block; width: 100%; height: 100% }
+.shelves .sh-map .sh-small { display: none }
+.shelves .sh-map span { position: absolute; top: 8%; right: 5%; line-height: 1; text-align: center; color: #324b42 }
+.shelves .sh-map a {
+  --marker: var(--teal);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background-color: var(--marker);
+  color: #fff;
+  border-radius: 50%;
+  font-size: clamp(18px,4cqw,24px);
+  line-height: 1;
+  box-shadow: 0 0 0 2px #fff8ea;
+}
+.shelves .sh-map a:is(:hover,[aria-current]) { --marker: var(--red) }
+@container (max-width: 710px) {
+  .shelves .sh-map .sh-wide { display: none }
+  .shelves .sh-map .sh-small { display: inline }
+  .shelves .sh-map a {
+    left: var(--sx);
+    top: var(--sy);
+    background: radial-gradient(circle closest-side, var(--marker) 76%, #fff8ea 77% 82%, transparent 84%);
+    box-shadow: none;
+  }
+}
+.shelves .sh-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  margin-top: 1rem;
+}
+.shelves .sh-key a { display: flex; align-items: center; gap: .6rem; padding: .65rem .25rem; border-bottom: 1px solid var(--sh-hairline) }
+.shelves .sh-key b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+}
+.shelves .sh-key a[aria-current] b { background: var(--red) }
+@media (max-width: 420px) {
+  .shelves .sh-row { gap: .45rem }
+  .shelves .sh-map span { font-size: 14px }
+}

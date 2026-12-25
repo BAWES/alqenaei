@@ -1,0 +1,85 @@
+/* Whole illustration is the hit area. The moving ring indicates the current object. */
+.moment {
+  margin-inline: auto;
+  width: min(100%, 580px);
+  color: #1e312d;
+  text-align: center;
+}
+.moment .moment-stage, .moment .moment-result {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
+  font: inherit;
+  border-radius: 18px;
+}
+.moment .moment-stage {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.moment .moment-stage:focus-visible {outline: 4px solid #a23b23; outline-offset: 4px}
+.moment .moment-art {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  aspect-ratio: 500 / 288;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px #73411b1c;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.moment .moment-art text {font-family: var(--display,Georgia), serif}
+.moment .moment-stage:hover .moment-art {box-shadow: 0 5px 15px #73411b38}
+.moment .moment-stage:active .moment-art {transform: scale(.985)}
+.moment .moment-prompt {
+  display: block;
+  margin-top: .75em;
+  font-size: max(1em, 18px);
+  line-height: 1.55;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.moment .moment-stage .moment-prompt {color: #91331d}
+.moment .moment-result .moment-prompt {color: inherit}
+.moment .moment-north {animation: momentNorth .62s ease-out}
+.moment .moment-dial {animation: momentDial .45s ease-out both}
+.moment .moment-fold {animation: momentFold .6s ease-out}
+.moment .moment-left {animation: momentLeft .5s ease-out}
+.moment .moment-right {animation: momentRight .5s ease-out}
+.moment .moment-pulse {animation: momentPulse 2.3s ease-out infinite}
+.moment .moment-pop {animation: momentPop .52s ease-out}
+.moment .moment-trace {animation: momentTrace 1s ease-out}
+.moment .moment-pour {animation: momentPour 1.6s ease-out both}
+.moment .moment-tilt {animation: momentTilt 1.6s ease-in-out both}
+@keyframes momentNorth {from {transform:rotate(66deg)} to {transform:rotate(0deg)}}
+@keyframes momentDial {from {transform:rotate(0deg)} to {transform:rotate(105deg)}}
+@keyframes momentFold {from {opacity:.2;transform:translateY(-22px)}}
+@keyframes momentLeft {from {transform:translate(-147px,32px)}}
+@keyframes momentRight {from {transform:translate(139px,16px)}}
+@keyframes momentPulse {
+  from {transform:scale(.8);opacity:1}
+  77%,to {transform:scale(1.52);opacity:0}
+}
+@keyframes momentPop {from {opacity:0;transform:translateY(6px)}}
+@keyframes momentTrace {from {stroke-dasharray:0 350} to {stroke-dasharray:350 350}}
+@keyframes momentTilt {0%,100% {transform: rotate(0deg)} 25%,75% {transform:rotate(39deg)}}
+@keyframes momentPour {0%,23%,77%,100% {opacity:0} 30%,70% {opacity:1}}
+@media (max-height:680px) {
+  .moment .moment-art {width:min(100%, 360px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .moment g,.moment path,.moment .moment-art {animation:none!important;transition:none}
+  .moment .moment-stage:active .moment-art {transform:none}
+  .moment .moment-dial {transform:rotate(105deg)}
+  .moment .moment-tilt {transform:rotate(39deg)}
+}
