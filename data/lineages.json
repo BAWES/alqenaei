@@ -1,0 +1,598 @@
+{
+  "people": [
+    {
+      "id": "l-abd-baqi",
+      "name": {
+        "ar": "عبدالباقي",
+        "en": "Abdulbaqi"
+      },
+      "sources": [
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "ينتهي عنوان المشجّر الأول للمطوع بذكره والدًا لسعود. لا يحدّد العنوان تاريخًا له.",
+        "en": "The opening chart heading names him as Saud’s father. It gives no date."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-saud",
+      "name": {
+        "ar": "سعود بن عبدالباقي",
+        "en": "Saud bin Abdulbaqi"
+      },
+      "father": "l-abd-baqi",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "يظهر في صدر نسب المطوع. وتسمّي سيرة علي ابنه أحمد ضمن تسلسل الأجيال.",
+        "en": "The chart traces this line to Saud. Ali’s biography identifies his son Ahmad in the same lineage."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ahmad-saud",
+      "name": {
+        "ar": "أحمد بن سعود",
+        "en": "Ahmad bin Saud"
+      },
+      "father": "l-saud",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "تسرد سيرة علي العبدالوهاب نسب البيت حتى سعود، وفيه أحمد والد محمد.",
+        "en": "Ali Abdulwahab’s biography traces the family back to Saud, naming Ahmad as Muhammad’s father."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-ahmad",
+      "name": {
+        "ar": "محمد بن أحمد بن سعود",
+        "en": "Muhammad bin Ahmad bin Saud"
+      },
+      "father": "l-ahmad-saud",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ],
+      "bio": {
+        "ar": "والد عبدالله المطوع وفق النسب الذي تورده النهار. يتكرر تسلسل الأسماء في أول مشجّر للفرع.",
+        "en": "Al Nahar identifies him as Abdullah Al-Mutawa’s father. The same names appear in sequence in the branch’s first chart."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ahmad-abdullah",
+      "name": {
+        "ar": "أحمد بن عبدالله المطوع",
+        "en": "Ahmad bin Abdullah Al-Mutawa"
+      },
+      "father": "abdullah",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "تذكره سيرة الأسرة مع أخويه عبدالعزيز ويوسف. يخصّص موقع العائلة المشجّر الثالث لأبنائه.",
+        "en": "Named alongside his brothers Abdulaziz and Yusuf in the family history. The third chart is devoted to his children."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-yusuf-abdullah",
+      "name": {
+        "ar": "يوسف بن عبدالله المطوع",
+        "en": "Yusuf bin Abdullah Al-Mutawa"
+      },
+      "father": "abdullah",
+      "sources": [
+        "l-mutawa",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "أحد أبناء عبدالله الثلاثة المذكورين في النهار، وترد ذريته في المشجّر الرابع.",
+        "en": "One of the three sons of Abdullah listed in Al Nahar. His descendants have the fourth chart."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-saud-aziz",
+      "name": {
+        "ar": "سعود بن عبدالعزيز المطوع",
+        "en": "Saud bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر الخامس لأبناء سعود، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The fifth Al-Mutawa chart is headed by Saud’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-yusuf-aziz",
+      "name": {
+        "ar": "يوسف بن عبدالعزيز المطوع",
+        "en": "Yusuf bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر السابع لأبناء يوسف، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The seventh Al-Mutawa chart is headed by Yusuf’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-ibrahim-aziz",
+      "name": {
+        "ar": "إبراهيم بن عبدالعزيز المطوع",
+        "en": "Ibrahim bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر الثامن لأبناء إبراهيم، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The eighth Al-Mutawa chart is headed by Ibrahim’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-sulaiman-aziz",
+      "name": {
+        "ar": "سليمان بن عبدالعزيز المطوع",
+        "en": "Sulaiman bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر التاسع لأبناء سليمان، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The ninth Al-Mutawa chart is headed by Sulaiman’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-badr-aziz",
+      "name": {
+        "ar": "بدر بن عبدالعزيز المطوع",
+        "en": "Badr bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "sources": [
+        "l-mutawa",
+        "l-chart-two"
+      ],
+      "bio": {
+        "ar": "يفرد فهرس المطوع المشجّر العاشر لأبناء بدر، وينسبه صراحةً إلى عبدالعزيز المطوع.",
+        "en": "The tenth Al-Mutawa chart is headed by Badr’s children and identifies him as a son of Abdulaziz Al-Mutawa."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-abdullah-ali",
+      "name": {
+        "ar": "عبدالله بن علي المطوع",
+        "en": "Abdullah bin Ali Al-Mutawa"
+      },
+      "father": "ali",
+      "sources": [
+        "l-zakah",
+        "l-charity",
+        "l-nahar"
+      ],
+      "bio": {
+        "ar": "بدأ في الكتّاب ثم درس في المباركية والأحمدية. يذكر بيت الزكاة مشاركته في تأسيس الهلال الأحمر الكويتي.",
+        "en": "He studied at a kuttab and later at Al-Mubarakiya and Al-Ahmadiya. Zakat House records his part in founding the Kuwait Red Crescent Society."
+      },
+      "branch": "al-mutawa",
+      "years": "1926 – 2006"
+    },
+    {
+      "id": "l-muhammad-house",
+      "name": {
+        "ar": "محمد بن يوسف المطوع",
+        "en": "Muhammad bin Yusuf Al-Mutawa"
+      },
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "يرد اسمه في وصف البيت الثامن ضمن بحث موقع المدرسة الوسطى للبنات. يبقى تحديد موضعه بين فروع المطوع مسألة مفتوحة.",
+        "en": "One record names him in connection with house eight at the site studied for Al-Wusta girls’ school. His precise place within the branch remains unresolved."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-hessa",
+      "name": {
+        "ar": "حصة بنت محمد بن يوسف المطوع",
+        "en": "Hessa bint Muhammad bin Yusuf Al-Mutawa"
+      },
+      "father": "l-muhammad-house",
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "تذكر إحدى وثائق الفريج البيت باسم حصة وأختها شريفة. وتحمل وثيقة أخرى اسم أبيهما للبيت نفسه.",
+        "en": "One neighbourhood record names a house for Hessa and her sister Sharifa. A second record uses their father’s name for that same house."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-sharifa",
+      "name": {
+        "ar": "شريفة بنت محمد بن يوسف المطوع",
+        "en": "Sharifa bint Muhammad bin Yusuf Al-Mutawa"
+      },
+      "father": "l-muhammad-house",
+      "sources": [
+        "l-house"
+      ],
+      "bio": {
+        "ar": "يرد اسم شريفة مع حصة في وصف البيت الثامن. يحفظ النص اسمي الأختين من دون أن يحدّد تاريخ ولادتهما.",
+        "en": "Sharifa appears with Hessa in the description of house eight. The record preserves both sisters’ names without giving their birth dates."
+      },
+      "branch": "al-mutawa",
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-naji",
+      "name": {
+        "ar": "محمد بن ناجي القناعي",
+        "en": "Muhammad bin Naji Al-Qenaei"
+      },
+      "sources": [
+        "l-deed",
+        "l-land"
+      ],
+      "bio": {
+        "ar": "تسمّي حجّة البيع ابنيه لولوة وعليًا. ويأتي ذكره في نسبهما، فلا يلزم من ذلك حضوره البيع.",
+        "en": "The deed names him as father of Lulwa and Ali. The patronymic alone does not place him at the sale."
+      },
+      "branch": "bin-naji",
+      "years": "—"
+    },
+    {
+      "id": "l-ali-naji",
+      "name": {
+        "ar": "علي بن محمد بن ناجي",
+        "en": "Ali bin Muhammad bin Naji"
+      },
+      "father": "l-muhammad-naji",
+      "sources": [
+        "l-deed",
+        "l-land"
+      ],
+      "bio": {
+        "ar": "يصف نص حجة البيع عليًا بأنه أخو لولوة، ويسمّيه بين من شهدوا بمعرفتها عند بيع دكانها.",
+        "en": "The transcript calls Ali Lulwa’s brother and names him among those who attested to her identity when her shop was sold."
+      },
+      "branch": "bin-naji",
+      "years": "1802"
+    },
+    {
+      "id": "l-salim",
+      "name": {
+        "ar": "سالم القناعي",
+        "en": "Salim Al-Qenaei"
+      },
+      "sources": [
+        "l-land"
+      ],
+      "bio": {
+        "ar": "ورد اسمه في نسب فاطمة صاحبة الوقف في سوق البزّازة. لم يثبت الفرع الأدقّ من هذه الإشارة.",
+        "en": "Named as the father of Fatima, who endowed a storeroom in the textile market. The deed summary leaves the exact branch open."
+      },
+      "years": "—"
+    },
+    {
+      "id": "l-mulla",
+      "name": {
+        "ar": "الملا عبدالله بن محمد العبدالإله",
+        "en": "Mulla Abdullah bin Muhammad Al-Abdulilah"
+      },
+      "father": "muhammad-ahmad",
+      "sources": [
+        "l-family",
+        "l-clinic",
+        "l-abd"
+      ],
+      "bio": {
+        "ar": "تذكره الأسرة سكرتيرًا لدار الاعتماد البريطاني في الكويت. وتصل سيرة الصيدلية بينه وبين جدّه الشيخ أحمد.",
+        "en": "The family describes him as secretary at the British Agency in Kuwait. The pharmacy history traces his line back to his grandfather Sheikh Ahmad."
+      },
+      "branch": "al-abdulilah",
+      "years": "—"
+    },
+    {
+      "id": "l-physician",
+      "name": {
+        "ar": "عبدالإله بن عبدالله العبدالإله",
+        "en": "Abdulilah bin Abdullah Al-Abdulilah"
+      },
+      "father": "l-mulla",
+      "sources": [
+        "l-family",
+        "l-clinic",
+        "l-doc",
+        "l-abd"
+      ],
+      "bio": {
+        "ar": "تدرّب في مستوصف المعتمدية البريطانية، وافتتح عيادته سنة ١٩٢٠. تجمع سيرته بين تاريخ التطبيب والصيدلة في الكويت.",
+        "en": "He trained at the British Agency dispensary and opened his clinic in 1920. His career links early clinical practice with pharmacy in Kuwait."
+      },
+      "branch": "al-abdulilah",
+      "years": "1890 – 1964"
+    },
+    {
+      "id": "l-hudaybi",
+      "name": {
+        "ar": "محمد بن حمد الهديبي التميمي",
+        "en": "Muhammad bin Hamad Al-Hudaibi Al-Tamimi"
+      },
+      "sources": [
+        "l-family"
+      ],
+      "bio": {
+        "ar": "تعرّفه رواية الأسرة عن مكة بأنه والد عائشة ومعلّم أحمد الذي تزوّجها.",
+        "en": "The family account of Mecca identifies him as Aisha’s father and teacher to Ahmad, who married her."
+      },
+      "years": "—"
+    },
+    {
+      "id": "l-muhammad-abd",
+      "name": {
+        "ar": "محمد بن عبدالإله القناعي",
+        "en": "Muhammad bin Abdulilah Al-Qenaei"
+      },
+      "sources": [
+        "l-family"
+      ],
+      "bio": {
+        "ar": "يرد اسمه في سلسلة نسب أحمد في رواية العائلة عن إقامته بمكة، قبل أجيال من افتتاح الصيدلية.",
+        "en": "The account of Ahmad’s stay in Mecca gives his father’s name as Muhammad bin Abdulilah, generations before the opening of the pharmacy."
+      },
+      "branch": "al-abdulilah",
+      "years": "—"
+    },
+    {
+      "id": "l-abdullah-aziz",
+      "name": {
+        "ar": "عبدالله بن عبدالعزيز المطوع",
+        "en": "Abdullah bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يبدأ صفّ أبناء عبدالعزيز من اليمين باسم عبدالله. يجتمع في هذا الرسم اسم الجدّ واسم الحفيد.",
+        "en": "Abdullah appears at the right of the children’s row. He shares a name with the grandfather named in the heading."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-muhammad-aziz",
+      "name": {
+        "ar": "محمد بن عبدالعزيز المطوع",
+        "en": "Muhammad bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يضع الرسم محمدًا بين سعود وعبدالوهاب في صفّ أبناء عبدالعزيز. ترتيب الرسم لا يحدّد أسبقية الميلاد.",
+        "en": "The chart places Muhammad between Saud and Abdulwahab among Abdulaziz’s children. The layout gives no birth order."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-mohsen-aziz",
+      "name": {
+        "ar": "عبدالمحسن بن عبدالعزيز المطوع",
+        "en": "Abdulmohsen bin Abdulaziz Al-Mutawa"
+      },
+      "father": "aziz",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يظهر عبدالمحسن في المشجّر الثاني بين عبدالوهاب ويوسف، على خطّ واحد مع أبناء عبدالعزيز.",
+        "en": "Abdulmohsen appears between Abdulwahab and Yusuf on the line of Abdulaziz’s children in the second chart."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    },
+    {
+      "id": "l-salem-wahab",
+      "name": {
+        "ar": "سالم بن عبدالوهاب المطوع",
+        "en": "Salem bin Abdulwahab Al-Mutawa"
+      },
+      "father": "wahab",
+      "branch": "al-mutawa",
+      "years": "—",
+      "bio": {
+        "ar": "يجمع المشجّر بين سالم وأخيه علي تحت اسم أبيهما عبدالوهاب، ويفصّل الرسم السادس هذا الفرع.",
+        "en": "The chart shows Salem and his brother Ali under their father Abdulwahab. The sixth chart follows their branch."
+      },
+      "sources": [
+        "l-chart-two",
+        "l-mutawa"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "l-mutawa",
+      "url": "https://alqenaei.net/family-tree/المطوع/",
+      "title": {
+        "ar": "المطوع · عناوين مشجرات العائلة ١–١٣",
+        "en": "Al-Mutawa · headings of family charts 1–13"
+      }
+    },
+    {
+      "id": "l-nahar",
+      "url": "https://www.annaharkw.com/Article.aspx?date=16022026&id=1039486",
+      "title": {
+        "ar": "النهار · نسب علي المطوع، فقرة المولد والنشأة، ١٦ فبراير ٢٠٢٦",
+        "en": "Al Nahar · Ali Al-Mutawa’s lineage, early life section, 16 February 2026"
+      }
+    },
+    {
+      "id": "l-zakah",
+      "url": "https://www.zakathouse.org.kw/pdfperson/36.pdf#page=1",
+      "title": {
+        "ar": "بيت الزكاة · علي عبدالوهاب المطوع، ص ١–٢",
+        "en": "Zakat House · Ali Abdulwahab Al-Mutawa, pp. 1–2"
+      }
+    },
+    {
+      "id": "l-charity",
+      "url": "https://alqenaei.net/dignitaries/عبدالله-العلي-المطوع/",
+      "title": {
+        "ar": "موقع العائلة · سيرة عبدالله العلي المطوع",
+        "en": "Family archive · Abdullah Al-Ali Al-Mutawa"
+      }
+    },
+    {
+      "id": "l-house",
+      "url": "https://www.darulkutub.co/249713806-04.pdf#page=198",
+      "title": {
+        "ar": "معالم مدينة الكويت القديمة · ج ٤، ص ١٩٧، البيت ٨",
+        "en": "Landmarks of Old Kuwait City · vol. 4, p. 197, house 8"
+      }
+    },
+    {
+      "id": "l-land",
+      "url": "https://www.darulkutub.co/249713806-04.pdf#page=187",
+      "title": {
+        "ar": "معالم مدينة الكويت القديمة · ج ٤، ص ١٨٦، وثيقتا ١٨٠٢ و١٨٠٤",
+        "en": "Landmarks of Old Kuwait City · vol. 4, p. 186, deeds from 1802 and 1804"
+      }
+    },
+    {
+      "id": "l-deed",
+      "url": "https://www.aljarida.com/articles/1550766579887736900/amp",
+      "title": {
+        "ar": "الجريدة · نصّ حجّة الدكان لسنة ١٨٠٢",
+        "en": "Al Jarida · transcription of the 1802 shop deed"
+      }
+    },
+    {
+      "id": "l-abd",
+      "url": "https://alqenaei.net/family-tree/العبدالإله/",
+      "title": {
+        "ar": "العبدالإله · العنوانان الأول والثاني في فهرس الفرع",
+        "en": "Al-Abdulilah · first two chart headings"
+      }
+    },
+    {
+      "id": "l-family",
+      "url": "https://alqenaei.net/who-we-are/",
+      "title": {
+        "ar": "موقع العائلة · رواية مكة في الهامش السابع",
+        "en": "Family archive · Mecca account in note 7"
+      }
+    },
+    {
+      "id": "l-clinic",
+      "url": "https://www.aljarida.com/articles/1461915044887949100",
+      "title": {
+        "ar": "الجريدة · سيرة صاحب الصيدلية الإسلامية ونسبه",
+        "en": "Al Jarida · founder of the Islamic Pharmacy and his family"
+      }
+    },
+    {
+      "id": "l-doc",
+      "url": "https://alqenaei.net/dignitaries/عبدالإله-بن-عبدالله-العبدالإله/",
+      "title": {
+        "ar": "موقع العائلة · عبدالإله بن عبدالله العبدالإله",
+        "en": "Family archive · Abdulilah bin Abdullah Al-Abdulilah"
+      }
+    },
+    {
+      "id": "l-chart-two",
+      "title": {
+        "ar": "المطوع · مشجّر أبناء عبدالعزيز بن عبدالله، الصورة الثانية",
+        "en": "Al-Mutawa · children of Abdulaziz bin Abdullah, chart 2"
+      },
+      "url": "https://alqenaei.net/wp-content/uploads/2022/09/almutawaa1.gif"
+    }
+  ],
+  "parents": [
+    {
+      "child": "abdullah",
+      "father": "l-muhammad-ahmad",
+      "sources": [
+        "l-nahar",
+        "l-mutawa"
+      ]
+    },
+    {
+      "child": "lulwa",
+      "father": "l-muhammad-naji",
+      "sources": [
+        "l-land",
+        "l-deed"
+      ]
+    },
+    {
+      "child": "fatima",
+      "father": "l-salim",
+      "sources": [
+        "l-land"
+      ]
+    },
+    {
+      "child": "aisha",
+      "father": "l-hudaybi",
+      "sources": [
+        "l-family"
+      ]
+    },
+    {
+      "child": "ahmad",
+      "father": "l-muhammad-abd",
+      "sources": [
+        "l-family"
+      ]
+    }
+  ]
+}
