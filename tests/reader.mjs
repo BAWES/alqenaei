@@ -33,6 +33,27 @@ test('web build is reproducible, pins its script and loads no third-party assets
    assert(file.includes("media-src 'self' data:"))
    assert(!file.includes('data:audio/mpeg;base64,'))
    const names=readFileSync(join(cwd,'dist/SHA256SUMS'),'utf8').trim().split('\n')
+   const head=file.split('</head>')[0]
+   assert(head.includes('<html lang="ar" dir="rtl">'))
+   const meta=Object.fromEntries([...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)">/g)].map(m=>[m[1],m[2]]))
+   const origin='https://alqenaei.bawes.net/'
+   assert(head.includes('<link rel="canonical" href="'+origin+'">'))
+   assert.equal(meta['og:url'],origin)
+   assert.equal(meta['og:locale'],'ar_KW')
+   assert.equal(meta['og:locale:alternate'],'en_US')
+   assert.equal(meta['twitter:card'],'summary_large_image')
+   assert.match(meta.description,/القناعات/)
+   for(const prefix of ['og','twitter']){
+     assert.equal(meta[prefix+':description'],meta.description)
+     assert.equal(meta[prefix+':title'],head.match(/<title>(.*?)<\/title>/)[1])
+     assert.equal(meta[prefix+':image'],origin+'alqenaei-share.jpg')
+     assert(meta[prefix+':image:alt'])
+   }
+   for(const name of ['favicon.ico','apple-touch-icon.png','alqenaei-share.jpg']){
+     assert(head.includes('/'+name+'"'))
+     assert(names.some(s=>s.endsWith('  '+name)))
+     assert.deepEqual(readFileSync(join(cwd,'dist',name)),readFileSync('assets/'+name))
+   }
    assert.equal(names.filter(s=>s.includes('  narration/')).length,16)
    assert(names.some(s=>s.includes('  pictures/cover.webp')))
    assert(names.some(s=>s.includes("  pictures/courtyard.webp")))
