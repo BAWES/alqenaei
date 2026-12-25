@@ -4,7 +4,7 @@ const read = name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'))
 const fields=(obj,allowed)=>{
   for(const key of Object.keys(obj)) assert(allowed.split(' ').includes(key),'Unapproved field: '+key)
 }
-const allowedHosts = new Set(['alqenaei.net','www.aljarida.com','ich.unesco.org','www.youtube.com','www.albayan.ae','www.darulkutub.co','www.kazima.org','www.alanba.com.kw','www.kuna.net.kw','www.ybeaward.com','kuwaittimes.com','www.annaharkw.com','www.zakathouse.org.kw'])
+const allowedHosts = new Set(['alqenaei.net','www.aljarida.com','ich.unesco.org','www.youtube.com','www.albayan.ae','www.darulkutub.co','www.kazima.org','www.alanba.com.kw','www.kuna.net.kw','www.ybeaward.com','kuwaittimes.com','www.annaharkw.com','www.zakathouse.org.kw','www.torathona.org'])
 const safe=text=>{
   assert(typeof text==='string'&&text.trim())
   assert(!/[<>\u0000-\u001f\u202a-\u202e\u2066-\u2069]|@|https?:|(?:[0-9٠-٩][\s-]?){8}/i.test(text),'Check text for contact data or markup')

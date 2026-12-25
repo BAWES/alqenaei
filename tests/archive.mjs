@@ -15,6 +15,9 @@ test('the complete 19-branch link inventory is unique and ordered',()=>{
 test('historical mothers, named sisters and uncertain houses remain distinguishable',()=>{
  const {history}=readArchive()
  const lookup=id=>history.people.find(p=>p.id===id)
+ assert.equal(lookup('l-salha').mother,'l-maryam-waqf')
+ assert.equal(lookup('l-moudhi').mother,'l-latifa-mutawa')
+ assert.equal(lookup('badr-khaled').mother,'l-munira-badr')
  assert.equal(lookup('faisal').mother,'fatima-badr')
  assert.equal(lookup('qasim').mother,'fatima')
  assert.equal(lookup('l-hessa').father,'l-muhammad-house')
@@ -50,7 +53,7 @@ test('interchange contains only resolved historical family pointers',()=>{
  assert(!raw.includes('1 MARR')&&!raw.includes('1 BIRT'))
 })
 test('publication requires reviewed data file digests',()=>{
- for(const file of ['history','lineages','catalog']){
+ for(const file of ['history','lineages','catalog','guide','narration']){
    const content=readFileSync('data/'+file+'.json')
    const actual=createHash('sha256').update(content).digest('hex')
    const approvals=JSON.parse(readFileSync('data/reviewed.json','utf8'))

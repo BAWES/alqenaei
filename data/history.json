@@ -745,7 +745,9 @@
         "en": "The family archive cites a Bahraini study placing Freej Al-Jenaat within Al-Fadhel in Manama. It dates a mosque built there by Omar Al-Qenaei to 1797."
       },
       "topic": "community",
-      "people": [],
+      "people": [
+        "l-omar-manama"
+      ],
       "places": [
         "manama"
       ],
@@ -908,13 +910,17 @@
         "en": "Muhammad bin Bashiq Al-Hamdan Al-Qenaei founded Ibn Hamdan Mosque. Historians later described one cluster of Al-Qenaat homes around it and another around Al-Mutawa Mosque."
       },
       "topic": "community",
-      "people": [],
+      "people": [
+        "l-founder-hamdan"
+      ],
       "places": [
         "kuwait"
       ],
       "sources": [
         "jarida",
-        "landmarks"
+        "landmarks",
+        "l-hamdan-record",
+        "l-hamdan-lexicon"
       ],
       "locator": {
         "ar": "الجريدة، ٦ يوليو ٢٠١٢، فقرة مسجد الحمدان • معالم، ص ١٨٩",
@@ -1201,7 +1207,9 @@
       "people": [
         "husain",
         "yusuf",
-        "issa"
+        "issa",
+        "l-sulaiman-issa",
+        "l-ahmad-issa"
       ],
       "places": [
         "bombay",
@@ -1209,7 +1217,8 @@
       ],
       "sources": [
         "bombay",
-        "india"
+        "india",
+        "sari"
       ],
       "locator": {
         "ar": "البيان، فقرتا مؤسس وتدريب عيسى • الأنباء، شهادة عن تأسيس المكتب",
@@ -1256,12 +1265,12 @@
         "en": "1936"
       },
       "title": {
-        "ar": "مجلس المعارف في بيت يوسف",
-        "en": "An education council meets at home"
+        "ar": "كيف نموّل المدارس؟",
+        "en": "Paying for schools"
       },
       "text": {
-        "ar": "تسجّل كونا انعقاد أول مجلس للمعارف في دار يوسف بن عيسى. اجتمعت تحت إشراف المجلس مدرستان من مدارس الكويت، المباركية والأحمدية.",
-        "en": "KUNA places the first meeting of the education council in Yusuf bin Issa’s home. Two schools, Al-Mubarakiya and Al-Ahmadiya, came under its supervision."
+        "ar": "اجتمع تجّار في بيت الشيخ يوسف وبحثوا تخصيص جزء من الرسوم الجمركية للتعليم. وفي العام نفسه تشكّل مجلس المعارف وتولّى الإشراف على المباركية والأحمدية.",
+        "en": "Merchants gathered in Yusuf’s home to discuss funding education through customs revenue. Later that year, an education council was formed. It took responsibility for Al-Mubarakiya and Al-Ahmadiya."
       },
       "topic": "education",
       "people": [
@@ -1271,11 +1280,12 @@
         "kuwait"
       ],
       "sources": [
-        "school"
+        "school",
+        "jassem"
       ],
       "locator": {
-        "ar": "كونا، خبر ٢٥٢٨٨٧٥، فقرة عام ١٩٣٦",
-        "en": "KUNA 2528875, paragraph on 1936"
+        "ar": "الجاسم، ص ٣٥–٣٦، وكونا ٢٥٢٨٨٧٥ عن عام ١٩٣٦",
+        "en": "Al-Jassem, printed pp. 35–36. KUNA 2528875, paragraph on 1936."
       },
       "evidence": "report"
     },
@@ -1295,7 +1305,9 @@
         "en": "A letter from a second Al-Qenaat business in Bombay preserves a vessel, a cargo and a voyage. A Basra merchant was advised of 1,100 cases of wax shipped on the dhow Marzouq under Captain Yaqoub Bishara."
       },
       "topic": "trade",
-      "people": [],
+      "people": [
+        "l-hamad-sultan"
+      ],
       "places": [
         "bombay",
         "basra"
@@ -1419,8 +1431,8 @@
         "en": "Making room for a school street"
       },
       "text": {
-        "ar": "دخل اسم المدرسة الوسطى للبنات في محضر المجلس البلدي عندما قرر اقتطاع أجزاء من ثلاثة بيوت لتوسعة الشارع المؤدي إليها. يبيّن القرار كيف غيّرت المدرسة حدود البيوت المحيطة بها.",
-        "en": "The municipal council recorded a decision to take portions of three houses to widen the street serving Al-Wusta girls’ school. The meeting minutes trace how a school reshaped the outlines of neighbouring homes."
+        "ar": "دخل اسم المدرسة الوسطى للبنات في محضر المجلس البلدي عندما قرر اقتطاع أجزاء من ثلاثة بيوت لتوسعة الشارع المؤدي إليها. يثبت المحضر صدور القرار، ويبقى تاريخ تنفيذ العمل مفتوحاً.",
+        "en": "The municipal council recorded a decision to take portions of three houses to widen the street serving Al-Wusta girls’ school. The minutes show what the council approved. When work began remains open."
       },
       "topic": "education",
       "people": [],
@@ -1547,14 +1559,17 @@
       },
       "topic": "heritage",
       "people": [
-        "aziz"
+        "aziz",
+        "l-ayoub-artist"
       ],
       "places": [
         "kuwait"
       ],
       "sources": [
         "landmarks",
-        "jarida"
+        "jarida",
+        "l-ayoub-profile",
+        "l-ayoub-memorial"
       ],
       "locator": {
         "ar": "معالم، ص ١٩٢–١٩٤، تعليقات اللوحات • الجريدة، فقرة مسجد المطوع",

@@ -9,6 +9,8 @@ import {tmpdir} from 'node:os'
 import {readArchive} from '../scripts/archive.mjs'
 
 const {history,catalog}=readArchive()
+const guide=JSON.parse(readFileSync('data/guide.json'))
+const tracks=JSON.parse(readFileSync('data/narration.json'))
 const {people,places,events}=history
 const {branches,collections}=catalog
 
@@ -18,9 +20,9 @@ function reader(){
  const nodes={'#mast':{},footer:{},main:view,'#find':{},'#results':{},
    '#topics [aria-pressed=true]':{dataset:{topic:'all'}},'#era':{value:0}}
  const ctx={document:{querySelector:key=>nodes[key],documentElement:{},addEventListener(){}},
-   location:{hash:''},window:{HISTORY_DATA:history,CATALOG:catalog,Notebook:{beforeRoute(){}},
+   location:{hash:''},window:{GUIDE:guide,TRACKS:tracks,HISTORY_DATA:history,CATALOG:catalog,Notebook:{beforeRoute(){}},
    addEventListener(){},scrollTo(){}}}
- const code=readFileSync('app/main.js','utf8').replace(/render\(\)\s*\}\)\(\)\s*$/,
+ const code=readFileSync('app/audio.js','utf8')+';\n'+readFileSync('app/main.js','utf8').replace(/render\(\)\s*\}\)\(\)\s*$/,
    'globalThis.reader={render,find,normalized,person,paths,connection,filter,trails,rounds,calendar};})()')
  vm.runInNewContext(code,ctx)
  return {...ctx.reader,nodes,show(route){
@@ -34,8 +36,8 @@ function reader(){
 
 test('render every public page in both languages and check every internal link',()=>{
  const r=reader()
- const routes=new Set(['home','about','tree','tree/branches','tree/compare','timeline','library','library/sources','atlas','diwaniya','notebook'])
- for(const [path,set] of Object.entries({story:events,tree:[...people,...branches],library:collections,atlas:places}))
+ const routes=new Set(['quiz','contribute','tree/people','tree/women','home','about','tree','tree/branches','tree/compare','timeline','library','library/sources','atlas','diwaniya','notebook'])
+ for(const [path,set] of Object.entries({contribute:events,story:events,tree:[...people,...branches],library:collections,atlas:places}))
    for(const row of set)routes.add(path+'/'+row.id)
  for(const [id,,,,order] of r.trails){
    routes.add('journey/'+id)
@@ -86,7 +88,7 @@ test('paths respect motherhood, direction, namesakes and absent evidence',()=>{
 test('timeline applies both filters and handles an empty intersection',()=>{
  const r=reader()
  const all=r.show('en/timeline')
- assert.equal((all.match(/class="entry"/g)||[]).length,events.length)
+ assert.equal((all.match(/class="tale"/g)||[]).length,events.length)
  r.nodes['#topics [aria-pressed=true]'].dataset.topic='women'
  r.nodes['#era'].value=1800
  r.filter()
@@ -106,7 +108,7 @@ test('Diwaniya calendar is an unsent, half-hour Kuwait event across midnight',()
  assert.throws(()=>r.calendar('2027-01-01T02:45\r\nLOCATION:example'))
 })
 
-test('offline build is reproducible, pins its script and includes no network loaders',()=>{
+test('web build is reproducible, pins its script and loads no third-party assets',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'alqenaei-test-'))
  try{
    for(const dir of ['app','data','assets'])symlinkSync(resolve(dir),join(cwd,dir),'dir')
@@ -123,6 +125,20 @@ test('offline build is reproducible, pins its script and includes no network loa
    assert.doesNotMatch(script,/\b(fetch|localStorage|sessionStorage|indexedDB|XMLHttpRequest|WebSocket|sendBeacon|eval)\b/)
    assert.doesNotMatch(file,/src="https?:|url\(['"]?https?:|<iframe|<script src=|\{\{[A-Z]+\}\}/i)
    new vm.Script(script)
+   assert(file.includes("media-src 'self' data:"))
+   assert(!file.includes('data:audio/mpeg;base64,'))
+   const names=readFileSync(join(cwd,'dist/SHA256SUMS'),'utf8').trim().split('\n')
+   assert.equal(names.filter(s=>s.includes('  narration/')).length,2*events.length)
+   assert(names.some(s=>s.includes('  pictures/sunset.webp')))
+   assert(!file.includes('data:image/webp;base64,'))
+   assert(file.length<650000)
+   for(const entry of names){
+     const [digest,name]=entry.split('  ')
+     assert.equal(createHash('sha256').update(readFileSync(join(cwd,'dist',name))).digest('hex'),digest)
+   }
+   execFileSync(process.execPath,[resolve('scripts/build.mjs'),'--offline'],{cwd})
+   const offline=readFileSync(join(cwd,'offline/AlQenaei-Museum.html'),'utf8')
+   assert.equal(offline.split('data:audio/mpeg;base64,').length-1,2*events.length)
  }finally{rmSync(cwd,{recursive:true,force:true})}
 })
 
@@ -131,11 +147,39 @@ test('machine edition has an exact, typed copy of the parent edges and profile e
  const rows=[...records({history,catalog})]
  assert.equal(rows.length,new Set(rows.map(row=>row.type+'/'+row.id)).size)
  const links=rows.filter(row=>row.type==='parent')
- assert.equal(links.length,43)
+ assert.equal(links.length,61)
  for(const edge of links){
    const child=people.find(p=>p.id===edge.child)
    assert.equal(child[edge.role],edge.parent)
    assert.deepEqual(edge.profileSources,child.sources)
    assert(!('date' in edge))
+ }
+})
+
+test('contribution drafts only include the public title, a fixed recipient and a short template',()=>{
+ const r=reader()
+ for(const lang of ['ar','en']){
+   for(const event of events){
+     const html=r.show(lang+'/contribute/'+event.id)
+     const [,href]=html.match(/href="(mailto:[^"]+)"/)
+     const mail=new URL(href.replaceAll('&amp;','&'))
+     assert.equal(mail.pathname,'Khalid@bawes.net')
+     assert.deepEqual([...mail.searchParams.keys()],['subject','body'])
+     assert(mail.searchParams.get('subject').endsWith(event.title[lang]))
+     assert(!mail.searchParams.get('body').includes(event.text[lang]))
+     assert.doesNotMatch(html,/<form|type="file"/)
+   }
+ }
+})
+test('every gallery stop has a linked audio script and a readable transcript',()=>{
+ const r=reader()
+ for(const lang of ['ar','en']){
+   for(const e of events){
+     const html=r.show(lang+'/story/'+e.id)
+     assert(html.includes('data-listen="'+e.id+'"'))
+     assert(html.replace(/<\/?span>/g,'').includes(guide[e.id][lang]))
+   }
+   const register=r.show(lang+'/tree/women')
+   for(const id of ['l-salha','l-moudhi','l-maryam-waqf','l-latifa-mutawa','l-munira-badr'])assert(register.includes('/tree/'+id+'"'))
  }
 })

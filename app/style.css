@@ -47,41 +47,19 @@ nav .current:after,.tabs .current:after{content:"";position:absolute;inset-inlin
 .language:before{content:"";position:absolute;inset-inline-start:0;height:22px;border-inline-start:1px solid var(--line)}
 .language .i{width:18px}
 #hamb{display:none}
-.hero{position:relative;isolation:isolate;background:#f4e3c6;border-bottom:1px solid #c4ad85;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
-.hero:before{background:asset(shore.webp) left center / cover no-repeat;filter:saturate(.84)}
-.hero:after{background:linear-gradient(90deg,transparent 36%,rgba(254,241,215,.32) 49%,#f9ecd3e8 67%,#faefd9f2)}
-html[dir=ltr] .hero:before,html[dir=ltr] .hero:after{transform:scaleX(-1)}
-.intro{width:46%;min-height:clamp(435px,35vw,570px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:38px}
 .kicker{display:inline-flex;align-items:center;gap:11px}
 .kicker:before{content:"";width:38px;height:1px;background:currentColor}
-.hero h1{font-size:clamp(4.8rem,6.65vw,7.6rem);line-height:1.2;margin:18px 0 5px;white-space:nowrap}
-.hero p{max-width:450px;font-size:clamp(18px,1.44vw,23px);line-height:1.78;margin:0 0 30px;color:#283b32;text-wrap:pretty}
-.hero .textlink{border-bottom:1px solid #7f897a;border-radius:0}
-.hero .btn{padding:12px 25px}
 .home-block{padding:47px 0 58px}
 .sectionhead{gap:26px;margin-bottom:22px}
 .sectionhead span{height:1px;flex:1;background:var(--line)}
-.stories,.portico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.storycard{display:block}
+
 .art{background-size:cover;background-position:center;border-radius:9px;aspect-ratio:1.54;position:relative;overflow:hidden}
-.storycard .art{aspect-ratio:1.75;transition:filter .25s;filter:saturate(.78)}
-.storycard:hover .art{filter:saturate(1)}
 .scene0{background-image:asset(story0.webp)}
 .scene1{background-image:asset(story1.webp)}
 .scene2{background-image:asset(story2.webp)}
 .scene3{background-image:asset(story3.webp)}
 .scene4{background-image:asset(shore.webp);background-position:left}
 .art span{position:absolute;inset-inline-start:15px;top:15px;background:var(--paper);padding:3px 12px;border-radius:4px;color:var(--green);font:bold 16px/1.6 Georgia,Naskh,serif}
-.storycard .meta{margin-top:16px}
-.storycard h3{display:flex;align-items:center;justify-content:space-between;margin-top:3px;gap:8px}
-.storycard:hover h3,.entry:hover h3{color:var(--accent)}
-.portico{border-block:1px solid var(--line);gap:0;padding-block:35px}
-.portico a{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px;padding-inline:26px;border-inline-start:1px solid var(--line)}
-.portico a:first-child{padding-inline-start:0;border:0}
-.portico .i:first-child{color:var(--accent);width:32px;height:32px}
-.portico .arrow{margin-inline-start:auto}
-.portico a:hover h3{color:var(--accent)}
 .feature,.spread,.books,.profile,.atlas,.directory{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,5vw,80px)}
 .feature{margin:64px 0;grid-template-columns:1.18fr 1fr;align-items:center}
 .feature h2,.family h2{margin-top:12px}
@@ -177,8 +155,6 @@ dialog input{padding:8px;border:0;flex:1;background:transparent;font-size:18px}
 @media(max-width:1100px){
  .wrap{width:92%}nav{gap:14px;font-size:14px}.tools{gap:6px}.tools .language{padding-inline-start:11px}
  .brand{font-size:24px}.brand svg{width:47px}
- .hero:before{background-position:12% center}.hero h1{font-size:7.5vw}
- .intro{width:47%}.hero .btn{padding-inline:15px}.hero .actions{gap:14px}
  .atlas,.profile{grid-template-columns:1.2fr 1fr}
  .pin{font-size:12px}
 }
@@ -186,10 +162,6 @@ dialog input{padding:8px;border:0;flex:1;background:transparent;font-size:18px}
  #hamb{display:flex}nav{display:none}
  nav.open{position:absolute;top:100%;background:#fbf8f0;display:grid;left:0;right:0;padding:12px 6% 20px;gap:0;font-size:18px;box-shadow:0 15px 24px #1232}
  nav a{padding:10px 0}.nav{min-height:72px}
- .hero:before{background-position:27% center}.hero:after{background:linear-gradient(90deg,transparent 20%,#faefd9ed 59%)}
- .intro{width:49%}.intro p{font-size:17px}
- .hero .actions{font-size:14px}
- .portico a{padding-inline:10px;gap:9px}.portico .arrow{display:none}
  .foot{flex-wrap:wrap;gap:15px}.foot p{min-width:55%}
  .atlas,.profile{grid-template-columns:100%;gap:30px}.atlas>div{position:static}
  .treehead{align-items:start;flex-direction:column;gap:12px}.pick{width:100%}
@@ -198,17 +170,8 @@ dialog input{padding:8px;border:0;flex:1;background:transparent;font-size:18px}
 @media(max-width:720px){
  .wrap{width:89%}.nav{min-height:70px}.brand{gap:6px;font-size:22px}.brand small{font-size:8px}.brand svg{width:40px}
  .tools{gap:3px}.tools button{min-width:33px}.tools .language{padding:0 7px;font-size:13px}.language:before,.language .i{display:none}
- .intro{width:100%;padding:32px 0 0;min-height:0;align-items:center;text-align:center}
- .hero{background:#faefd9}.hero:before,.hero:after{top:auto;height:61vw}
- .hero:before{background-size:cover;background-position:4% bottom}.hero:after{background:linear-gradient(#faefd9,transparent 30%)}
- .hero .wrap{padding-bottom:54vw}.hero h1{font-size:clamp(44px,13vw,74px);margin:9px 0 6px}
- .hero p{font-size:16px;margin:0 auto 16px}.hero .actions{justify-content:center;gap:18px}
- .intro .kicker:after{content:"";width:38px;height:1px;background:currentColor}
- .hero .btn{padding:9px 14px}.hero .i{width:17px}.hero .textlink,.hero .btn{gap:6px}
  .home-block{padding:30px 0}.sectionhead{gap:12px;margin-bottom:14px}.sectionhead h2{font-size:28px}.sectionhead a{font-size:14px}
- .stories,.portico,.feature,.spread,.directory,.books,.pair{grid-template-columns:100%;gap:24px}
- .storycard .meta{margin-top:10px}.storycard h3{font-size:26px}
- .portico a{padding:0;border:0}.portico .arrow{display:block}
+ .feature,.spread,.directory,.books,.pair{grid-template-columns:100%;gap:24px}
  .feature{margin:38px 0}.feature p{font-size:16px}
  .family{padding:30px 20px;margin-bottom:30px}.family h2{font-size:26px}
  .foot{padding:25px 0}.foot p{flex:0 0 100%}.page{padding-block:30px 58px}
