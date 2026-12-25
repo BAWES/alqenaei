@@ -1,34 +1,95 @@
-// A route selects a public record. Only view preferences live in this module.
-// The parent edges in the reviewed history are the sole source of the drawing.
+// The historical record and the browsable family tree have separate lifetimes.
+// Existing story IDs remain valid. No names or queries go to a remote service.
 ;(() => {
   'use strict'
-  const {people, events, sources} = window.HISTORY_DATA
-  const {branches} = window.CATALOG
+  const {events} = window.HISTORY_DATA
+  const tree = window.TREE_DATA
+  const branches = [...window.CATALOG.branches, ...(tree?.extra || [])]
   const index = rows => new Map(rows.map(row => [row.id, row]))
-  const persons = index(people), families = index(branches), citations = index(sources)
+  const families = index(branches)
+  const people = tree ? window.HISTORY_DATA.people.map(p=>({...p})) : window.HISTORY_DATA.people
+  const persons = index(people), suggestions = new Map(), partners = new Map()
   const womenInRecords = new Set([
     'l-moudhi', 'l-latifa-mutawa', 'l-maryam-waqf', 'l-salha', 'l-munira-badr',
     'l-hessa', 'l-sharifa', 'fatima', 'fatima-badr', 'lulwa', 'aisha'
   ])
-  const ancestors = person => [person.father, person.mother].filter(Boolean).map(id => persons.get(id))
+  const bucket = (map,k,v) => {
+    if(!map.has(k))map.set(k,[])
+    map.get(k).push(v)
+  }
+  function relative(map,a,b) {
+    bucket(map,a,b)
+    bucket(map,b,a)
+  }
+  if(tree){
+    const idFor = i => tree.matches[i] || 't-'+i
+    const pair = ar => ar ? {ar,en:tree.names[ar]} : {ar:'اسم غير مسجّل',en:'Name unrecorded'}
+    for(const [branch,rows] of Object.entries(tree.branches)) {
+      for(const [key,ar,flags,father,mother] of rows) {
+        const id=idFor(key)
+        let p=persons.get(id)
+        if(!p){
+          p={id,name:pair(ar)}
+          persons.set(id,p)
+          people.push(p)
+        }
+        p.given=pair(ar)
+        p.aliases=(tree.aliases[key]||[]).map(pair)
+        p.unnamed=!ar
+        p.uncertain=flags.includes('q')
+        p.outside=branch==='unplaced'
+        if(!p.outside)p.family=branch
+        p.branch ||= p.family
+        if(flags.startsWith('F'))womenInRecords.add(id)
+        if(father) {
+          if(flags.includes('f'))relative(suggestions,id,idFor(father))
+          else p.father=idFor(father)
+        }
+        if(mother) {
+          if(flags.includes('m'))relative(suggestions,id,idFor(mother))
+          else p.mother=idFor(mother)
+        }
+      }
+    }
+    for(const [a,b,uncertain] of tree.couples)relative(uncertain?suggestions:partners,idFor(a),idFor(b))
+  }
+  const branchIds=p=>[...new Set([p.branch,p.family].filter(Boolean))]
+  const grouped=new Map(branches.map(b=>[b.id,[]]))
+  const ancestors = person => [person.father,person.mother].filter(Boolean).map(id => persons.get(id))
   const offspring = new Map(people.map(p => [p, []]))
-  for (const child of people) for (const parent of ancestors(child)) offspring.get(parent).push(child)
+  for (const p of people) {
+    for (const parent of ancestors(p)) offspring.get(parent).push(p)
+    for (const b of branchIds(p)) grouped.get(b).push(p)
+  }
   const immediate = p => [...ancestors(p), ...offspring.get(p)]
-
-  // BFS over explicit parent links in either direction. Co-occurrence in a
-  // publication or on a branch page does not create a family link.
-  function path(start, end) {
-    if (!offspring.has(start) || !offspring.has(end)) return []
-    const previous = new Map([[start, null]])
-    for (const current of previous.keys()) {
-      if (current === end) {
-        const steps = []
-        for (let p = end; p; p = previous.get(p)) steps.unshift(p)
+  const spouses = p => (partners.get(p.id)||[]).map(id=>persons.get(id))
+  function lineageOf(p) {
+    const list=[]
+    while(p?.father){
+      p=persons.get(p.father)
+      list.push(p)
+    }
+    return list
+  }
+  const short=p=>p.given||p.name
+  const equivalent=new Map()
+  for(const p of people)bucket(equivalent,[p.father||p.mother||'',p.branch||'',short(p).ar].join('/'),p)
+  const twins=new Map()
+  for(const group of equivalent.values())if(group.length>1)group.forEach((p,i)=>twins.set(p,i+1))
+  // Prefer a path composed solely of recorded parent links. Only try marriage
+  // when requested and no such route exists. Tentative links are never used.
+  function path(start,end,marriage=false) {
+    if(!offspring.has(start)||!offspring.has(end))return []
+    const previous=new Map([[start,null]])
+    for(const current of previous.keys()){
+      if(current===end){
+        const steps=[]
+        for(let p=end;p;p=previous.get(p))steps.unshift(p)
         return steps
       }
-      for (const neighbor of immediate(current)) {
-        if (!previous.has(neighbor)) previous.set(neighbor, current)
-      }
+      const adjacent=immediate(current)
+      if(marriage)adjacent.push(...spouses(current))
+      for(const neighbor of adjacent)if(!previous.has(neighbor))previous.set(neighbor,current)
     }
     return []
   }
@@ -37,17 +98,16 @@
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c])
   const state = {
-    person: 'yusuf', a: 'faisal', b: 'husain', people: '', women: '', branches: '',
+    person:'', a:'', b:'', queries:Object.create(null), limits:Object.create(null),
     overview: false, scale: 1, expanded: new Set(), pans: new Map()
   }
   let lang = 'ar', view = ''
   const tr = (ar, en) => lang === 'ar' ? ar : en
   const name = p => escape(p.name[lang])
   const n = value => lang === 'ar' ? String(value).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(value)
-  const ordered = arr => [...arr].sort((a,b) => a.name[lang].localeCompare(b.name[lang],lang))
+  const collators={ar:new Intl.Collator('ar'),en:new Intl.Collator('en')}
+  const ordered = arr => [...arr].sort((a,b) => collators[lang].compare(a.name[lang],b.name[lang]))
   const treeUrl = id => '#' + lang + '/tree/' + id
-  const outward = (href,text) =>
-    `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${text} ${symbol('out')}</a>`
   const glyphs = {
     tree:'M10 3h4v5h-4zM12 8v4m-8 4v-4h16v4M2 16h4v5H2zM10 16h4v5h-4zm2-4v4m6 0h4v5h-4z',
     search:'M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
@@ -75,7 +135,7 @@
 
   function top(section) {
     const options = [
-      [state.person, 'tree', tr('الشجرة','Tree')],
+      ['home', 'tree', tr('الشجرة','Tree')],
       ['people', 'search', tr('الأسماء','Names')],
       ['branches', 'papers', tr('الفروع','Branches')],
       ['compare', 'path', tr('القرابة','Kinship')]
@@ -87,6 +147,7 @@
   }
 
   function labelStep(previous, current) {
+    if (spouses(previous).includes(current)) return tr('زواج','Marriage')
     if (previous.father === current.id) return tr('الأب','Father')
     if (previous.mother === current.id) return tr('الأم','Mother')
     if (current.mother === previous.id) return tr('ابن أو ابنة من جهة الأم','Child through mother')
@@ -99,7 +160,7 @@
     return `<div class="lg-kin ${upper?'lg-above':'lg-below'}" role="group" aria-label="${label}">
       ${relatives.map(p => `<a href="${treeUrl(p.id)}">
         <span>${upper?labelStep(center,p):tr('من الأبناء','Child')}</span>
-        <strong>${name(p)}</strong>
+        <strong>${name(p)}${twins.has(p)?` · ${n(twins.get(p))}`:''}</strong>
       </a>`).join('')}</div>`
   }
   function closeFamily(p) {
@@ -111,29 +172,36 @@
       <p class="lg-hint">${linked
         ? tr('اختَر اسماً لتتبع صلته بالعائلة.','Select a name to follow that person’s family.')
         : tr('ما لقينا في السجلّ صلة موثّقة لهالاسم حتى الآن.','No parent or child link is recorded here yet.')}</p>
-      ${linked ? `<button type="button" data-lg-wide>${symbol('tree')}${tr('شوف كل الأجيال المتصلة','See connected generations')}</button>` : ''}
+      ${linked ? `<button type="button" data-lg-wide>${symbol('tree')}${tr('شوف جيلين فوق وتحت','See two generations each way')}</button>` : ''}
     </div>`
   }
 
   // Layout uses the selected person’s connected component only. Parent links
   // are the sole constraint on generation. Unknown relatives stay unplotted.
   function graph(center) {
-    const rank = new Map([[center, 0]])
-    for (const [p,r] of rank) {
-      for (const next of immediate(p)) {
-        if (!rank.has(next)) rank.set(next,r+(next===persons.get(p.father)||next===persons.get(p.mother)?-1:1))
+    // Explore both sides without drawing thousands of nodes at once.
+    // Moving focus reveals the next two steps. A branch outline has no cap.
+    const rank = new Map([[center,0]])
+    const depth = new Map([[center,0]])
+    for(const [p,r] of rank){
+      if(tree && depth.get(p)===2)continue
+      for(const next of immediate(p)){
+        if(rank.has(next))continue
+        depth.set(next,depth.get(p)+1)
+        rank.set(next,r+(ancestors(p).includes(next)?-1:1))
       }
     }
+    const upper=p=>ancestors(p).filter(q=>rank.get(q)===rank.get(p)-1)
+    const lower=p=>offspring.get(p).filter(q=>rank.get(q)===rank.get(p)+1)
     const low = Math.min(...rank.values())
     const rows = Array.from({length:Math.max(...rank.values())-low+1},()=>[])
-    // Use the same order for every focus in a component. Following a link
-    // moves the viewport to the next record without rearranging the tree.
+    // Stable starting order keeps the layout consistent across languages.
     for (const p of people) if (rank.has(p)) rows[rank.get(p)-low].push(p)
     // Alternate barycentric passes to keep related parents and children near
     // each other without implying any relationship between two co-parents.
     const mean = (p,side) => {
       const row = rows[rank.get(p)-low+side]
-      const near = side < 0 ? ancestors(p) : offspring.get(p)
+      const near = side < 0 ? upper(p) : lower(p)
       if (!near.length) return Number.POSITIVE_INFINITY
       return near.reduce((sum,q) => sum+row.indexOf(q),0)/near.length
     }
@@ -148,7 +216,7 @@
     })))
     const lines=[],nodes=[]
     for(const [p,{x,y}] of points){
-      for(const par of ancestors(p)){
+      for(const par of upper(p)){
         const parent=points.get(par), midway=(parent.y+y)/2
         lines.push(`<path d="M${parent.x} ${parent.y} C${parent.x} ${midway+3} ${x} ${midway-3} ${x} ${y}"
           class="${par===center||p===center?'lg-hot':''}" vector-effect="non-scaling-stroke"/>`)
@@ -179,178 +247,344 @@
     return `<details data-lg-details="${key}"${state.expanded.has(key)?' open':''}>
       <summary>${title}${symbol('fold')}</summary>${content}</details>`
   }
+  function simplify(s) {
+    return s.toLowerCase().normalize('NFKD').replace(/[\p{M}\u0640'’]/gu,'')
+      .replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/الجناعات/g,'القناعات')
+      .replace(/[-‐‑–—]/g,' ').replace(/\byou?(?:ss|s)[ueo]f\b/g,'yusuf')
+      .replace(/\b(?:eissa|isa)\b/g,'issa').replace(/\bhuss(?:ein|ain)\b/g,'husain')
+      .replace(/\bm[ou]hamm?[ae]d\b/g,'muhammad').replace(/\b(?:hissa|hessa)\b/g,'hessa')
+      .replace(/\bkhaled\b/g,'khalid').replace(/\bahmed\b/g,'ahmad')
+      .replace(/\bmutaw[ae]a?\b/g,'mutawa').replace(/\babd[ue]?l?\s+/g,'abdul')
+      .replace(/\b(?:sayyab|siab|siyab)\b/g,'sayyab')
+      .replace(/\s+/g,' ').trim()
+  }
+  const compact=s=>simplify(s).replace(/\s/g,'')
+  // Keep an exact branch query scoped. Short forms such as Badr also work
+  // as given names, so leave those available to both kinds of search.
+  const familyKeys=branches.map(b=>{
+    const {ar,en}=b.name
+    const exact=[compact(ar),compact(en)]
+    const keys=new Set(exact)
+    if(/^Al-/.test(en)){
+      keys.add(compact(en.slice(3)))
+      keys.add(compact(ar.slice(2)))
+    }
+    return {b,exact,keys:[...keys]}
+  })
+  const normalized=new Map()
+  function terms(pair){
+    const key=pair.en+'/'+pair.ar
+    if(!normalized.has(key))normalized.set(key,[compact(pair.ar),compact(pair.en)])
+    return normalized.get(key)
+  }
+  function queryKeys(text){
+    const plain=text.replace(/\s/g,'')
+    const line=text.replace(/(^| )(?:bin|ibn|bint|بن|ابن|بنت)(?= )/gu,'').replace(/\s/g,'')
+    return {plain,line,mixed:/[a-z]/.test(line)&&/[ء-ي]/.test(line)}
+  }
+  function follows(parts,key){
+    for(const part of parts){
+      const next=part.find(v=>key.startsWith(v))
+      if(!next)return part.some(v=>v.startsWith(key))
+      key=key.slice(next.length)
+      if(!key)return true
+    }
+    return false
+  }
+  function rank({names,lines,chain},{plain,line,mixed}){
+    if(!plain)return 4
+    if(names.includes(plain))return 0
+    if(line&&(mixed?follows(chain,line):lines.some(v=>v.startsWith(line))))return 1
+    if(names.some(v=>v.startsWith(plain)))return 2
+    if(names.some(v=>v.includes(plain)))return 3
+    return 5
+  }
+  let directoryIndex
+  function search(query='') {
+    const q=simplify(query).replace(/^ال (ال)/,'$1'),key=q.replace(/\s/g,'')
+    if(!key)return {branches,people}
+    const matched=[], filtered=new Map()
+    for(const {b,exact,keys} of familyKeys){
+      if(exact.includes(key))return {branches:[b],people:grouped.get(b.id)}
+      if(keys.some(k=>k.includes(key)))matched.push(b)
+      // Test both surname-first and surname-last spellings. Count the
+      // characters without spaces so that Al Foo and AlFoo are equivalent.
+      for(const k of keys){
+        const front=key.startsWith(k)
+        if(!front&&!key.endsWith(k))continue
+        let rest=q,chars=k.length
+        while(chars>0){
+          if(rest.at(front?0:-1)!==' ')chars--
+          rest=front?rest.slice(1):rest.slice(0,-1)
+        }
+        filtered.set(b.id,queryKeys(rest.trim()))
+        break
+      }
+    }
+    if(!directoryIndex){
+      directoryIndex=people.map(p=>{
+        const chain=[p,...lineageOf(p)].map(q=>terms(short(q)))
+        const names=new Set([short(p),p.name,...p.aliases||[]].flatMap(terms))
+        return {p,branches:branchIds(p),names:[...names],chain,
+          lines:[0,1].map(i=>chain.map(a=>a[i]).join(''))}
+      }).sort((a,b)=>collators.ar.compare(a.lines[0],b.lines[0]))
+    }
+    const whole=queryKeys(q)
+    const hits=[[],[],[],[],[]]
+    for(const record of directoryIndex){
+      let score=rank(record,whole)
+      for(const id of record.branches)if(filtered.has(id))score=Math.min(score,rank(record,filtered.get(id)))
+      if(score<5)hits[score].push(record.p)
+    }
+    return {branches:matched,people:hits.flat()}
+  }
+
+  // Extend only the ambiguous result rows beyond the grandfather.
+  const longer=new Set()
+  for(const language of ['ar','en']){
+    const seen=new Map()
+    for(const p of people){
+      if(!p.father)continue
+      const key=[p.name[language],p.branch,...lineageOf(p).slice(0,3).map(q=>short(q)[language])].join('/')
+      if(seen.has(key)){longer.add(p);longer.add(seen.get(key))}
+      else seen.set(key,p)
+    }
+  }
+  const digits=(v,l)=>l==='ar'?String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(v)
+  function describe(p,l=lang){
+    const ar=l==='ar'
+    const parts=[]
+    if(p.father){
+      const line=lineageOf(p).slice(0,longer.has(p)?undefined:3).map(q=>short(q)[l]).join(' ')
+      parts.push((ar?'الأب ':'Father · ')+line)
+    }else if(p.mother){
+      parts.push((ar?'الأم ':'Mother · ')+short(persons.get(p.mother))[l])
+    }else if(!p.branch){
+      const child=offspring.get(p)?.[0], spouse=spouses(p)[0]
+      if(child)parts.push((ar?'من الأبناء ':'Child · ')+[child,...lineageOf(child).slice(0,2)].map(a=>short(a)[l]).join(' '))
+      else if(spouse)parts.push((ar?'زواج ':'Spouse · ')+[spouse,...lineageOf(spouse).slice(0,2)].map(a=>short(a)[l]).join(' '))
+    }
+    for(const b of branchIds(p))parts.push(families.get(b).name[l])
+    if(!p.branch)parts.push(ar?'الفرع غير محدّد':'Branch unassigned')
+    if(twins.has(p))parts.push((ar?'تمييز ':'Entry ')+digits(twins.get(p),l))
+    if(p.uncertain)parts.push(ar?'القراءة غير مؤكدة':'Uncertain reading')
+    return parts.join(' · ')
+  }
+
   function profile(p) {
     const stories=events.filter(event=>event.people.includes(p.id))
-    const branch=families.get(p.branch)
-    const dates=p.years==='—'?'':n(p.years).replace(/^c\. /,tr('نحو ','c. '))
-    const wide=state.overview && immediate(p).length>0
+    const dates=p.years&&p.years!=='—'?n(p.years).replace(/^c\. /,tr('نحو ','c. ')):''
+    const wide=state.overview&&immediate(p).length>0
+    const trail=lineageOf(p)
+    const possible=(suggestions.get(p.id)||[]).map(id=>persons.get(id))
+    const links=group=>group.map(person=>row(person)).join('')
     return `<div class="lg-spread${wide?' lg-wide':''}">
       <div class="lg-garden">${wide?graph(p):closeFamily(p)}</div>
       <article class="lg-life">
         ${wide?`<h2>${name(p)}</h2>`:''}
+        <p class="lg-byline">${escape(describe(p))}</p>
+        ${p.given&&!p.unnamed?`<p class="lg-reading"><bdi lang="ar">${escape(p.given.ar)}</bdi> · ${tr('بالأحرف اللاتينية','Transliteration')} <bdi lang="en">${escape(p.given.en)}</bdi></p>`:''}
+        ${p.aliases?.length?`<p class="lg-reading">${tr('صيغ أخرى للاسم','Other name forms')} · ${p.aliases.map(v=>`<bdi>${escape(v[lang])}</bdi>`).join(' · ')}</p>`:''}
+        <a class="lg-compare" href="${treeUrl('from-'+p.id)}">${symbol('path')}${tr('ابحث عن صلة قرابة','Trace a relationship')}</a>
+        ${trail.length?`<h3>${tr('سلسلة الآباء','Paternal line')}</h3>
+          <ol class="lg-trail">${trail.map(q=>`<li><a href="${treeUrl(q.id)}">${escape(short(q)[lang])}</a></li>`).join('')}</ol>`:''}
+        ${spouses(p).length?`<h3>${tr('روابط الزواج','Marriage')}</h3>${links(spouses(p))}`:''}
+        ${possible.length?fold('possible-'+p.id,tr('صلات محتملة خارج حساب القرابة','Possible links excluded from kinship'),links(possible)):''}
         ${dates?`<p class="lg-dates">${tr('تواريخ مذكورة في السجلّ','Dates in the record')} · <bdi>${escape(dates)}</bdi></p>`:''}
-        <p class="lg-bio">${escape(p.bio[lang])}</p>
+        ${p.bio?`<p class="lg-bio">${escape(p.bio[lang])}</p>`:''}
         ${stories.length?`<h3>${tr('من الحكايات','In the stories')}</h3>
           ${stories.map(e=>`<a class="lg-entry" href="#${lang}/story/${e.id}">${symbol('book')}
             <span>${escape(e.title[lang])}</span>${symbol('next')}</a>`).join('')}`:''}
-        ${branch?`<a class="lg-entry" href="${treeUrl(branch.id)}">${symbol('papers')}<span>${tr('رسوم الفرع','Branch charts')} · ${name(branch)}</span>${symbol('next')}</a>`:''}
-        ${fold('refs-'+p.id,tr('المصادر','Sources')+' · '+n(p.sources.length),
-          p.sources.map(key=>citations.get(key)).map(s=>outward(s.url,escape(s.title[lang]))).join(''))}
+        ${branchIds(p).map(id=>`<a class="lg-entry" href="${treeUrl(id)}">${symbol('tree')}<span>${tr('تصفّح فرع','Explore')} ${name(families.get(id))}</span>${symbol('next')}</a>`).join('')}
       </article>
     </div>`
   }
 
-  function simplify(s) {
-    return s.toLowerCase().normalize('NFKD')
-      .replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670'’.-]/g,'')
-      .replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/الجناعات/g,'القناعات')
-      .replace(/\b(?:youssef|yousef|yousuf)\b/g,'yusuf')
-      .replace(/\b(?:eissa|isa)\b/g,'issa').replace(/\bhuss(?:ein|ain)\b/g,'husain')
-      .replace(/\b(?:mohammad|mohamed|mohammed)\b/g,'muhammad')
-      .replace(/\b(?:hissa|hessa)\b/g,'hessa').replace(/\bmutaw[ae]a?\b/g,'mutawa')
+  function row(p,picker='') {
+    const content=`<span>${name(p)}<small>${escape(describe(p))}</small></span>${symbol('next')}`
+    return picker ? `<button class="lg-entry" type="button" data-lg-pick="${picker}" value="${p.id}">${content}</button>`
+      : `<a class="lg-entry" href="${treeUrl(p.id)}" data-lg-record="${p.id}">${content}</a>`
   }
-  const bothNames = item => item?item.name.ar+' '+item.name.en:''
-  const ready = new Map([...branches,...people].map(r=>[r.id,simplify(
-    bothNames(r)+' '+bothNames(families.get(r.branch))
-  )]))
-  function row(person) {
-    const branch=families.get(person.branch)
-    return `<a class="lg-entry" href="${treeUrl(person.id)}" data-lg-record="${person.id}">
-      <span>${name(person)}${branch?`<small>${name(branch)}</small>`:''}</span>
-      ${symbol('next')}</a>`
+  const branchTiles=rows=>`<div class="lg-tiles">${rows.map(b=>`<a href="${treeUrl(b.id)}" data-lg-record="${b.id}">
+    <span>${name(b)}<small>${n(grouped.get(b.id).length)} ${tr('سجل','records')}</small></span>${symbol('next')}</a>`).join('')}</div>`
+  function field(key,placeholder){
+    return `<label class="lg-search">${symbol('search')}
+      <input data-lg-search="${key}" type="search" placeholder="${placeholder}" aria-label="${placeholder}"
+        dir="auto" maxlength="100" autocomplete="off" value="${escape(state.queries[key]||'')}">
+    </label>`
   }
-  function chartRow(b) {
-    return `<a class="lg-entry" href="${treeUrl(b.id)}" data-lg-record="${b.id}">
-      <span>${name(b)}</span>
-      <small>${n(b.charts.length)} ${tr('رسم',b.charts.length===1?'chart':'charts')}</small>
-      ${symbol('next')}</a>`
+  const chunk=48
+  function results(key) {
+    const query=state.queries[key]?.trim()||''
+    const pick=key==='a'||key==='b'
+    const scoped=families.has(key)
+    const found=search(query)
+    const showBranches=!scoped&&!pick&&!['women','unassigned'].includes(key)&&(key!=='people'||query)
+    const showPeople=key!=='branches'&&(key!=='home'||query)
+    const matches=showBranches?ordered(found.branches):[]
+    let names=showPeople?found.people:[]
+    if(scoped)names=names.filter(p=>branchIds(p).includes(key))
+    if(key==='women')names=names.filter(p=>womenInRecords.has(p.id))
+    if(key==='unassigned')names=names.filter(p=>!p.branch)
+    if(showPeople&&(!query||found.branches.some(b=>found.people===grouped.get(b.id))))names=ordered(names)
+    const limit=state.limits[key]||chunk
+    const count=names.length+matches.length
+    return `<div class="lg-count" role="status">${!count?tr('ما لقينا الاسم. جرّب جزءاً منه.','No matches. Try a shorter name.'):
+      [matches.length?n(matches.length)+' '+tr('فرع',matches.length===1?'branch':'branches'):'',names.length?n(names.length)+' '+tr('سجل',names.length===1?'record':'records'):''].filter(Boolean).join(' · ')}</div>
+      ${matches.length?branchTiles(matches):''}
+      <div class="lg-directory">${names.slice(0,limit).map(p=>row(p,pick?key:'')).join('')}</div>
+      ${names.length>limit?`<button class="lg-more" type="button" data-lg-more="${key}">${tr('عرض المزيد','Show more')} · ${n(limit)} / ${n(names.length)}</button>`:''}`
   }
   function directory(kind) {
-    const women=kind==='women', branch=kind==='branches'
-    const records=ordered(branch?branches:women?people.filter(p=>womenInRecords.has(p.id)):people)
-    const terms=simplify(state[kind]).trim().split(/\s+/)
-    const found=records.filter(r=>terms.every(term=>ready.get(r.id).includes(term)))
-    const placeholder=branch?tr('ابحث عن فرع','Find a branch'):tr('ابحث عن اسم أو فرع','Find a person or branch')
+    const home=kind==='home',branch=kind==='branches',women=kind==='women'
     return `<div class="lg-ledger">
-      ${branch?`<p>${n(branches.length)} ${tr('فرعاً','branches')} · ${n(branches.reduce((sum,b)=>sum+b.charts.length,0))} ${tr('رسماً في موقع الأسرة. اختَر الفرع لعرض رسومه.','charts on the family website. Choose a branch to see its charts.')}</p>`
-      :`<div class="lg-filter">
-          <a href="${treeUrl('people')}" ${women?'':'aria-current="page"'}>${tr('الكل','Everyone')}</a>
+      ${home?`<p class="lg-intro">${tr('اكتب اسمك واسم الأب أو اختر فرعاً من العائلة.','Enter a name and father’s name, or choose a family branch.')}</p>`:
+        branch?'':`<div class="lg-filter">
+          <a href="${treeUrl('people')}" ${kind==='people'?'aria-current="page"':''}>${tr('الكل','Everyone')}</a>
           <a href="${treeUrl('women')}" ${women?'aria-current="page"':''}>${tr('نساء العائلة','Women in the records')}</a>
+          <a href="${treeUrl('unassigned')}" ${kind==='unassigned'?'aria-current="page"':''}>${tr('بدون فرع','Branch unassigned')}</a>
         </div>`}
-      <label class="lg-search">${symbol('search')}
-        <input data-lg-search="${kind}" type="search" placeholder="${placeholder}" aria-label="${placeholder}"
-          maxlength="100" autocomplete="off" value="${escape(state[kind])}">
-      </label>
-      <div class="lg-count" role="status">${countLabel(found.length,records.length)}</div>
-      <div class="lg-directory">${records.map(r=> (branch?chartRow(r):row(r)).replace(
-        'data-lg-record',found.includes(r)?'data-lg-record':'hidden data-lg-record')).join('')}</div>
+      ${field(kind,branch?tr('ابحث عن فرع','Find a branch'):tr('ابحث بالاسم أو الفرع','Search by name or branch'))}
+      <div data-lg-list="${kind}">${results(kind)}</div>
     </div>`
   }
-  function countLabel(m,total) {
-    return m?n(m)+' '+tr('من','of')+' '+n(total):tr('ما لقينا الاسم. جرّب جزءاً منه.','No matches. Try a shorter name.')
+
+  // An outline has one position per member. Secondary parent and marriage
+  // links are available on their profile, without duplicating subtrees.
+  function outline(b) {
+    const rows=grouped.get(b.id), members=new Set(rows)
+    const children=new Map()
+    for(const person of rows)bucket(children,ancestors(person).find(q=>members.has(q)),person)
+    const draw=parent=>(children.get(parent)||[]).map(p=>{
+      const next=children.get(p)
+      const anchor=`<a href="${treeUrl(p.id)}">${name(p)}</a>`
+      if(!next)return `<div class="lg-tip">${anchor}</div>`
+      return `<details data-lg-details="node-${p.id}"${state.expanded.has('node-'+p.id)?' open':''}>
+         <summary>${anchor}<span>${n(next.length)} ${symbol('fold')}</span></summary>
+         <div>${draw(p)}</div></details>`
+    }).join('')
+    return `<div class="lg-outline">
+      <button data-lg-unfold type="button">${tr('افتح الفرع كاملاً','Expand entire branch')}</button>
+      <button data-lg-fold type="button">${tr('طيّ الكل','Collapse all')}</button>
+      ${draw(undefined)}</div>`
   }
-  function charts(b) {
-    const group=ordered(people.filter(p=>p.branch===b.id))
+  function branchPage(b) {
     return `<div class="lg-branch">
       <a class="lg-back" href="${treeUrl('branches')}">${symbol('next')}${tr('كل الفروع','All branches')}</a>
       <h2>${name(b)}</h2>
-      ${group.length ? `<div class="lg-directory">${group.map(row).join('')}</div>`
-       : `<p>${tr('تقدر تشوف هذا الفرع في الرسوم الأصلية. ما أضفنا منه أسماء للشجرة التفاعلية للحين.','This branch is available in the original charts. Its names are still to be added to the interactive tree.')}</p>`}
-      <div class="lg-original">
-        <h3>${tr('الرسوم الأصلية','Original charts')}</h3>
-        <p>${tr('كل رابط يفتح موقع الأسرة في صفحة ثانية.','Each link opens the family website in a new tab.')}</p>
-        ${outward(b.url,tr('صفحة الفرع','Branch page'))}
-        <div>${b.charts.map(c=>outward(c.url,tr('الرسم','Chart')+' '+n(c.n))).join('')}</div>
-      </div></div>`
+      <div class="lg-filter">
+        <a href="${treeUrl(b.id)}" aria-current="page">${tr('الأسماء','Names')}</a>
+        <a href="${treeUrl('line-'+b.id)}">${tr('تتبّع الأجيال','Generations')}</a>
+      </div>
+      ${field(b.id,tr('ابحث داخل الفرع','Search this branch'))}
+      <div data-lg-list="${b.id}">${results(b.id)}</div></div>`
   }
   function routeBetween(a,b) {
-    const steps=path(a,b)
-    if(!steps.length) return `<p>${tr(
-      'ما عندنا صلة موثّقة بين الاسمين في هذا السجلّ. يمكن نحتاج وثائق ثانية.',
-      'No link appears in these records yet. More documents may help.'
-    )}</p>`
+    if(!a||!b)return ''
     if(a===b)return `<p>${tr('اختر شخصاً ثانياً عشان تبيّن الصلة.','Select a different person to trace a link.')}</p>`
-    return `<ol>${steps.map((p,i)=>`<li>
+    let steps=path(a,b)
+    const marriage=!steps.length
+    if(marriage)steps=path(a,b,true)
+    if(!steps.length)return `<p>${tr('ما لقينا صلة مسجّلة بين الاسمين.','No link recorded between these two people.')}</p>`
+    return `<h3>${marriage?tr('صلة تشمل المصاهرة','Connection through marriage'):tr('صلة عبر الوالدين والأبناء','Parent and child links')}</h3>
+      <ol>${steps.map((p,i)=>`<li>
       ${i?`<span>${labelStep(steps[i-1],p)}</span>`:''}
-      <a href="${treeUrl(p.id)}">${name(p)}</a>
-    </li>`).join('')}</ol>`
+      <a href="${treeUrl(p.id)}">${name(p)}</a></li>`).join('')}</ol>`
   }
   function comparison() {
-    const list=ordered(people)
-    const picker=(key,title)=>`<label>${title}
-      <select data-lg-pick="${key}">${list.map(p=>`<option value="${p.id}"${state[key]===p.id?' selected':''}>${name(p)}</option>`).join('')}</select>
-    </label>`
+    function picker(key,label){
+      const p=persons.get(state[key])
+      return `<div><h3>${label}</h3>${p?`${row(p)}
+        <button type="button" data-lg-clear="${key}">${tr('تغيير الاسم','Change person')}</button>`:
+        `${field(key,tr('الاسم واسم الأب أو الفرع','Name, father or branch'))}
+        <div data-lg-list="${key}">${state.queries[key]?results(key):''}</div>`}</div>`
+    }
     return `<div class="lg-comparison">
       <h2>${tr('شنو صلة القرابة؟','How are they connected?')}</h2>
-      <p>${tr('اختَر اسمين. كل خطوة تبيّن صلة الشخص باللي قبله.','Pick two names. Each step shows the link to the person above.')}</p>
-      <div class="lg-pair">${picker('a',tr('من','From'))}${picker('b',tr('إلى','To'))}</div>
-      <div class="lg-pathway" role="status">${routeBetween(persons.get(state.a), persons.get(state.b))}</div>
+      <p>${tr('ابحث عن اسمين واخترهما لتشوف الصلة بينهما.','Search for two people and select each to trace the connection.')}</p>
+      <div class="lg-pair">${picker('a',tr('الاسم الأول','First person'))}${picker('b',tr('الاسم الثاني','Second person'))}</div>
+      <div class="lg-pathway" role="status">${routeBetween(persons.get(state.a),persons.get(state.b))}</div>
       <a class="lg-entry" href="#${lang}/notebook"><span>${tr('ابحث عن صلة في دفتر العائلة الخاص','Trace a connection in your private notebook')}</span>${symbol('next')}</a>
     </div>`
   }
 
-  function render(id, language) {
-    lang = language === 'en' ? 'en' : 'ar'
-    view = id || state.person
-    let section='tree', body
-    if (view === 'branches' || families.has(view)) {
+  function render(id,language) {
+    lang=language==='en'?'en':'ar'
+    const previous=view
+    view=id||'home'
+    let section='tree',body
+    if(view==='branches'||families.has(view)){
       section='papers'
-      body=view==='branches'?directory(view):charts(families.get(view))
-    } else if (view==='compare') {
+      body=view==='branches'?directory(view):branchPage(families.get(view))
+    }else if(view.startsWith('line-')&&families.has(view.slice(5))){
+      section='papers'
+      const b=families.get(view.slice(5))
+      body=`<div class="lg-branch"><a class="lg-back" href="${treeUrl(b.id)}">${symbol('next')}${name(b)}</a>
+        <h2>${tr('تتبّع الأجيال','Generations')}</h2>
+        <p>${tr('اضغط السهم لتشوف الأبناء أو الاسم لعرض العائلة.','Use the arrow to reveal children. Select a name to see the family.')}</p>
+        ${outline(b)}</div>`
+    }else if(view==='compare'||(view.startsWith('from-')&&persons.has(view.slice(5)))){
       section='path'
+      if(view.startsWith('from-')&&view!==previous){
+        state.a=view.slice(5)
+        state.b=''
+        state.queries.a=state.queries.b=''
+      }
       body=comparison()
-    } else if (view==='people'||view==='women') {
+    }else if(view==='people'||view==='women'||view==='unassigned'){
       section='search'
       body=directory(view)
-    } else {
-      if(persons.has(view))state.person=view
-      view=state.person
-      body=profile(persons.get(state.person))
+    }else if(persons.has(view)){
+      if(!persons.has(previous))state.overview=false
+      state.person=view
+      body=profile(persons.get(view))
+    }else{
+      body=directory('home')
     }
     return `<section class="lineage" lang="${lang}" dir="${tr('rtl','ltr')}">
-      ${top(section)}
-      ${body}
-      <p class="lg-scope">${tr(
-        'هذي مجموعة من الأسماء والصلات الموثّقة. غياب اسم من الشجرة ما ينفي القرابة.',
-        'This tree shows documented links from a selection of records. Missing names leave relationships open.'
-      )}</p>
+      ${top(section)}${body}
+      <p class="lg-scope">${tr('هذي مسوّدة عائلية. تشابه الأسماء ما يعني إنها لشخص واحد. الصلات المحتملة ما تدخل في حساب القرابة.',
+        'This family tree is a draft. Names can repeat. Possible links are excluded from kinship paths.')}</p>
     </section>`
   }
 
-  // Bind to this mounted root only. No listeners are attached to the page
-  // shell and a language change can replace this view without a teardown.
   function mount() {
     const root=document.querySelector('.lineage')
-    if (!root?.dataset||root.dataset.lgReady) return
+    if(!root?.dataset||root.dataset.lgReady)return
     root.dataset.lgReady='true'
     const get=selector=>root.querySelector(selector)
-    const field=get('[data-lg-search]')
-    if (field) {
-      const kind=field.dataset.lgSearch
-      const entries=root.querySelectorAll('[data-lg-record]')
-      field.addEventListener('input',()=>{
-        state[kind]=field.value
-        const terms=simplify(field.value).trim().split(/\s+/)
-        let count=0
-        for(const item of entries){
-          const haystack=ready.get(item.dataset.lgRecord)
-          item.hidden=!terms.every(word=>haystack.includes(word))
-          if(!item.hidden)count++
-        }
-        get('.lg-count').textContent=countLabel(count,entries.length)
-      })
+    function refresh(key,more=false){
+      const list=get(`[data-lg-list="${key}"]`)
+      const picker=key==='a'||key==='b'
+      const start=state.limits[key]||chunk
+      state.limits[key]=more?start+chunk:chunk
+      list.innerHTML=picker&&!state.queries[key]?'':results(key)
+      if(more)list.querySelectorAll('.lg-directory .lg-entry')[start]?.focus()
     }
-    for (const select of root.querySelectorAll('[data-lg-pick]')) select.onchange=()=>{
-      if(!persons.has(select.value))return
-      state[select.dataset.lgPick]=select.value
-      get('.lg-pathway').innerHTML=routeBetween(persons.get(state.a),persons.get(state.b))
+    for(const field of root.querySelectorAll('[data-lg-search]')){
+      const key=field.dataset.lgSearch
+      field.addEventListener('input',()=>{
+        state.queries[key]=field.value
+        refresh(key)
+      })
     }
     for(const panel of root.querySelectorAll('[data-lg-details]')){
       panel.ontoggle=()=>{
-        if (panel.open) state.expanded.add(panel.dataset.lgDetails)
+        if(panel.open)state.expanded.add(panel.dataset.lgDetails)
         else state.expanded.delete(panel.dataset.lgDetails)
       }
     }
+    function updateComparison(key,id){
+      state[key]=id
+      if(!id){state.queries[key]='';state.limits[key]=chunk}
+      get('.lg-comparison').outerHTML=comparison()
+      delete root.dataset.lgReady
+      mount()
+      const next=!id?key:!state.a?'a':!state.b?'b':''
+      if(next)get(`[data-lg-search="${next}"]`).focus()
+      else get('.lg-pathway').scrollIntoView({block:'nearest'})
+    }
+
     function position(restore) {
       const pane=get('.lg-viewport')
       if (!pane)return
@@ -367,7 +601,12 @@
     root.onclick=e=>{
       const button=e.target.closest('button')
       if (!button)return
-      if (button.hasAttribute('data-lg-wide')){
+      if(button.hasAttribute('data-lg-more'))refresh(button.dataset.lgMore,true)
+      else if(button.hasAttribute('data-lg-clear'))updateComparison(button.dataset.lgClear,'')
+      else if(button.hasAttribute('data-lg-pick'))updateComparison(button.dataset.lgPick,button.value)
+      else if(button.hasAttribute('data-lg-unfold')||button.hasAttribute('data-lg-fold')){
+        for(const panel of root.querySelectorAll('.lg-outline details'))panel.open=button.hasAttribute('data-lg-unfold')
+      }else if (button.hasAttribute('data-lg-wide')){
         state.overview=!state.overview
         const p=persons.get(state.person)
         get('.lg-spread').outerHTML=profile(p)
@@ -384,5 +623,5 @@
       }
     }
   }
-  window.lineage={render, mount, path}
+  window.lineage={render,mount,path,search,describe}
 })()

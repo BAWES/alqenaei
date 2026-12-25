@@ -1,6 +1,23 @@
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync} from 'node:fs'
 
+// Only the visitor edition is bound into the book and its downloads.
+// Leave the archival inputs untouched for maintainers.
+export function visitorEdition({history,catalog}){
+  const withoutNotes=({sources,locator,...record})=>({...record,sources:[]})
+  const titleOnly=({title})=>({title:Object.fromEntries(
+    Object.entries(title).map(([lang,text])=>[lang,text.split(' · ')[0]])
+  )})
+  return {
+    history:{sources:[],people:history.people.map(withoutNotes),
+      events:history.events.map(withoutNotes),places:history.places.map(withoutNotes)},
+    catalog:{
+      branches:catalog.branches.map(({id,name})=>({id,name,charts:[]})),
+      collections:catalog.collections.map(({id,title,items})=>({id,title,items:items.map(i=>['diwan','places','documents'].includes(id)?titleOnly(i):{title:i.title})}))
+    }
+  }
+}
+
 // Structured public finding aid for readers, search indexes and future migrations.
 // Relationship references are the child's evidence set. Check individual locators.
 export function* records({history, catalog,guide}){

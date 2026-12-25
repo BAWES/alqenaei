@@ -99,7 +99,7 @@
             <p>${escape(e.text[lang])}</p>
             <div class="visit-actions">
               ${link('story/' + id, t('اسمع الحكاية', 'Hear the story'))}
-              ${link('archive/event/' + id, t('السجل والمصادر', 'Record and sources'))}
+              ${link('archive/event/' + id, t('تفاصيل المشهد', 'Scene details'))}
             </div>
           </details>
           <div class="visit-actions">
