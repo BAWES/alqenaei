@@ -13,102 +13,6 @@ const guide=JSON.parse(readFileSync('data/guide.json'))
 const tracks=JSON.parse(readFileSync('data/narration.json'))
 const {people,places,events}=history
 const {branches,collections}=catalog
-
-// Exercise the real route renderer, with small stand-ins for its DOM targets.
-function reader(store){
- const view={querySelector(){},focus(){}}
- const nodes={'#mast':{},footer:{},main:view,'#find':{},'#results':{},
-   '#topics [aria-pressed=true]':{dataset:{topic:'all'}},'#era':{value:0}}
- const ctx={document:{querySelector:key=>nodes[key],documentElement:{},addEventListener(){}},
-   location:{hash:''},window:{localStorage:store,GUIDE:guide,TRACKS:tracks,HISTORY_DATA:history,CATALOG:catalog,Notebook:{beforeRoute(){}},
-   addEventListener(){},scrollTo(){}}}
- const code=['audio','seals','cabinet'].map(n=>readFileSync('app/'+n+'.js','utf8')).join(';\n')+';\n'+readFileSync('app/main.js','utf8').replace(/render\(\)\s*\}\)\(\)\s*$/,
-   'globalThis.reader={render,find,normalized,person,paths,connection,filter,trails,rounds,calendar,remember};})()')
- vm.runInNewContext(code,ctx)
- return {...ctx.reader,nodes,show(route){
-   ctx.location.hash='#'+route
-   if(route.endsWith('/timeline'))nodes['#rows']={}
-   else delete nodes['#rows']
-   ctx.reader.render()
-   return nodes['#mast'].innerHTML+view.innerHTML+nodes.footer.innerHTML+(nodes['#rows']?.innerHTML||'')
- }}
-}
-
-test('render every public page in both languages and check every internal link',()=>{
- const r=reader()
- const routes=new Set(['passport','quiz','contribute','tree/people','tree/women','home','about','tree','tree/branches','tree/compare','timeline','library','library/sources','atlas','diwaniya','notebook'])
- for(const k of ['school','door','market','quarter','letter','sea','film','coffee']){routes.add('chapter/'+k);routes.add('puzzle/'+k)}
- for(const [path,set] of Object.entries({contribute:events,story:events,tree:[...people,...branches],library:collections,atlas:places}))
-   for(const row of set)routes.add(path+'/'+row.id)
- for(const [id,,,,order] of r.trails){
-   routes.add('journey/'+id)
-   for(const key of order)routes.add('journey/'+id+'/'+key)
- }
- for(const [id] of r.rounds)routes.add('diwaniya/'+id)
- assert.equal(new Set([...people,...branches].map(p=>p.id)).size,people.length+branches.length)
- for(const lang of ['ar','en']){
-   for(const route of routes){
-     const html=r.show(lang+'/'+route)
-     assert.doesNotMatch(html,/undefined|NaN|\[object Object\]/,route)
-     if(route!=='notebook')assert.match(html,/<h1>/,route)
-     for(const [,to] of html.matchAll(/href="#([^"]+)"/g)){
-       assert(to.startsWith(lang+'/')&&routes.has(to.slice(3)),route+' -> '+to)
-     }
-     for(const [tag] of html.matchAll(/<a [^>]+href="https:[^>]+>/g))assert.match(tag,/noopener noreferrer/)
-   }
-   for(const row of people)assert(r.show(lang+'/tree/'+row.id).includes(row.bio[lang]))
-   for(const row of branches){
-     const html=r.show(lang+'/tree/'+row.id)
-     for(const chart of row.charts)assert(html.includes(chart.url))
-   }
- }
-})
-
-test('search handles diacritics, English variants, Arabic years and empty result sets',()=>{
- const r=reader()
- r.show('en/home')
- const search=q=>{r.find(q);return r.nodes['#results'].innerHTML}
- assert.equal(r.normalized('الجَنَاعَات'),r.normalized('Al-Qenaei'))
- assert.match(search('١٩١٠'),/#en\/story\/diwan/)
- assert.match(search('حِصَّة'),/l-hessa/)
- assert.match(search('diwaniya'),/#en\/diwaniya/)
- assert.match(search('"><script>'),/^No matches/)
- assert.equal(r.normalized('Al Qenaie'),r.normalized('القناعات'))
-})
-
-test('paths respect motherhood, direction, namesakes and absent evidence',()=>{
- const r=reader(),p=r.person
- r.show('en/tree')
- assert.equal(r.paths(p('faisal'),p('fatima-badr')).length,2)
- assert.match(r.connection(p('qasim'),p('fatima')),/Mother/)
- assert.equal(r.paths(p('l-sharifa'),p('l-hessa')).length,3)
- assert.equal(r.paths(p('l-sharifa'),p('qasim')).length,0)
- assert.equal(r.paths(p('aziz'),p('aziz')).length,1)
-})
-
-test('timeline applies both filters and handles an empty intersection',()=>{
- const r=reader()
- const all=r.show('en/timeline')
- assert.equal((all.match(/class="tale"/g)||[]).length,events.length)
- r.nodes['#topics [aria-pressed=true]'].dataset.topic='women'
- r.nodes['#era'].value=1800
- r.filter()
- const html=r.nodes['#rows'].innerHTML
- assert.match(html,/story\/waqf/)
- assert.doesNotMatch(html,/story\/school"/)
- r.nodes['#era'].value=2200
- r.filter()
- assert.match(r.nodes['#rows'].innerHTML,/Try another/)
-})
-
-test('Diwaniya calendar is an unsent, half-hour Kuwait event across midnight',()=>{
- const r=reader()
- const file=r.calendar('2027-01-01T02:45')
- assert.match(file,/DTSTART:20261231T234500Z\r\nDTEND:20270101T001500Z/)
- assert.doesNotMatch(file,/ATTENDEE|ORGANIZER|LOCATION|https?:/)
- assert.throws(()=>r.calendar('2027-01-01T02:45\r\nLOCATION:example'))
-})
-
 test('web build is reproducible, pins its script and loads no third-party assets',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'alqenaei-test-'))
  try{
@@ -129,11 +33,11 @@ test('web build is reproducible, pins its script and loads no third-party assets
    assert(file.includes("media-src 'self' data:"))
    assert(!file.includes('data:audio/mpeg;base64,'))
    const names=readFileSync(join(cwd,'dist/SHA256SUMS'),'utf8').trim().split('\n')
-   assert.equal(names.filter(s=>s.includes('  narration/')).length,2*events.length)
-   assert(names.some(s=>s.includes('  pictures/sunset.webp')))
-   assert(names.some(s=>s.includes("  pictures/fareej.webp")))
+   assert.equal(names.filter(s=>s.includes('  narration/')).length,16)
+   assert(names.some(s=>s.includes('  pictures/cover.webp')))
+   assert(names.some(s=>s.includes("  pictures/courtyard.webp")))
    assert.equal(names.filter(s=>s.includes("  pictures/frame")).length,22)
-   assert(file.includes(".neighbourhood{") && file.includes(".cabinet {"))
+   assert(file.includes(".cover{") && file.includes(".moment {"))
    assert(!file.includes('data:image/webp;base64,'))
    assert(file.length<650000)
    for(const entry of names){
@@ -141,8 +45,8 @@ test('web build is reproducible, pins its script and loads no third-party assets
      assert.equal(createHash('sha256').update(readFileSync(join(cwd,'dist',name))).digest('hex'),digest)
    }
    execFileSync(process.execPath,[resolve('scripts/build.mjs'),'--offline'],{cwd})
-   const offline=readFileSync(join(cwd,'offline/AlQenaei-Museum.html'),'utf8')
-   assert.equal(offline.split('data:audio/mpeg;base64,').length-1,2*events.length)
+   const offline=readFileSync(join(cwd,'offline/AlQenaei-Storybook.html'),'utf8')
+   assert.equal(offline.split('data:audio/mpeg;base64,').length-1,16)
  }finally{rmSync(cwd,{recursive:true,force:true})}
 })
 
@@ -160,150 +64,176 @@ test('machine edition has an exact, typed copy of the parent edges and profile e
  }
 })
 
-test('contribution drafts only include the public title, a fixed recipient and a short template',()=>{
- const r=reader()
- for(const lang of ['ar','en']){
-   for(const event of events){
-     const html=r.show(lang+'/contribute/'+event.id)
-     const [,href]=html.match(/href="(mailto:[^"]+)"/)
-     const mail=new URL(href.replaceAll('&amp;','&'))
-     assert.equal(mail.pathname,'Khalid@bawes.net')
-     assert.deepEqual([...mail.searchParams.keys()],['subject','body'])
-     assert(mail.searchParams.get('subject').endsWith(event.title[lang]))
-     assert(!mail.searchParams.get('body').includes(event.text[lang]))
-     assert.doesNotMatch(html,/<form|type="file"/)
-   }
- }
-})
-test('every gallery stop has a linked audio script and a readable transcript',()=>{
- const r=reader()
- for(const lang of ['ar','en']){
-   for(const e of events){
-     const html=r.show(lang+'/story/'+e.id)
-     assert(html.includes('data-listen="'+e.id+'"'))
-     assert(html.replace(/<\/?span>/g,'').includes(guide[e.id][lang]))
-   }
-   const register=r.show(lang+'/tree/women')
-   for(const id of ['l-salha','l-moudhi','l-maryam-waqf','l-latifa-mutawa','l-munira-badr'])assert(register.includes('/tree/'+id+'"'))
- }
-})
+import {loadAudio} from '../scripts/audio.mjs'
+import {bind} from '../scripts/bind.mjs'
 
-test('every Arabic scene has one ordered home and one complete timed recording',()=>{
- const r=reader()
- const groups={
-   school:'lessons diwan school summer council',door:'sisters street door',market:'shop waqf bequest',
-   quarter:'origins manama manuscript hamdan mosque',letter:'mecca house basra',sea:'bombay dhow harbour schools-india churchgate',
-   film:'magazine television documents',coffee:'ghabga lecture'
- }
- const seen=[]
- for(const [key,value] of Object.entries(groups)){
-    const order=value.split(' ')
-    const home=r.show('ar/chapter/'+key)
-    assert(home.includes(`data-listen="${order[0]}"`))
-    assert(home.includes(`data-land="${key}"`))
-    for(const [pos,id] of order.entries()){
-      seen.push(id)
-      const page=r.show('ar/story/'+id)
-      const section=page.split('<section class="theatre">')[1].split('</section>')[0]
-      assert(section.includes(`data-reader="${id}"`))
-      assert(section.includes(`data-inspect="${id}"`))
-      const play=[...section.matchAll(/data-listen="(.+?)"/g)].map(m=>m[1])
-      assert.deepEqual(play,order.slice(pos,pos+2))
-      if(pos+1===order.length)assert(section.includes('#ar/puzzle/'+key))
-      assert.doesNotMatch(section,/data-tour|autoplay|data-audio="queue"/)
-      const text=guide[id].ar
-      const captions=section.split('<div class="cue" aria-hidden="true">')[1].split('</div>')[0]
-      assert.equal([...captions.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]).join(' '),text)
-      assert.equal(tracks[id].ar.marks.length,text.split(/\s+/).length)
-      assert(tracks[id].ar.duration>20)
+const book=JSON.parse(readFileSync('data/book.json'))
+const audio=bind(book,loadAudio(history))
+function fixture(saved=null){
+  let writes=0
+  const storage={
+    getItem:()=>saved,
+    setItem(k,x){assert.equal(k,'alqenaei:visit:v1');saved=x;writes++},
+    removeItem(){saved=null}
+  }
+  const window={HISTORY_DATA:history,GUIDE:guide,TRACKS:tracks,BOOK:book}
+  const context=vm.createContext({window,localStorage:storage})
+  for(const file of ['gather','moments','story','seals'])vm.runInContext(readFileSync('app/'+file+'.js','utf8'),context)
+  return {...window,get writes(){return writes},get saved(){return saved},context}
+}
+test('29 complete recordings per language bind into 16 continuous audio files',()=>{
+  assert.equal(audio.size,16)
+  assert.equal(book.length,8)
+  assert.equal(book.flatMap(c=>c.scenes).length,events.length)
+  for(const c of book)for(const lang of ['ar','en']){
+    const {starts,file,pause,duration}=c.audio[lang]
+    assert.equal(starts[0],0)
+    assert.equal(starts.length,c.scenes.length)
+    assert(pause>0&&pause<=duration)
+    const bytes=audio.get(file)
+    assert(Math.abs(bytes.length/16000-duration)<.05)
+    assert(!bytes.includes(Buffer.from('GEOB')))
+    assert(!bytes.includes(Buffer.from('Info\x00\x00\x00\x0f')))
+    for(const [j,{id}] of c.scenes.entries()){
+      assert.equal(tracks[id][lang].marks.length,guide[id][lang].split(/\s+/).length)
+      assert(tracks[id][lang].marks.length>=35)
+      assert((starts[j+1]??duration)-starts[j]>=tracks[id][lang].duration-.08)
     }
- }
- assert.deepEqual(seen.sort(),events.map(e=>e.id).sort())
+  }
+})
+test('every paragraph maps both ways without a jump, even mid-sentence',()=>{
+  const {story}=fixture()
+  let count=0
+  for(const c of book){
+    const v=story.open(c.key)
+    count+=v.book.count
+    for(const lang of ['ar','en']){
+      const lines=v.book.lines[lang]
+      assert.equal(lines.flatMap(x=>x.words).join(' '),c.scenes.map(s=>guide[s.id][lang]).join(' '))
+      for(const [i,line] of lines.entries()){
+        story.seek(v,i,.47)
+        assert.equal(v.book.lines.ar[i].id,v.book.lines.en[i].id)
+        const alt=lang==='ar'?'en':'ar'
+        const position=story.time(v,lang)
+        story.locate(v,alt,story.time(v,alt))
+        assert.equal(v.i,i)
+        assert(Math.abs(position-story.time(v,lang))<.001)
+        assert.equal(v.book.lines[lang][i].id,line.id)
+      }
+    }
+  }
+  assert.equal(count,150)
+})
+test('reading and listening both stop once for an optional activity and then at the ending',()=>{
+  for(const c of book)for(const lang of ['ar','en'])for(const read of [true,false])for(const skip of [true,false]){
+    const f=fixture(),{story,moments}=f
+    const v=story.open(c.key),{pause,duration}=c.audio[lang]
+    const step=()=>read?story.forward(v):story.tick(v,lang,v.book.lines[lang][v.i].end+.01)
+    for(let i=0;i<v.book.gate;i++){
+      assert.equal(v.phase,'story')
+      assert.equal(v.i,i)
+      step()
+    }
+    assert.equal(v.phase,'moment')
+    assert.equal(v.book.lines[lang][v.i].id,c.after)
+    story.tick(v,lang,pause+.8,true)
+    assert.equal(v.phase,'moment')
+    if(!skip){
+      for(let j=0;j<moments.length(c.key);j++){
+        assert.match(moments.render(c.key,lang,v.step),/data-act="advance"/)
+        story.turn(v)
+        assert.equal(story.open(c.key).step,j+1)
+      }
+      assert.doesNotMatch(moments.render(c.key,lang,v.step),/data-act=/)
+    }
+    assert.equal(story.stamps.has(c.key),!skip)
+    story.forward(v)
+    for(let i=v.book.gate;i<v.book.count;i++){
+      assert.equal(v.i,i)
+      assert.equal(v.phase,'story')
+      step()
+    }
+    for(let i=0;i<3;i++)story.tick(v,lang,duration,true)
+    assert.equal(v.phase,'end')
+    assert.equal(story.finished.size,1)
+    assert.equal(story.visits.size,1)
+    assert.equal(f.writes,0)
+  }
+})
+test('browser bookmarks are opt-in, contain no personal text, migrate older progress and clear',()=>{
+  const f=fixture(),s=f.story
+  const v=s.open('school')
+  s.tick(v,'ar',v.book.chapter.audio.ar.pause)
+  s.turn(v)
+  assert.equal(f.saved,null)
+  s.remember(true)
+  const fresh=fixture(f.saved).story
+  assert.equal(fresh.last,'school')
+  assert.equal(fresh.open('school').step,1)
+  assert.equal(fresh.open('school').phase,'moment')
+  assert(!f.saved.includes('Yusuf'))
+  s.remember(false)
+  assert.equal(f.saved,null)
+  const legacy=fixture(JSON.stringify({read:[],positions:['sisters','dhow'],stamps:['door'],last:'dhow'})).story
+  assert.equal(legacy.last,'sea')
+  assert(legacy.stamps.has('door'))
+  assert.equal(legacy.open('sea').book.lines.en[legacy.open('sea').i].id,'dhow')
+  for(const bad of ['broken',JSON.stringify({stamps:[],version:2,pages:[null,['school',-44],['bad',1]]})]){
+    assert.equal(fixture(bad).story.visits.size,0)
+  }
+})
+test('only the optional Diwaniya room contains the two outbound destinations',()=>{
+  const {gather}=fixture()
+  const names=['https://universe.bawes.net/@/bawes/bawes/diwaniya','https://kout.bawes.net']
+  for(const lang of ['ar','en']){
+    const room=gather.render('diwaniya',lang)
+    assert.deepEqual([...room.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]),names)
+    assert.equal(room.match(/rel="noopener noreferrer" referrerpolicy="no-referrer"/g).length,2)
+    assert.equal(room.match(/data-invitation=/g).length,2)
+    for(const id of ['sisters','waqf','summer','dhow']){
+      assert.doesNotMatch(gather.render('diwaniya/'+id,lang),/bawes\.net/)
+    }
+  }
+  for(const file of ['book','story','lineage','shelves','moments','notebook']){
+    assert.doesNotMatch(readFileSync('app/'+file+'.js','utf8'),/(?:universe|kout)\.bawes\.net/i)
+  }
+})
+test('the Diwaniya calendar remains personal and rejects invalid dates',()=>{
+  const {calendar}=fixture().gather
+  const file=calendar('2027-01-01T02:45')
+  assert.match(file,/DTSTART:20261231T234500Z\r\nDTEND:20270101T001500Z/)
+  assert.doesNotMatch(file,/ATTENDEE|ORGANIZER|LOCATION|https?:/)
+  for(const d of ['2027-01-01T02:45\r\nLOCATION:example','2027-02-29T03:30','2028-01-01T24:01'])assert.throws(()=>calendar(d))
 })
 
-test('a finished or abandoned recording cannot start the next scene',async()=>{
- const media=[]
- class Player{
-   constructor(){media.push(this)}
-   listeners={};paused=true;ended=false;currentTime=0;duration=30;readyState=1;plays=0
-   addEventListener(k,fn){this.listeners[k]=fn}
-   play(){this.plays++;this.paused=false;this.listeners.playing();return Promise.resolve()}
-   pause(){this.paused=true;this.listeners.pause()}
-   finish(){this.pause();this.currentTime=30;this.ended=true;this.listeners.ended()}
-   removeAttribute(){}
-   load(){}
- }
- const stub={style:{setProperty(){}},classList:{toggle(){}},setAttribute(){},closest(){return stub}}
- const box={dataset:{reader:'lessons'}}
- const document={querySelector:s=>s==='.voicebox'?box:['.vplay','.player-error','#clock','#seek'].includes(s)?stub:null,querySelectorAll:()=>[]}
- const window={}
- vm.runInNewContext(readFileSync('app/audio.js','utf8'),{window,document,Audio:Player})
- const ends=[]
- const p=window.createPlayer({t:a=>a,icon:x=>x,language:()=>'ar',tracks,guide,onEnd:id=>ends.push(id),onStart(){}})
- p.play('diwan')
- assert.equal(media.length,0)
- p.play('lessons')
- p.pause()
- assert(media[0].paused)
- p.play('lessons')
- media[0].finish()
- await Promise.resolve()
- assert.deepEqual(ends,['lessons'])
- assert.equal(media.length,1)
- assert.equal(media[0].plays,2)
- assert.equal(media[0].paused,true)
- p.stop()
- box.dataset.reader='diwan'
- p.play('diwan')
- media[0].finish()
- assert.deepEqual(ends,['lessons'])
- assert.equal(media[1].plays,1)
- p.stop()
- assert(media[1].paused)
- media[1].finish()
- assert.deepEqual(ends,['lessons'])
-})
-
-test('eight exhibit puzzles accept a retry, a full set and a replay',()=>{
- const window={}
- vm.runInNewContext(readFileSync('app/cabinet.js','utf8'),{window})
- const {render,choose,reset}=window.cabinet
- for(const [k,order] of Object.entries({school:'201',door:'120',market:'210',quarter:'102',letter:'201',sea:'120',film:'201',coffee:'210'})){
-   assert.equal(choose(k,Number(order[1])),false)
-   assert.match(render(k),/cb-retry/)
-   for(let i=0;i<3;i++){
-     assert.equal(choose(k,Number(order[i])),i===2)
-     assert.doesNotMatch(render(k),/undefined|NaN/)
-   }
-   assert.match(render(k),/اكتمل المعرض/)
-   reset(k)
-   assert.equal((render(k).match(/data-piece=/g)||[]).length,3)
- }
-})
-
-test('direct entry resumes forward, independently across chapters, with no implicit save',()=>{
- const writes=[]
- const store={getItem:()=>null,setItem:(...args)=>writes.push(args)}
- const r=reader(store)
- assert.equal((r.show('ar/timeline').match(/class="cover /g)||[]).length,8)
- r.show('ar/story/diwan')
- r.remember('diwan',true)
- assert.match(r.show('ar/home'),/data-listen="school"/)
- r.remember('sisters',true)
- assert.match(r.show('ar/home'),/data-listen="street"/)
- assert.match(r.show('ar/chapter/school'),/data-listen="school"/)
- r.remember('council',true)
- assert.match(r.show('ar/home'),/اسمع من البداية/)
- assert.deepEqual(writes,[])
-})
-
-test('optional progress only round-trips public scene and seal identifiers',()=>{
- let stored
- const store={getItem:()=>JSON.stringify({last:'diwan',positions:['diwan','private-string'],read:['diwan','unknown'],stamps:['market','unknown']}),setItem:(k,v)=>{stored=JSON.parse(v)}}
- const r=reader(store)
- assert.match(r.show('ar/home'),/data-listen="school"/)
- r.remember('school',true)
- assert.deepEqual(stored,{read:['diwan','school'],stamps:['market'],last:'school',positions:['school']})
- const broken=reader({getItem(){throw Error('denied')}})
- assert.match(broken.show('ar/home'),/ابدأ الحكاية/)
+test('each illustration has a bilingual question, a reveal and its own source link',()=>{
+  const {context,story}=fixture()
+  vm.runInContext(readFileSync('app/miniatures.js','utf8'),context)
+  // Exercise real renderers without a browser or public audio service.
+  const shell=readFileSync('app/book.js','utf8')
+  const document={querySelector:()=>null}
+  Object.assign(context,{document})
+  vm.runInContext(shell.slice(0,shell.indexOf("document.addEventListener('click'"))+
+    "window.testPage=(v,l)=>{visit=v;lang=l;return {question:pocket(false),back:pocket(true),stage:stage(),text:transcript(),end:finale(v.book.chapter)}};window.resolveRoute=resolve})()",context)
+  for(const lang of ['ar','en']){
+    for(const c of book){
+      for(const scene of c.scenes){
+        const {id,object}=scene
+        const v=story.open(c.key,id)
+        const page=context.window.testPage(v,lang)
+        assert(page.question.includes(object[lang][1]))
+        assert(!page.question.includes(object[lang][2]))
+        assert(page.back.includes(object[lang][2]))
+        assert(page.back.includes('#'+lang+'/archive/event/'+id))
+        assert.doesNotMatch(page.back,/undefined/)
+        assert.match(page.stage,/id="track"/)
+        assert.doesNotMatch(page.end,/diwaniya|universe|kout|data-do="listen"|restart|autoplay/i)
+        assert.equal(page.end.includes('data-do="next-story"'),c!==book.at(-1))
+        const route=context.window.resolveRoute('#'+lang+'/story/'+id)
+        assert.equal(route.scene,id)
+        assert.equal(route.to,'play/'+c.key)
+        assert(page.text.includes(guide[id][lang]))
+      }
+    }
+  }
 })

@@ -1,0 +1,1087 @@
+[
+  {
+    "key": "school",
+    "title": {
+      "ar": "من الديوان إلى المدرسة",
+      "en": "A school begins in a Diwan"
+    },
+    "hook": {
+      "ar": "شلون صار الطالب اللي سافر للأحساء مدير مدرسة بالكويت؟",
+      "en": "How did a student who left Kuwait come home to lead a school?"
+    },
+    "place": {
+      "ar": "الكويت والأحساء",
+      "en": "Kuwait & Al-Ahsa"
+    },
+    "bridge": {
+      "ar": "بهالبيت انفتح باب التعلّم. وشنو صار للبيوت اللي اشترتها المعارف عشان مدرسة البنات؟",
+      "en": "A house became a school. What happened to the homes bought for a girls’ school?"
+    },
+    "after": "diwan",
+    "scenes": [
+      {
+        "id": "lessons",
+        "art": "frame0",
+        "ar": [
+          14,
+          11,
+          7,
+          13,
+          15
+        ],
+        "en": [
+          16,
+          11,
+          8,
+          12,
+          15
+        ],
+        "object": {
+          "art": "folio",
+          "ar": [
+            "دفتر التاجر",
+            "قبل لا يصير الشيخ يوسف مدير مدرسة، شنو كان يكتب؟",
+            "كان يشتغل كاتب عند تاجر بالكويت لأربع سنين. ولما احتاجت المدرسة من يدعو لها، رجع يوسف للقلم وكتب مقالاً."
+          ],
+          "en": [
+            "The merchant’s ledger",
+            "What did Yusuf write before he ran a school?",
+            "He worked as a merchant’s clerk for four years. When the school needed support, he took up his pen again and wrote an article."
+          ]
+        }
+      },
+      {
+        "id": "diwan",
+        "art": "frame1",
+        "ar": [
+          7,
+          11,
+          14,
+          10,
+          11
+        ],
+        "en": [
+          9,
+          11,
+          17,
+          12,
+          13
+        ],
+        "object": {
+          "art": "coins",
+          "ar": [
+            "الخمسين روبية",
+            "شنو الفرق بين يوم تعهّد الشيخ ويوم دفع؟",
+            "يوم دعا الناس للتعاون، تعهّد بخمسين روبية. دفع المبلغ بعدين، لمّا تيسّر له. ما عندنا في هالرواية تاريخ الدفع."
+          ],
+          "en": [
+            "Fifty rupees",
+            "Did Yusuf pay the same day he made his pledge?",
+            "He paid later, when he could afford it. The account gives no date for the payment."
+          ]
+        }
+      },
+      {
+        "id": "school",
+        "art": "frame2",
+        "ar": [
+          4,
+          10,
+          9,
+          14,
+          16,
+          8
+        ],
+        "en": [
+          6,
+          11,
+          10,
+          10,
+          12,
+          9
+        ],
+        "object": {
+          "art": "home",
+          "ar": [
+            "بيت الخالد",
+            "متى انفتح باب المباركية؟",
+            "كونا تذكر ٢٢ ديسمبر ١٩١١. وسيرة الشيخ يوسف على موقع العايلة تذكر ١٩١٢. خلّينا التاريخين عشان يظلّ الاختلاف واضح."
+          ],
+          "en": [
+            "The Al-Khalid house",
+            "When did Al-Mubarakiya open?",
+            "KUNA gives 22 December 1911. The family biography gives 1912. We preserve both dates."
+          ]
+        }
+      },
+      {
+        "id": "summer",
+        "art": "frame3",
+        "ar": [
+          13,
+          15,
+          9,
+          10,
+          12
+        ],
+        "en": [
+          14,
+          15,
+          10,
+          10,
+          15
+        ],
+        "object": {
+          "art": "book",
+          "ar": [
+            "مكتبة الديوان",
+            "لو دخلت المكتبة أيام بدر، أي مجلّتين تقدر تقرا؟",
+            "المقتطف والهلال. وبدر نفسه يذكر دراسة الفقه ومطالعة كتاب الشيخ."
+          ],
+          "en": [
+            "The Diwan library",
+            "Which two magazines could Badr read here?",
+            "Al-Muqtataf and Al-Hilal. Badr recalled studying Islamic law and reading his teacher’s book."
+          ]
+        }
+      },
+      {
+        "id": "council",
+        "art": "frame4",
+        "ar": [
+          14,
+          16,
+          12,
+          9,
+          13
+        ],
+        "en": [
+          15,
+          14,
+          8,
+          12,
+          15
+        ],
+        "object": {
+          "art": "coins",
+          "ar": [
+            "رسوم الجمارك",
+            "شلون تعيش المدرسة عقب ما يخلص التبرّع؟",
+            "كان تخصيص جزء من رسوم الجمارك للتعليم من الأفكار المطروحة. وفي أكتوبر ١٩٣٦ تشكّل مجلس المعارف."
+          ],
+          "en": [
+            "Customs revenue",
+            "How could a school survive once the donations ran out?",
+            "One proposal reserved some customs revenue for education. In October 1936 an education council took charge."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "door",
+    "title": {
+      "ar": "البيت رقم ثمانية",
+      "en": "House number eight"
+    },
+    "hook": {
+      "ar": "بيت واحد، مرّة باسم الأب ومرّة باسم بنتَيه. شنو ظلّ من الفريج؟",
+      "en": "Two daughters and their father gave one home different names. What survived?"
+    },
+    "place": {
+      "ar": "فريج القناعات",
+      "en": "The family quarter"
+    },
+    "bridge": {
+      "ar": "ورقتين حفظوا لنا اسم حصّة وشريفة. وفي السوق، ورقة بيع تدلّنا على دكّان لولوة.",
+      "en": "Two papers preserved the sisters’ names. In the market, a deed leads us to Lulwa."
+    },
+    "after": "sisters",
+    "scenes": [
+      {
+        "id": "sisters",
+        "art": "frame5",
+        "ar": [
+          15,
+          14,
+          10,
+          12,
+          7,
+          6
+        ],
+        "en": [
+          16,
+          12,
+          8,
+          13,
+          9,
+          6
+        ],
+        "object": {
+          "art": "deed",
+          "ar": [
+            "ورقتين لبيت واحد",
+            "منو نلقى إذا قلبنا الورقة اللي عليها اسم محمد بن يوسف المطوّع؟",
+            "في ورقة ثانية نلقى اسم بنتَيه حصّة وشريفة. رقم ٨ في قائمة البيوت يضمّ التسميتين، ورقم ٧ ديوانية علي المطوّع."
+          ],
+          "en": [
+            "Two papers, one house",
+            "Who else appears in the records for Muhammad bin Yusuf Al-Mutawa’s house?",
+            "His daughters Hessa and Sharifa appear in the second description of house eight. Number seven was Ali Al-Mutawa’s Diwaniya."
+          ]
+        }
+      },
+      {
+        "id": "street",
+        "art": "frame6",
+        "ar": [
+          5,
+          21,
+          9,
+          14,
+          11
+        ],
+        "en": [
+          8,
+          17,
+          11,
+          15,
+          10
+        ],
+        "object": {
+          "art": "map",
+          "ar": [
+            "محضر البلدية",
+            "هل نقدر نرسم حدود الشارع عقب التوسعة؟",
+            "عندنا قرار اقتطاع أجزاء من ثلاثة بيوت سنة ١٩٤٩. هالمحضر بروحه ما يثبت شلون ومتى نفّذوا القرار."
+          ],
+          "en": [
+            "Council minutes",
+            "Can we draw the new street from these minutes?",
+            "The council voted to take parts of three houses in 1949. Its decision alone cannot tell us how or when the work happened."
+          ]
+        }
+      },
+      {
+        "id": "door",
+        "art": "frame7",
+        "ar": [
+          14,
+          10,
+          16,
+          20,
+          9
+        ],
+        "en": [
+          13,
+          13,
+          11,
+          16,
+          9
+        ],
+        "object": {
+          "art": "door",
+          "ar": [
+            "الباب الخشبي",
+            "أي تفصيل من المسجد حفظه أيوب غير الباب؟",
+            "رسم الليوان بعد. الرسم اللي تشوفه هني تخيّلي، ولوحات أيوب هي الشاهد اللي يذكره المصدر."
+          ],
+          "en": [
+            "The wooden door",
+            "Which part of the mosque did Ayoub paint besides the door?",
+            "The shaded arcade. The source points to Ayoub’s paintings. The picture here is an interpretation."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "market",
+    "title": {
+      "ar": "ثلاث نساء في السوق",
+      "en": "Three women in the market"
+    },
+    "hook": {
+      "ar": "نتتبّع جار دكّان لولوة من ورقة بيع إلى وقف ووصيّة.",
+      "en": "Follow Lulwa’s neighbour from a shop deed to an endowment and a will."
+    },
+    "place": {
+      "ar": "أسواق الكويت",
+      "en": "Kuwait’s markets"
+    },
+    "bridge": {
+      "ar": "عرفنا الدكّان من اسم جاره. نقدر نلقى بيوت العايلة من أسماء المساجد؟",
+      "en": "A neighbour helped us find a shop. Could a mosque help us find a family home?"
+    },
+    "after": "shop",
+    "scenes": [
+      {
+        "id": "shop",
+        "art": "frame20",
+        "ar": [
+          8,
+          16,
+          14,
+          10,
+          9,
+          6
+        ],
+        "en": [
+          10,
+          10,
+          14,
+          14,
+          9,
+          5
+        ],
+        "object": {
+          "art": "stall",
+          "ar": [
+            "حدود الدكّان",
+            "سلمان وسليمان جارين لدكّان لولوة. منو بالشمال؟",
+            "شمالاً دكّان سلمان بن سري. جنوباً دكّان سليمان بن قاسم. شرقاً بيت العبيدلي. فرق حرف واحد يدلّنا على جهتين مختلفتين."
+          ],
+          "en": [
+            "The shop boundary",
+            "Salman and Sulaiman both had shops beside Lulwa. Who was north?",
+            "Salman Bin Sari was north, Sulaiman bin Qasim south. The Al-Obaidli house was east. One Arabic letter changes which way to turn."
+          ]
+        }
+      },
+      {
+        "id": "waqf",
+        "art": "story1",
+        "ar": [
+          13,
+          8,
+          14,
+          13,
+          16
+        ],
+        "en": [
+          13,
+          7,
+          16,
+          17,
+          11
+        ],
+        "object": {
+          "art": "textiles",
+          "ar": [
+            "مخزن الأقمشة",
+            "منو من عيال الجار سلمان لقى له مكان في هالوثيقة؟",
+            "حسين بن سلمان بن سري كان واحد من الشهود. فاطمة هي صاحبة الوقف وولدها قاسم هو المستفيد."
+          ],
+          "en": [
+            "The cloth storehouse",
+            "Which son of Salman appears in this endowment?",
+            "Husain bin Salman Bin Sari was a witness. Fatima made the endowment and her son Qasim was its beneficiary."
+          ]
+        }
+      },
+      {
+        "id": "bequest",
+        "art": "frame21",
+        "ar": [
+          17,
+          15,
+          9,
+          19,
+          20
+        ],
+        "en": [
+          16,
+          10,
+          8,
+          17,
+          13
+        ],
+        "object": {
+          "art": "land",
+          "ar": [
+            "الوصيّة",
+            "ليش ما كتبنا اسم مريم على وصيّة الأرض؟",
+            "لقينا مريم بنت عثمان في وثيقة وقف بيت. الوصيّة اللي تحكي عنها نجاة الجاسم تخصّ أرض، واسم البنت الأوّل ما ورد في المقتطف."
+          ],
+          "en": [
+            "The will",
+            "Why leave Maryam’s name off the land bequest?",
+            "Maryam bint Uthman appears in a house endowment. The excerpt about the land omits the daughter’s first name."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "quarter",
+    "title": {
+      "ar": "شنو ورا اسم الفريج؟",
+      "en": "A name on two shores"
+    },
+    "hook": {
+      "ar": "من نجد للبحرين والكويت. شلون صار لمسجد واحد اسمين؟",
+      "en": "Follow the family name to Bahrain and Kuwait. Why does one mosque have two names?"
+    },
+    "place": {
+      "ar": "نجد والخليج",
+      "en": "Najd & the Gulf"
+    },
+    "bridge": {
+      "ar": "لقب واحد عرّفنا على مسجد. وفي خبر عرس، كلمة وحدة تربطنا بأهل الأم.",
+      "en": "A nickname identified a mosque. At a wedding, one word reveals a mother’s family."
+    },
+    "after": "origins",
+    "scenes": [
+      {
+        "id": "origins",
+        "art": "story11",
+        "ar": [
+          16,
+          9,
+          12,
+          16,
+          10
+        ],
+        "en": [
+          18,
+          10,
+          12,
+          18,
+          7
+        ],
+        "object": {
+          "art": "map",
+          "ar": [
+            "دروب القصب",
+            "هل العايلة كلّها مشت بطريق واحد؟",
+            "بعض الأسر بقت في القصب. رواية العايلة تذكر الزبارة والبحرين والبصرة والكويت كوجهات مختلفة."
+          ],
+          "en": [
+            "Routes from Al-Qasab",
+            "Did everyone follow the same road?",
+            "Some stayed in Al-Qasab. The family names Zubarah, Bahrain, Basra and Kuwait among the destinations."
+          ]
+        }
+      },
+      {
+        "id": "manama",
+        "art": "frame18",
+        "ar": [
+          12,
+          14,
+          11,
+          8,
+          11
+        ],
+        "en": [
+          9,
+          12,
+          10,
+          12,
+          16
+        ],
+        "object": {
+          "art": "mosque",
+          "ar": [
+            "مسجد المنامة",
+            "شنو نعرف عن عمر القناعي؟",
+            "في رواية موقع العايلة، بنى مسجد في المنامة سنة ١٧٩٧. يبقى فرعه في الشجرة سؤال مفتوح."
+          ],
+          "en": [
+            "A mosque in Manama",
+            "What do we know about Omar Al-Qenaei?",
+            "The family site says he built a mosque in Manama in 1797. His branch remains unknown."
+          ]
+        }
+      },
+      {
+        "id": "manuscript",
+        "art": "story6",
+        "ar": [
+          7,
+          19,
+          9,
+          18,
+          10
+        ],
+        "en": [
+          9,
+          21,
+          10,
+          9,
+          13
+        ],
+        "object": {
+          "art": "folio",
+          "ar": [
+            "المخطوط",
+            "إذا اختلفوا في التاريخ، شنو السنة اللي نقدر نعتمد عليها؟",
+            "تاريخ النسخ الهجري ١٢١٣. في الميلادي نلقى ١٧٩٨ وفي قراءة ثانية قرابة ١٧٩٩."
+          ],
+          "en": [
+            "The manuscript",
+            "Which year do the sources agree on?",
+            "The copying date is 1213 AH. Gregorian dates vary between 1798 and about 1799."
+          ]
+        }
+      },
+      {
+        "id": "hamdan",
+        "art": "frame19",
+        "ar": [
+          15,
+          11,
+          12,
+          7,
+          10
+        ],
+        "en": [
+          17,
+          12,
+          9,
+          6,
+          12
+        ],
+        "object": {
+          "art": "home",
+          "ar": [
+            "جيران المسجد",
+            "شلون دلّوا على البيوت قبل أرقام الشوارع؟",
+            "حدّدوا بيوت حول مسجد ابن حمدان وبيوت حول مسجد المطوّع. أي مسجد تقصد؟ سؤال صغير يفرّق بين مجموعتين."
+          ],
+          "en": [
+            "Mosque neighbours",
+            "How did people locate a house without street numbers?",
+            "Ask which mosque was nearby. One cluster stood by Ibn Hamdan Mosque, the other by Al-Mutawa Mosque."
+          ]
+        }
+      },
+      {
+        "id": "mosque",
+        "art": "story7",
+        "ar": [
+          10,
+          11,
+          7,
+          11,
+          17
+        ],
+        "en": [
+          14,
+          12,
+          7,
+          16,
+          15
+        ],
+        "object": {
+          "art": "mosque",
+          "ar": [
+            "اسم المسجد",
+            "كم مسجد هني إذا قلنا المطوّع والعَوْد؟",
+            "واحد. العَوْد لقب عبدالعزيز بن عبدالله المطوّع."
+          ],
+          "en": [
+            "The mosque’s name",
+            "How many mosques are Al-Mutawa and Al-Oud?",
+            "One. Al-Oud was Abdulaziz bin Abdullah Al-Mutawa’s nickname."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "letter",
+    "title": {
+      "ar": "خيط من جهة الأم",
+      "en": "A mother’s side"
+    },
+    "hook": {
+      "ar": "من وثيقة في مكّة إلى عرس في البصرة، ندوّر على صلة قرابة.",
+      "en": "From a Meccan document to a Basra wedding, look for a family connection."
+    },
+    "place": {
+      "ar": "مكّة والكويت والبصرة",
+      "en": "Mecca, Kuwait & Basra"
+    },
+    "bridge": {
+      "ar": "لقينا خال يوسف في البصرة. وفي بومباي، ولده عيسى تعلّم التجارة عند عمّه.",
+      "en": "We found Yusuf’s maternal uncle in Basra. His son Issa learned a trade with an uncle in Bombay."
+    },
+    "after": "basra",
+    "scenes": [
+      {
+        "id": "mecca",
+        "art": "frame13",
+        "ar": [
+          13,
+          11,
+          20,
+          14,
+          11
+        ],
+        "en": [
+          8,
+          4,
+          23,
+          16,
+          12
+        ],
+        "object": {
+          "art": "paper",
+          "ar": [
+            "وثيقة مكّة",
+            "شنو صار يوم ٢٥ مارس ١٨٥١؟",
+            "هالتاريخ للوثيقة اللي تتكلّم عن إقامة أحمد في مكّة. نعرف اسم زوجته عائشة وولدهم محمد من رواية الأسرة، وتاريخ العرس ما نعرفه."
+          ],
+          "en": [
+            "A document from Mecca",
+            "What happened on 25 March 1851?",
+            "The document concerns Ahmad’s residence. The family names his wife Aisha and their son Muhammad. We still have no wedding date."
+          ]
+        }
+      },
+      {
+        "id": "house",
+        "art": "frame14",
+        "ar": [
+          6,
+          17,
+          16,
+          18,
+          11
+        ],
+        "en": [
+          9,
+          14,
+          14,
+          12,
+          12
+        ],
+        "object": {
+          "art": "deed",
+          "ar": [
+            "عقد البيت",
+            "منو اشترى الدار؟",
+            "سليمان بن بدر القناعي. ونقرا في وصف حدودها براحة الدولة وبيت عيال عبدالعزيز المطوّع."
+          ],
+          "en": [
+            "The house deed",
+            "Who bought the house?",
+            "Sulaiman bin Badr Al-Qenaei. Its boundaries name Al-Dawla Square and the home of Abdulaziz Al-Mutawa’s sons."
+          ]
+        }
+      },
+      {
+        "id": "basra",
+        "art": "story10",
+        "ar": [
+          19,
+          8,
+          15,
+          5,
+          14,
+          9
+        ],
+        "en": [
+          18,
+          10,
+          10,
+          5,
+          12,
+          7
+        ],
+        "object": {
+          "art": "rings",
+          "ar": [
+            "خبر العرس",
+            "شنو صلة سالم البدر بأمّ يوسف؟",
+            "سالم أخوها. كلمة «خاله» في خبر العرس تربط يوسف بفرع من جهة أمّه."
+          ],
+          "en": [
+            "A wedding in Basra",
+            "How was Salem Al-Badr related to Yusuf’s mother?",
+            "He was her brother. A single word in the wedding account connects Yusuf to his mother’s side."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "sea",
+    "title": {
+      "ar": "ولد الأخ في بومباي",
+      "en": "An apprentice in Bombay"
+    },
+    "hook": {
+      "ar": "بين مكتب العمّ ومدرسة عيال العرب، صندوق مقفول في بوم مرزوق.",
+      "en": "An uncle’s office, a school and a locked case aboard the dhow Marzouq."
+    },
+    "place": {
+      "ar": "الهند",
+      "en": "India"
+    },
+    "bridge": {
+      "ar": "في بومباي تعلّم عيسى التجارة. وهناك مجلّة غيّرت درب طالب ثاني.",
+      "en": "Issa learned to trade in Bombay. A magazine there changed another student’s life."
+    },
+    "after": "dhow",
+    "scenes": [
+      {
+        "id": "bombay",
+        "art": "frame9",
+        "ar": [
+          15,
+          16,
+          13,
+          9,
+          13
+        ],
+        "en": [
+          14,
+          14,
+          16,
+          11,
+          10
+        ],
+        "object": {
+          "art": "pearl",
+          "ar": [
+            "تجارة اللؤلؤ",
+            "شلون تقاسموا الإخوان الشغل؟",
+            "حسين للتصدير، وسليمان للؤلؤ، وأحمد ويوسف لمتابعة المحل بالكويت."
+          ],
+          "en": [
+            "The pearl trade",
+            "How did the brothers divide the work?",
+            "Husain handled exports, Sulaiman traded pearls and Ahmad and Yusuf ran the shop in Kuwait."
+          ]
+        }
+      },
+      {
+        "id": "dhow",
+        "art": "frame8",
+        "ar": [
+          9,
+          17,
+          12,
+          3,
+          11,
+          12
+        ],
+        "en": [
+          4,
+          17,
+          15,
+          4,
+          12,
+          10
+        ],
+        "object": {
+          "art": "crate",
+          "ar": [
+            "صندوق الشمع",
+            "منو قاد البوم مرزوق؟",
+            "النوخذة يعقوب بشارة. رسالة حمد بن سلطان ذكرت اسمه وحمولة البوم، ألف ومية صندوق شمع."
+          ],
+          "en": [
+            "The case of wax",
+            "Who captained the Marzouq?",
+            "Yaqoub Bishara. Hamad bin Sultan’s letter names him and the cargo of 1,100 cases of wax."
+          ]
+        }
+      },
+      {
+        "id": "harbour",
+        "art": "frame10",
+        "ar": [
+          18,
+          11,
+          18,
+          5,
+          13
+        ],
+        "en": [
+          22,
+          9,
+          12,
+          6,
+          15
+        ],
+        "object": {
+          "art": "paper",
+          "ar": [
+            "شهادة من بومباي",
+            "هل حادث المينا كان على البوم مرزوق؟",
+            "ما عندنا ما يربطهم. رسالة الشمع سنة ١٩٤٣. أمّا حادث المينا فنقله مصدرنا عن دراسة حصّة الحربي لسنة ١٩٤٤ في سياق مكتب حسين."
+          ],
+          "en": [
+            "A Bombay account",
+            "Did the harbour explosion involve the Marzouq?",
+            "We have no evidence linking them. The wax letter dates to 1943. Hessa Al-Harbi’s research places the explosion that affected Husain’s office in 1944."
+          ]
+        }
+      },
+      {
+        "id": "schools-india",
+        "art": "frame11",
+        "ar": [
+          16,
+          18,
+          5,
+          15,
+          11
+        ],
+        "en": [
+          19,
+          16,
+          6,
+          13,
+          9
+        ],
+        "object": {
+          "art": "school",
+          "ar": [
+            "مدرسة فيصل",
+            "شنو صار على فيصل يوم كبر؟",
+            "بحسب البيان، صار أوّل قنصل للكويت في بومباي. نفس المدينة اللي درس فيها وهو صغير."
+          ],
+          "en": [
+            "Faisal’s school",
+            "What became of Faisal?",
+            "Al Bayan describes him as Kuwait’s first consul in Bombay, the city where he went to school."
+          ]
+        }
+      },
+      {
+        "id": "churchgate",
+        "art": "frame12",
+        "ar": [
+          9,
+          24,
+          10,
+          8,
+          13
+        ],
+        "en": [
+          9,
+          23,
+          12,
+          4,
+          14
+        ],
+        "object": {
+          "art": "school",
+          "ar": [
+            "مقرّ المدرسة",
+            "أي تاريخ ثابت عندنا؟",
+            "١٩٥٢ سنة اقتراح المدرسة. نعرف إن عيسى استأجر مقرّ وجهّزه، لكن يوم الافتتاح يحتاج لمصدر."
+          ],
+          "en": [
+            "The school building",
+            "Which year is certain?",
+            "1952 was the year of the proposal. Issa rented premises and helped set up the school. We still need evidence for opening day."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "film",
+    "title": {
+      "ar": "المجلّة اللي غيّرت دربه",
+      "en": "The boy who wanted to fly"
+    },
+    "hook": {
+      "ar": "من مجلّة طيران في الهند إلى حفظ ذاكرة الكويت.",
+      "en": "How did a flying magazine in India inspire a keeper of Kuwait’s memory?"
+    },
+    "place": {
+      "ar": "بومباي ولندن والكويت",
+      "en": "Bombay, London & Kuwait"
+    },
+    "bridge": {
+      "ar": "بدر كتب ذكرياته. وديوان العايلة لي اليوم يجمع الناس على حكاياتهم.",
+      "en": "Badr wrote down his memories. Today the family Diwan still brings storytellers together."
+    },
+    "after": "television",
+    "scenes": [
+      {
+        "id": "magazine",
+        "art": "story8",
+        "ar": [
+          11,
+          9,
+          9,
+          12,
+          15,
+          6
+        ],
+        "en": [
+          16,
+          6,
+          9,
+          16,
+          11,
+          5
+        ],
+        "object": {
+          "art": "flight",
+          "ar": [
+            "رحلة بدر",
+            "بأي وسيلة وصل بدر عشان يتعلّم الطيران؟",
+            "جمع السيارة والقطار والباخرة في سفرته إلى بريطانيا. والحافز كان مجلّة عن الطيران شافها في بومباي."
+          ],
+          "en": [
+            "Badr’s journey",
+            "How did Badr get to flying school?",
+            "He took a car, a train and a steamer to Britain. A magazine he saw in Bombay sparked the journey."
+          ]
+        }
+      },
+      {
+        "id": "television",
+        "art": "story9",
+        "ar": [
+          15,
+          9,
+          10,
+          15,
+          15
+        ],
+        "en": [
+          11,
+          11,
+          9,
+          16,
+          14
+        ],
+        "object": {
+          "art": "tv",
+          "ar": [
+            "الحلقات الأربع",
+            "منو كان يسأل الشيخ يوسف؟",
+            "سيف مرزوق الشملان. فهرس العايلة يسجّل أربع حلقات من برنامج «صفحات من تاريخ الكويت»."
+          ],
+          "en": [
+            "Four interviews",
+            "Who asked Sheikh Yusuf the questions?",
+            "Saif Marzouq Al-Shamlan. The family lists four episodes of Pages from Kuwait’s History."
+          ]
+        }
+      },
+      {
+        "id": "documents",
+        "art": "frame15",
+        "ar": [
+          11,
+          11,
+          15,
+          13,
+          19
+        ],
+        "en": [
+          12,
+          9,
+          13,
+          10,
+          18
+        ],
+        "object": {
+          "art": "archive",
+          "ar": [
+            "أرشيف بدر",
+            "وين نلقى ذكرياته بصوته المكتوب؟",
+            "في كتاب «رحلة مع قافلة الحياة». وشارك بدر سنة ١٩٧١ في تأسيس مركز الوثائق بالديوان الأميري."
+          ],
+          "en": [
+            "Badr’s archive",
+            "Where can we read his memories in his own words?",
+            "In A Journey with the Caravan of Life. In 1971 he also helped establish the Amiri Diwan’s documentation centre."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "coffee",
+    "title": {
+      "ar": "يمعة أهل",
+      "en": "A family gathering"
+    },
+    "hook": {
+      "ar": "من غبقة رمضان إلى ليلة رجع فيها الفريج بين صفحات كتاب.",
+      "en": "From a Ramadan supper to the night an old quarter came back to life in a book."
+    },
+    "place": {
+      "ar": "الشويخ",
+      "en": "Shuwaikh"
+    },
+    "bridge": {
+      "ar": "منو كان يسمّي بيتكم باسم يختلف عن الاسم اللي تعرفونه؟ اسألوا بعض، يمكن تلقون حكاية يديدة.",
+      "en": "Did someone call your house by a different name? Ask each other. You may discover another story."
+    },
+    "after": "ghabga",
+    "scenes": [
+      {
+        "id": "ghabga",
+        "art": "frame16",
+        "ar": [
+          12,
+          15,
+          8,
+          19,
+          13
+        ],
+        "en": [
+          18,
+          11,
+          8,
+          13,
+          14
+        ],
+        "object": {
+          "art": "cup",
+          "ar": [
+            "الغبقة",
+            "هل نقدر نحدّد يوم الغبقة من الفيديو؟",
+            "١٤ مايو ٢٠١٩ تاريخ نشر التغطية. يلفت عنوانها النظر إلى حضور الشباب، لكن يوم اللقاء نفسه ما تأكّدنا منه."
+          ],
+          "en": [
+            "The ghabga",
+            "Can the video tell us the night of the gathering?",
+            "The coverage appeared on 14 May 2019. The headline draws attention to younger guests. We have yet to confirm the night itself."
+          ]
+        }
+      },
+      {
+        "id": "lecture",
+        "art": "frame17",
+        "ar": [
+          26,
+          13,
+          15,
+          10
+        ],
+        "en": [
+          21,
+          10,
+          17,
+          14
+        ],
+        "object": {
+          "art": "landmarks",
+          "ar": [
+            "كتاب معالم",
+            "أي صفحة من الحكايات تردّنا لبيوت المدرسة؟",
+            "في الجزء الرابع من «معالم مدينة الكويت القديمة»، الصفحتين ١٩٧ و١٩٨، نلقى ديوانية علي وبيت حصّة وشريفة."
+          ],
+          "en": [
+            "The book of landmarks",
+            "Where in the book can we find the houses bought for the school?",
+            "Volume four of Landmarks of Old Kuwait City, pages 197 and 198, lists Ali’s Diwaniya and Hessa and Sharifa’s house."
+          ]
+        }
+      }
+    ]
+  }
+]

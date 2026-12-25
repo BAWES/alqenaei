@@ -1,7 +1,7 @@
 {
   "name": "alqenaei",
   "private": true,
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "ذاكرة القناعات · An independent offline family archive for Kuwait",
   "engines": {"node": ">=22"},
   "scripts": {

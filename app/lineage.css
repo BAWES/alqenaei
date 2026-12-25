@@ -1,0 +1,321 @@
+/* Family register. The diagram, the directory and kinship all share the same
+   four destinations, even on narrow screens and at enlarged text sizes. */
+.lineage {
+  --lg-teal: #205d55;
+  --lg-amber: #c88630;
+  --lg-rule: #cfb691;
+  --lg-ink: #1e312d;
+  --lg-red: #a23b23;
+  --lg-paper: #fff7e8;
+  width: 100%;
+  max-width: 1260px;
+  margin: auto;
+  color: var(--lg-ink);
+  font-family: var(--body);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.lineage *, .lineage *::before, .lineage *::after { box-sizing: border-box }
+.lineage [hidden] { display:none !important }
+.lineage :is(h1,h2,h3,p) { margin: 0; color: inherit; text-align: inherit }
+.lineage :is(h1,h2) { font: 700 clamp(1.6rem, 3vw, 2.45rem)/1.4 var(--display) }
+.lineage h3 { font: 700 1.28rem/1.5 var(--body); margin-block: 1.25rem .3rem }
+.lineage :is(button,select,input,summary) { font: inherit; color: inherit; letter-spacing: normal }
+.lineage :is(button,select,summary,a) { cursor: pointer; touch-action: manipulation }
+.lineage :is(button,select,input) {
+  background: #fffaf0;
+  border: 1px solid #98805e;
+  min-height: max(48px,2.6rem);
+  border-radius: .6rem;
+  padding: .45rem .8rem;
+  min-width: 0;
+}
+.lineage button, .lineage a {
+  text-decoration: none;
+  color: var(--lg-teal);
+  font-weight: 700;
+  line-height: 1.5;
+  transition: background-color .17s, color .17s;
+}
+.lineage button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+}
+.lineage button:disabled { opacity: .45; cursor: default }
+.lineage :is(a,summary,button,select,input,.lg-viewport):focus-visible {
+  outline: 3px solid var(--lg-red);
+  outline-offset: 3px;
+  z-index: 2;
+}
+.lineage .lg-ico { flex: none; width: 1.22em; height: 1.22em; vertical-align: middle }
+.lineage[dir=rtl] .lg-next, .lineage[dir=ltr] .lg-back .lg-next { transform: scaleX(-1) }
+.lineage[dir=rtl] .lg-back .lg-next { transform: none }
+.lineage .lg-top, .lineage .lg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  margin-block-end: 1rem;
+}
+.lineage .lg-tabs, .lineage .lg-filter { display: flex; gap: .25rem; align-items: stretch }
+.lineage :is(.lg-tabs,.lg-filter) a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45em;
+  padding: .4rem .9rem;
+  min-height: max(48px,2.6rem);
+  border-radius: .6rem;
+}
+.lineage :is(.lg-tabs,.lg-filter) [aria-current] {
+  background: var(--lg-teal);
+  color: #fffaf0;
+}
+.lineage .lg-scope {
+  color: #66553f;
+  font-size: .98rem;
+  text-align: center;
+  padding-block: 1.3rem .5rem;
+  max-width: 54rem;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+/* A short vertical stem connects each generation to the selected name.
+   The open spaces either side of the seal are part of the diagram. */
+.lineage .lg-spread {
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+  gap: clamp(1rem,3vw,2.6rem);
+  align-items: start;
+}
+.lineage .lg-spread.lg-wide { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) }
+.lineage .lg-garden {
+  min-width: 0;
+  padding: clamp(.75rem,2.2vw,1.65rem);
+  background:
+    radial-gradient(ellipse at center, #fff9e980 25%, #efd69c34 97%),
+    radial-gradient(#ad874639 1px, transparent 1.2px) center / 1.14rem 1.14rem,
+    var(--lg-paper);
+  border: 1px solid var(--lg-rule);
+  outline: 1px solid #cca05c77;
+  outline-offset: -.35rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+.lineage .lg-kin {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+}
+.lineage .lg-kin a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 10.5rem;
+  max-width: 19rem;
+  padding: .45rem .65rem;
+  font-size: 1.07rem;
+  color: var(--lg-ink);
+  border: 1px solid #ac9567;
+  border-radius: .9rem;
+  background: #fffbf1;
+  box-shadow: 0 2px 0 #b398662d;
+  text-wrap: balance;
+}
+.lineage :is(.lg-kin,.lg-pathway) span, .lineage .lg-dates {
+  color: var(--lg-red);
+  font-size: .95rem;
+  font-weight: 700;
+}
+.lineage .lg-above::after, .lineage .lg-below::before {
+  content: '';
+  display: block;
+  flex: 0 0 100%;
+  height: 1.6rem;
+  background:
+    radial-gradient(circle, #b97b29 .19rem, transparent .21rem) center / 100% 100%,
+    linear-gradient(#bf8f50,#bf8f50) center / 2px 100% no-repeat;
+}
+.lineage .lg-above::after { margin-block: -.55rem .25rem }
+.lineage .lg-below::before { margin-block: .55rem -.55rem }
+.lineage .lg-focus h2 {
+  color: var(--lg-teal);
+  font-size: clamp(1.55rem,2.3vw,2rem);
+  text-wrap: balance;
+}
+.lineage .lg-crest {
+  direction: ltr;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .22rem;
+}
+.lineage .lg-leaves { width: min(5.7rem,29%); height: auto; color: #47735c }
+.lineage .lg-leaves:last-child { transform: scaleX(-1) }
+.lineage .lg-crest b {
+  width: 4.4rem;
+  height: 4.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: .18rem solid #ffdf94;
+  outline: 1px solid #ac7437;
+  box-shadow: inset 0 0 0 .2rem var(--lg-teal), inset 0 0 0 calc(.2rem + 1px) #bdab72;
+  background: var(--lg-teal);
+  color: #fff4ce;
+  font: 700 2.25rem/1 var(--display);
+}
+.lineage .lg-hint { margin-block: 1rem .5rem; color: #4a584d; font-size: 1rem; text-wrap: pretty }
+.lineage .lg-near [data-lg-wide] { color: var(--lg-paper); background: var(--lg-teal); border-color: transparent }
+.lineage .lg-life { padding-block: .6rem }
+.lineage .lg-bio { font-size: 1.19rem; line-height: 1.85; margin-block: .4rem 1rem; text-wrap: pretty }
+.lineage .lg-entry, .lineage summary, .lineage [target=_blank], .lineage .lg-back {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: .7rem;
+  padding-block: .7rem;
+}
+.lineage .lg-entry, .lineage details {
+  border-block-start: 1px solid var(--lg-rule);
+}
+.lineage .lg-entry .lg-next, .lineage summary .lg-fold, .lineage .lg-entry > small {
+  margin-inline-start: auto;
+}
+.lineage .lg-entry > small + .lg-next { margin-inline-start: 0 }
+.lineage .lg-entry small { display: block; color: #6d583b; font-size: .95rem; font-weight: 500 }
+.lineage .lg-entry > small { flex: none }
+.lineage summary { font-weight: bold; list-style: none }
+.lineage summary::-webkit-details-marker { display:none }
+.lineage details[open] .lg-fold { transform: rotate(180deg) }
+.lineage [target=_blank] { text-decoration: underline; text-underline-offset: .22rem }
+.lineage .lg-out { width: 1em; height: 1em }
+
+/* The mat uses em throughout. Changing the single font size scales the
+   positions and the curved SVG edges together with the labels. */
+.lineage .lg-controls { gap: .45rem; margin-block-end: .7rem }
+.lineage .lg-controls > div { display: flex; gap: .3rem }
+.lineage .lg-controls > div button { min-width: 48px; padding-inline: .4rem; font-size: 1.25rem }
+.lineage .lg-viewport {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: clamp(20rem,54vh,38rem);
+  border-block: 1px solid var(--lg-rule);
+  scrollbar-color: #977047 #f0e6ce;
+}
+.lineage .lg-mat { position: relative; margin: auto }
+.lineage .lg-mat svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
+.lineage .lg-mat path { stroke: #937445; fill: none; stroke-width: 2px }
+.lineage .lg-mat .lg-hot { stroke: var(--lg-red); stroke-width: 3px }
+.lineage .lg-mat a {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%,-50%);
+  width: 15.8em;
+  min-height: 4em;
+  padding: .45em .6em;
+  font-size: 1em;
+  line-height: 1.5;
+  text-wrap: balance;
+  background: #fffaf0;
+  color: var(--lg-ink);
+  border: 1px solid #9c8055;
+  border-radius: .75em;
+}
+.lineage .lg-mat [aria-current] { background: var(--lg-teal); color: white; outline: 2px solid var(--lg-amber) }
+
+/* The register keeps the full set in the document. Filtering only hides
+   unmatched rows so focus stays in the same input while typing. */
+.lineage :is(.lg-comparison,.lg-ledger,.lg-branch) { max-width: 48rem; margin-inline: auto }
+.lineage .lg-filter { justify-content: center; margin-block: .5rem }
+.lineage label.lg-search {
+  display: flex;
+  align-items: center;
+  padding-inline-start: .8rem;
+  margin-block: .8rem .4rem;
+  border-radius: .7rem;
+  border: 1px solid #98805e;
+  background: #fffdf7;
+  color: var(--lg-teal);
+}
+.lineage .lg-search input { flex: 1; color: var(--lg-ink); border: none; background: none }
+.lineage .lg-search input::placeholder { color: #565d51 }
+.lineage .lg-count { color: var(--lg-red); font-weight: 700; padding-block-end: .3rem }
+.lineage .lg-branch h2 { margin-block-end: 1rem }
+.lineage .lg-original > div { display: flex; gap: .55rem; flex-wrap: wrap }
+.lineage .lg-original > div a { border: 1px solid var(--lg-rule); padding: .45rem .7rem; border-radius: .55rem }
+.lineage .lg-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr));
+  gap: .75rem;
+  margin-block: .85rem;
+}
+.lineage .lg-pair label { display: grid; min-width: 0; font-weight: bold }
+.lineage .lg-pair select { width: 100%; text-overflow: ellipsis; font-weight: 500 }
+.lineage .lg-pathway {
+  background: var(--lg-paper);
+  border-block: 1px solid var(--lg-rule);
+  padding: 1rem;
+  margin-block: 1rem;
+}
+.lineage .lg-pathway ol { margin: 0; padding: 0; list-style: none }
+.lineage .lg-pathway li {
+  position: relative;
+  padding-inline-start: 1.6rem;
+}
+.lineage .lg-pathway li::before, .lineage .lg-pathway li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: .39rem;
+  width: .12rem;
+  background: var(--lg-amber);
+}
+.lineage .lg-pathway li::after {
+  top: 50%;
+  bottom: auto;
+  width: .9rem;
+  inset-inline-start: 0;
+  margin-top: -.45rem;
+  height: .9rem;
+  border: 2px solid #f9dfa6;
+  border-radius: 100%;
+  background: var(--lg-teal);
+}
+.lineage .lg-pathway li:first-child::before { top: 50% }
+.lineage .lg-pathway li:last-child::before { bottom: 50% }
+.lineage .lg-pathway a { display: flex; align-items: center; min-height: 48px }
+.lineage .lg-pathway span { display: block; padding-block-start: .5rem }
+@media (hover:hover) {
+  .lineage :is(a:not([aria-current]),summary,button:enabled):hover {
+    color: var(--lg-red);
+    background-color: #f9e3bd;
+  }
+}
+@media (max-width: 52rem) {
+  .lineage .lg-spread, .lineage .lg-spread.lg-wide { grid-template-columns: minmax(0,1fr) }
+  .lineage .lg-top { justify-content: center; gap: .45rem }
+  .lineage .lg-top h1 { text-align: center }
+  .lineage .lg-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; gap: .1rem }
+  .lineage .lg-tabs a { flex-direction: column; gap: .15rem; padding-inline: .05rem; font-size: .98rem; text-align: center }
+  .lineage .lg-life { padding-block-start: 0 }
+  .lineage .lg-kin a { flex-basis: 8rem }
+  .lineage .lg-controls { justify-content: center }
+}
+@media (max-width: 23rem) {
+  .lineage .lg-tabs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .lineage .lg-tabs a { flex-direction: row; gap: .4rem }
+  .lineage .lg-filter a { padding-inline: .45rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineage button, .lineage a { transition: none }
+}

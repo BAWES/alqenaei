@@ -2,15 +2,14 @@
 
 The review build uses Node 24.24.0. Run `npm run check` in the checkout, then `cd dist` and `sha256sum -c SHA256SUMS`. No package installation is necessary.
 
-## Checks performed
+## Storybook checks
 
-- All 26 Node tests passed. Five exercise chapter order, playback, every puzzle, resuming by chapter and consent for progress storage. Two check mail draft boundaries and story scripts in both languages. Five cover the catalogue, historical data, validation, interchange pointers and source digests. Seven cover the notebook model, kinship paths, drafts, import validation, encrypted backup, rejection of invalid files and replacement safeguards. Seven cover bilingual routes, filtering, search, graph paths, machine records, calendar output and a repeatable build with a pinned script.
-- Rendered all historical profiles and all story, branch, journey, place, library and gathering routes in both languages with a minimal DOM harness. Checked their internal destinations. These tests cannot assess typography or external servers.
-- Opened the compiled HTML through a local preview in Chrome. Examined the Arabic home view on desktop and phone, English tree and relationship path, Arabic atlas, private notebook and Diwaniya. Narrow-frame checks used widths of 320, 340 and 390 CSS pixels. Expanded the Al-Mutawa connected tree. Entered a synthetic interview draft in Arabic, switched to English, visited the Diwaniya, confirmed the draft was absent on that screen, returned to the draft and cancelled it.
-- Built an isolated copy for review, compared its HTML byte for byte and verified the checksums of all 101 public outputs including media. Neither browser test state nor the temporary layout harness is a distribution file.
-
-- Chrome checks of the Arabic chapter edition covered desktop and 390px frames, an incorrect match, hint, retry and first stamp, the ledger card, title and highlighted words. After the Diwan scene reached its natural end at 0:28, the player remained on the last word and offered replay and the school scene. Returning to the map offered the school scene. A seek to the end of the opening scene likewise stayed put.
-- The Arabic recordings run for 925.28 seconds in total. All 29 new MP3s decoded successfully. Checked all word alignments against the text and sampled playback. This does not constitute a native-speaker review of every pronunciation. The English audio remains the previous edition’s 29 summaries.
+- Run the Node tests and build from a clean checkout. Tests cover 76 profiles, all 5,776 ordered profile pairs, maternal paths, disconnected namesakes, private notebook restore and refusal cases, sources, calendar time conversion, unsent mail drafts, offline exports and build integrity.
+- All 29 scene IDs appear once in the eight stories. The 150 corresponding passages map between Arabic and English in both directions. Checks cover continuous playback, silent reading, skipping or completing each activity, final pauses, optional saved progress, the 29 illustration reveals and the absence of Universe and Kout in every ending.
+- Arabic source recordings total 925.28 seconds. English source recordings total 726.16 seconds. FFmpeg decoded the 16 generated full-length tracks. Track lengths include a short silent interval at the activity where more narration follows. Timing and script checks cannot assess every pronunciation.
+- In Chrome, played the first story, switched to English during playback and back while paused. Sought towards the 1910 pledge and observed the automatic stop. Added the first stack of coins, changed language, completed the activity and continued into the house donation. Sought to the end and observed that the next story waited for a choice. Opened the merchant’s ledger, revealed the answer, changed language and returned to the same passage. Verified silent reading and switching languages.
+- Reviewed the cover, player, tree and optional room on desktop or in phone frames of 320, 360 and 390 CSS pixels. Checked the room’s exact link targets and link isolation in both languages without joining an external session. Enlarged the 360px reader and checked the playback controls. The phone frames simulate layout only.
+- The web edition contains 53 checksummed files plus the checksum manifest. Its media and fonts are local. The portable edition embeds all 16 story tracks and the art.
 
 ## Rehearse before collecting an interview
 

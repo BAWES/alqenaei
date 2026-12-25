@@ -53,7 +53,7 @@ test('interchange contains only resolved historical family pointers',()=>{
  assert(!raw.includes('1 MARR')&&!raw.includes('1 BIRT'))
 })
 test('publication requires reviewed data file digests',()=>{
- for(const file of ['history','lineages','catalog','guide','narration']){
+ for(const file of ['history','lineages','catalog','guide','narration','book']){
    const content=readFileSync('data/'+file+'.json')
    const actual=createHash('sha256').update(content).digest('hex')
    const approvals=JSON.parse(readFileSync('data/reviewed.json','utf8'))
